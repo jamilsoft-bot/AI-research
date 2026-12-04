@@ -2,7 +2,7 @@
 
 **Amelio** is an AI assistant developed by **Jamilsoft Technologies**. The long-term objective is to build Amelio into a capable, globally accessible, general-purpose AI assistant—within the same broad product category as ChatGPT and Gemini.
 
-This repository documents the research, model experiments, datasets, evaluation, and engineering foundations that will support that ambition. The project is not limited to a personal assistant, a Jamilsoft support bot, or a small-model fine-tuning exercise.
+This repository documents the research, model experiments, datasets, evaluation, and engineering foundations that will support that ambition. The MVP begins with two assistant profiles under one Amelio identity: **Amelio Personal** and **Amelio Business**.
 
 > **Current phase:** Research, learning, prototyping, and capability validation. Global product ambition is the long-term direction; feature parity, production readiness, and commercial availability are not claimed.
 
@@ -10,17 +10,42 @@ This repository documents the research, model experiments, datasets, evaluation,
 
 - **Name:** Amelio
 - **Owner and developer:** Jamilsoft Technologies
-- **Identity rule:** Amelio identifies itself as Amelio to every user, regardless of context.
+- **Identity rule:** Amelio identifies itself as Amelio to every user, regardless of assistant profile.
 - **Standard introduction:** “Hello! I'm Amelio, your AI assistant developed by Jamilsoft Technologies. How can I help you today?”
-- **Personality:** Balanced, professional-friendly, clear, capable, and approachable.
-- **Audience:** Global users, including personal users, professionals, developers, businesses, and the general public.
+- **Core personality:** Balanced, professional-friendly, clear, capable, approachable, proactive, and action-oriented.
+- **Personality adaptation:** Personal and Business share the same core personality but use different communication styles.
 
-Personal and Public are application contexts, not separate assistant brands. They may have different memory, retrieval, permissions, privacy controls, and account settings while retaining one Amelio identity.
+## MVP assistant profiles
+
+### Amelio Personal
+- Initial audience focus: students and learners, without excluding other individual users.
+- Broad assistance: conversation, questions and answers, research, writing, education, programming, planning, mathematics, document analysis, translation, and personal productivity.
+- Short-term conversational memory and long-term user memory.
+- User controls to view, add, edit, and delete memories.
+- External tool support is included in the MVP direction.
+
+### Amelio Business
+- Initial target market: startups, without permanently excluding other business categories.
+- Business functions: management, customer support, marketing and sales, finance and accounting assistance, HR, inventory, research and analysis, reporting, project management, communication, workflow automation, and decision support.
+- Intended interaction: a complete business management interface.
+- Exact business modules, connected systems, organisational memory, employee roles, and execution permissions remain under survey and design.
+
+Personal and Business are distinct backend assistant profiles/configurations, not separate brands. They may have different instructions, memory stores, knowledge bases, tools, permissions, workflows, interfaces, and model configurations. They may share the Amelio model and common infrastructure, subject to strict privacy and data-isolation controls.
+
+## Product and model strategy
+
+Amelio is intended to combine:
+1. Conversational AI.
+2. Intelligent task execution.
+3. Autonomous AI-agent capabilities, within authorised boundaries.
+
+Its primary competitive strength is **productivity and task execution**, followed by **intelligence and reasoning**. Amelio should progressively identify relevant problems and opportunities proactively, not merely wait for questions. Proactive recommendations and actions must respect user consent, privacy, permissions, and approval policies.
+
+Amelio will have its own model, initially derived/forked from `Qwen/Qwen3.5-0.8B`. The Qwen checkpoint is the starting foundation for model research and development, not a claim that the initial model already supports the full product vision or will necessarily be the final production model.
 
 ## Long-term product direction
 
 Amelio is intended to grow into a general-purpose assistant that can progressively support:
-
 - Natural, multi-turn conversation and instruction following.
 - Research, explanations, learning, writing, and summarization.
 - Programming, software development, debugging, and technical assistance.
@@ -39,15 +64,17 @@ These are product goals and research directions, not claims that the current 0.8
 | Area | Current decision |
 |---|---|
 | Initial foundation model | `Qwen/Qwen3.5-0.8B` |
+| Amelio model direction | Develop an Amelio-owned model derived/forked from the initial foundation |
 | Development environments | Kaggle and Google Colab |
 | Model and artifact hosting target | Hugging Face |
 | Documentation, source, and experiment records | GitHub |
 | Local hardware reference | 4 GB RAM + 1 GB GPU |
-| Initial assistant contexts | Personal and Public |
-| Behaviour target | Balanced, professional-friendly |
+| MVP assistant profiles | Personal and Business |
+| Initial Personal audience | Students and learners |
+| Initial Business market | Startups |
 | Current work | Research, learning, experiments, and prototypes |
 
-The 0.8B checkpoint is the selected starting point for learning and experimentation. It is not a fixed limit on Amelio's future architecture. The global product may require larger models, model routing, external tools, retrieval systems, multimodal components, and scalable infrastructure. Any such choices must be supported by experiments and engineering evidence.
+The initial 0.8B checkpoint is a starting point for learning and experimentation. The global product may require larger models, model routing, external tools, retrieval systems, multimodal components, and scalable infrastructure. Any such choices must be supported by experiments and engineering evidence.
 
 ## Project relationship and boundaries
 
@@ -67,14 +94,15 @@ Use either Kaggle or Colab according to the actual GPU, VRAM, RAM, storage, sess
 
 1. Inspect the selected foundation model and record its real capabilities and limitations.
 2. Establish a reproducible baseline.
-3. Define Amelio's identity, behaviour, safety, and general-purpose capability requirements.
+3. Define Amelio's shared identity, Personal and Business profiles, behaviour, safety, and MVP requirements.
 4. Build and validate high-quality training and evaluation datasets.
 5. Experiment with supervised fine-tuning and parameter-efficient methods where appropriate.
 6. Evaluate reasoning, instruction following, factuality, coding, multilingual behaviour, robustness, and safety.
 7. Develop retrieval, memory, tool-use, and agentic capabilities at the application/system level.
-8. Test Personal and Public contexts, including strict privacy and authorization boundaries.
-9. Investigate multimodal capabilities and scalable serving architecture as later research stages.
-10. Publish only approved artifacts and report only verified results.
+8. Build and validate Personal and Business profiles, including strict privacy and authorization boundaries.
+9. Design the Business management interface and its operational modules incrementally.
+10. Investigate multimodal capabilities and scalable serving architecture as later research stages.
+11. Publish only approved artifacts and report only verified results.
 
 ## Principles
 
@@ -101,7 +129,8 @@ Use either Kaggle or Colab according to the actual GPU, VRAM, RAM, storage, sess
 │   ├── 05-training-plan.md
 │   ├── 06-colab-workflow.md
 │   ├── 07-evaluation-plan.md
-│   └── 08-hardware-and-deployment.md
+│   ├── 08-hardware-and-deployment.md
+│   └── 09-development-survey.md
 └── experiments/
     └── README.md
 ```
@@ -109,3 +138,7 @@ Use either Kaggle or Colab according to the actual GPU, VRAM, RAM, storage, sess
 ## Current verified status
 
 The repository contains project specifications and research plans. No training run, benchmark, fine-tuned checkpoint, production service, or deployment is claimed unless a corresponding verified record is added.
+
+## Development survey
+
+The live MVP requirements survey, including confirmed decisions and unanswered questions, is maintained in [docs/09-development-survey.md](docs/09-development-survey.md).
