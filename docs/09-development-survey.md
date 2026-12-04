@@ -91,6 +91,8 @@ Personal memory must be private, user-authorised and controllable. External tool
 | C2 | Business functions | **All listed functions (A–L).** |
 | C3 | How should a business interact with Amelio? | **D — Through a complete business management interface.** |
 | C4 | Should Amelio Business understand individual businesses? | **D — All of the above, with the depth and availability of business knowledge and organisational memory depending on the user's subscription.** |
+| C5 | Should Amelio Business execute business operations? | **D — Autonomous execution within authorised boundaries.** |
+| C6 | How should employees interact with Amelio? | **C — Role-based access for employees.** |
 
 Amelio Business's confirmed MVP function scope:
 1. Business management.
@@ -133,11 +135,11 @@ Amelio Business should support autonomous execution within authorised boundaries
 
 This decision establishes the intended autonomy direction. It does not authorise unrestricted execution or remove the need to define detailed permission, approval, audit and recovery mechanisms.
 
-**C6. How should employees interact with Amelio?**
-- A. One shared business account.
-- B. Separate employee accounts.
-- C. Role-based access for employees.
-- D. Multi-user organisational workspace with role-based permissions.
+**C6. How should employees interact with Amelio? — CONFIRMED: C**
+
+Amelio Business should support role-based access for employees. Access to business information, assistant capabilities, tools and operational actions should be governed by each employee's assigned role and permissions.
+
+The detailed role structure, permission matrix, administrator controls and account/workspace implementation remain to be specified. This decision confirms role-based access; it does not by itself settle every aspect of the multi-user interface or account architecture.
 
 **C7. Should each business have an isolated knowledge base and memory?**
 - A. Yes, mandatory.
@@ -392,4 +394,4 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 
 ## 7. Next survey item
 
-Continue with **C6 — How should employees interact with Amelio?**
+Continue with **C7 — Should each business have an isolated knowledge base and memory?**
