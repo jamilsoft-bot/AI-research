@@ -53,6 +53,23 @@ Personal and Public assistant configurations must remain logically separate. A p
 - Do not rely on the language model itself to enforce access control.
 - Review logs for accidental storage of private prompts or responses.
 
-## 8.7 Research-only status
+## 8.7 Long-term global product requirements
 
-No production deployment, service availability, performance level, or commercial readiness is claimed. These remain subjects for future experiments and verification.
+A globally accessible general-purpose assistant will require more than a hosted model checkpoint. Future engineering and evaluation should address:
+
+- Scalable inference and model-serving capacity.
+- Latency, uptime, monitoring, logging, and incident response.
+- Authentication, account isolation, authorization, and abuse prevention.
+- Privacy controls, data retention, deletion, and secure memory boundaries.
+- Search and retrieval infrastructure with source quality and freshness controls.
+- Tool orchestration with permission checks and auditable actions.
+- Multilingual support, accessibility, and regional usability.
+- Multimodal processing where supported.
+- Cost management, rate limits, and service reliability.
+- Clear user-facing limitations, safety policies, and support processes.
+
+These are future product requirements to investigate and implement in stages. They are not currently verified capabilities.
+
+## 8.8 Current implementation status
+
+The present work remains in the research, learning, and prototyping phase. No production deployment, global service availability, performance level, feature parity, or commercial readiness is claimed. Each capability must be implemented and validated before it is described as available.
