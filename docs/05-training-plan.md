@@ -4,7 +4,7 @@
 
 The current research direction is supervised fine-tuning (SFT) of the selected Qwen3.5-0.8B checkpoint, using a parameter-efficient method such as LoRA. QLoRA may be investigated if supported by the selected runtime and library versions.
 
-The purpose is to test whether the model learns the desired assistant behaviour—not to claim that training automatically creates a capable production assistant.
+The purpose is to test whether the selected small model learns useful Amelio behaviour and task patterns. This is an initial research stage in a much broader general-purpose assistant programme. Fine-tuning the 0.8B checkpoint alone is not expected to produce a system comparable in capability or scale to established global assistants.
 
 ## 5.2 Staged experiment
 
@@ -45,14 +45,32 @@ The purpose is to test whether the model learns the desired assistant behaviour�
 - Compare responses with retrieval disabled and enabled.
 - Test source relevance, citation/provenance handling, stale information, and access control.
 
-### Stage 5 — Two assistant profiles
+### Stage 5 — Personal and Public contexts
 
 - Configure Personal and Public usage contexts at the application layer while retaining the single Amelio identity.
 - Use distinct retrieval sources and permissions.
 - Test that public requests cannot access private records.
 - Test both contexts independently and verify that both identify themselves as Amelio.
 
-## 5.3 Parameters to record
+## 5.3 Broader capability research roadmap
+
+After establishing a reliable baseline and first fine-tuning results, investigate capabilities in controlled stages:
+
+1. General conversation, instruction following, and dialogue consistency.
+2. Knowledge assistance, research, explanation, and learning.
+3. Writing, editing, summarization, and translation.
+4. Coding, software engineering, debugging, and technical reasoning.
+5. Mathematics, structured reasoning, planning, and analysis.
+6. Retrieval and web-connected current-information workflows.
+7. Tool calling and agentic workflows with permission checks and human oversight.
+8. Personalization and user-controlled memory.
+9. Multilingual coverage and cross-cultural quality.
+10. Multimodal inputs and outputs where model and infrastructure support them.
+11. API, application, reliability, security, and scalable-serving development.
+
+This is a staged research roadmap. Do not treat any item as implemented until it has working code and evaluation evidence.
+
+## 5.4 Parameters to record
 
 At minimum:
 
@@ -72,14 +90,14 @@ At minimum:
 - Training duration and peak memory, where measurable.
 - Checkpoint location and artifact hash.
 
-## 5.4 Experimental discipline
+## 5.5 Experimental discipline
 
 Change one major variable at a time when practical. Keep a baseline run. Preserve failed runs and explain why they failed. Never replace recorded measurements with estimates.
 
-## 5.5 Expected limitations
+## 5.6 Expected limitations
 
 A 0.8B model is small. It may struggle with complex reasoning, long context, factual recall, tool planning, and nuanced instructions. Fine-tuning can also cause overfitting, loss of general capability, or memorization. Evaluation must identify these risks.
 
-## 5.6 Completion definition
+## 5.7 Completion definition
 
 A training stage is complete only when its configuration, artifacts, logs, and evaluation evidence are recorded. A notebook finishing without an error is not enough to establish that the model improved.
