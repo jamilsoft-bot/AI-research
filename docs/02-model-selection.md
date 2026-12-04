@@ -14,7 +14,7 @@ The research discussion considered the Qwen3.5 0.6B and 0.8B size options and se
 
 A larger parameter count can provide more representational capacity, but it also generally increases memory and compute requirements. The practical difference must be measured with the exact model revision, precision, runtime, context length, and inference configuration.
 
-The 0.8B selection is therefore the agreed experiment baseline—not a promise of superior benchmark performance.
+The 0.8B selection is therefore the agreed initial experiment baseline—not a promise of superior benchmark performance and not a commitment that the final global Amelio product must use a 0.8B model. A general-purpose assistant may ultimately require a larger model, multiple specialized models, model routing, external tools, retrieval, or a hybrid architecture. Those decisions should follow capability, cost, latency, and reliability evaluations.
 
 ## 2.3 Comparison framework: 0.6B vs 0.8B
 
