@@ -1,0 +1,85 @@
+# 5. Training Plan
+
+## 5.1 Planned approach
+
+The current research direction is supervised fine-tuning (SFT) of the selected Qwen3.5-0.8B checkpoint, using a parameter-efficient method such as LoRA. QLoRA may be investigated if supported by the selected runtime and library versions.
+
+The purpose is to test whether the model learns the desired assistant behaviour—not to claim that training automatically creates a capable production assistant.
+
+## 5.2 Staged experiment
+
+### Stage 0 — Reproducible baseline
+
+- Identify exact checkpoint and revision.
+- Load the model and tokenizer.
+- Run a fixed evaluation prompt set.
+- Save raw outputs and runtime observations.
+
+### Stage 1 — Dataset preparation
+
+- Prepare Dataset A (shared assistant behaviour).
+- Validate JSONL and chat template.
+- Deduplicate and review examples.
+- Create train, validation, and test splits.
+- Record dataset version and counts.
+
+### Stage 2 — Fine-tuning
+
+- Load the same base checkpoint.
+- Configure the selected SFT trainer.
+- Apply LoRA or another justified parameter-efficient method.
+- Set and record random seed where supported.
+- Record all hyperparameters and library versions.
+- Save checkpoints and training logs.
+
+### Stage 3 — Evaluation
+
+- Run the same fixed prompts against the original and fine-tuned models.
+- Compare instruction following, factuality, clarity, uncertainty, and privacy behaviour.
+- Record regressions as well as improvements.
+- Do not select a checkpoint based only on training loss.
+
+### Stage 4 — Retrieval experiment
+
+- Add a small, controlled retrieval source.
+- Compare responses with retrieval disabled and enabled.
+- Test source relevance, citation/provenance handling, stale information, and access control.
+
+### Stage 5 — Two assistant profiles
+
+- Configure Personal and Public profiles at the application layer.
+- Use distinct retrieval sources and permissions.
+- Test that public requests cannot access private records.
+- Test both profiles independently.
+
+## 5.3 Parameters to record
+
+At minimum:
+
+- Model ID and revision.
+- Tokenizer ID and revision.
+- Dataset version and split counts.
+- Training library versions.
+- Method (full fine-tuning, LoRA, QLoRA, etc.).
+- Quantization settings, if any.
+- Sequence length.
+- Batch size and gradient accumulation.
+- Learning rate and scheduler.
+- Epochs or maximum steps.
+- Warmup and weight decay.
+- Random seed.
+- GPU type and available VRAM.
+- Training duration and peak memory, where measurable.
+- Checkpoint location and artifact hash.
+
+## 5.4 Experimental discipline
+
+Change one major variable at a time when practical. Keep a baseline run. Preserve failed runs and explain why they failed. Never replace recorded measurements with estimates.
+
+## 5.5 Expected limitations
+
+A 0.8B model is small. It may struggle with complex reasoning, long context, factual recall, tool planning, and nuanced instructions. Fine-tuning can also cause overfitting, loss of general capability, or memorization. Evaluation must identify these risks.
+
+## 5.6 Completion definition
+
+A training stage is complete only when its configuration, artifacts, logs, and evaluation evidence are recorded. A notebook finishing without an error is not enough to establish that the model improved.
