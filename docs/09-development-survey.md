@@ -122,11 +122,16 @@ Amelio Business should support all of the following:
 
 **Subscription condition:** The available depth, capacity, features or usage limits for business-specific knowledge and persistent organisational memory will depend on the user's subscription plan. Subscription tiers must not weaken essential privacy, security, or organisation-isolation protections.
 
-**C5. Should Amelio Business execute business operations?**
-- A. Recommendations only.
-- B. Execute after user approval.
-- C. Configurable permissions and approval levels.
-- D. Autonomous execution within authorised boundaries.
+**C5. Should Amelio Business execute business operations? — CONFIRMED: D**
+
+Amelio Business should support autonomous execution within authorised boundaries. Its autonomy must remain constrained by:
+- Explicit permissions granted by the business and its authorised administrators.
+- Role-based access and the authority of the employee or user initiating a task.
+- Configurable approval requirements for sensitive, high-impact or otherwise restricted operations.
+- Risk-aware execution controls, with clear records of actions and outcomes.
+- The business's data-isolation, privacy and security policies.
+
+This decision establishes the intended autonomy direction. It does not authorise unrestricted execution or remove the need to define detailed permission, approval, audit and recovery mechanisms.
 
 **C6. How should employees interact with Amelio?**
 - A. One shared business account.
@@ -387,4 +392,4 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 
 ## 7. Next survey item
 
-Continue with **C5 — Should Amelio Business execute business operations?**
+Continue with **C6 — How should employees interact with Amelio?**
