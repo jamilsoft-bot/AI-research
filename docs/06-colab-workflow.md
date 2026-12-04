@@ -1,14 +1,16 @@
-# 6. Google Colab Workflow
+# 6. Kaggle and Google Colab Workflow
 
-## 6.1 Role of Colab
+## 6.1 Roles of Kaggle and Google Colab
 
-Google Colab is the selected development and experimentation environment. The actual GPU type, VRAM, RAM, runtime duration, and package availability depend on the session and account. Check them at the start of every run.
+Kaggle and Google Colab are the selected development and experimentation environments. Both may be used for model loading, dataset preparation, fine-tuning, evaluation, and notebook-based experiments. Choose the environment for each run based on the available accelerator, VRAM, system RAM, disk space, session duration, package compatibility, and storage options. These resources vary by account and session; inspect and record them at the beginning of every run.
+
+Use both environments flexibly rather than treating either as the exclusive development platform. Keep notebooks portable where practical, and document environment-specific setup differences.
 
 ## 6.2 Notebook sequence
 
 The planned notebook sequence is:
 
-1. `01_environment_and_model_setup.ipynb` — inspect runtime, install compatible dependencies, load model and tokenizer.
+1. `01_environment_and_model_setup.ipynb` — inspect Kaggle or Colab runtime, install compatible dependencies, load model and tokenizer.
 2. `02_base_model_baseline.ipynb` — run baseline prompts and save outputs.
 3. `03_dataset_validation.ipynb` — validate JSONL, inspect examples, check splits and token lengths.
 4. `04_sft_lora_experiment.ipynb` — run the first controlled fine-tuning experiment.
@@ -19,7 +21,7 @@ These notebooks are a planned structure. They are not yet claimed to exist or ha
 
 ## 6.3 Runtime setup checklist
 
-At the beginning of a session:
+At the beginning of every Kaggle or Colab session:
 
 - Record date and runtime type.
 - Identify GPU model and available VRAM.
@@ -42,7 +44,7 @@ Each experiment should save:
 - Output checkpoint or adapter reference.
 - A short result summary and known limitations.
 
-Do not rely on a temporary Colab runtime as the only copy of important work.
+Do not rely on a temporary Kaggle or Colab runtime as the only copy of important work.
 
 ## 6.5 Artifact storage
 
@@ -52,7 +54,7 @@ Use Hugging Face for model artifacts when appropriate. Large model weights shoul
 
 ## 6.6 Practical constraints
 
-Free or limited Colab sessions can disconnect, change GPU availability, or impose resource limits. Save checkpoints and logs at sensible intervals. If a run does not fit, reduce memory pressure or revise the experiment rather than claiming that it completed.
+Kaggle and Colab sessions can disconnect, change accelerator availability, or impose resource limits. Exact limits depend on the platform, account, and current session. Save checkpoints and logs at sensible intervals. If a run does not fit, reduce memory pressure or revise the experiment rather than claiming that it completed.
 
 ## 6.7 Dependency discipline
 
