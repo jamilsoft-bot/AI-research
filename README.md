@@ -9,14 +9,14 @@ A standalone experimental project for learning how small language models work, p
 | Area | Decision |
 |---|---|
 | Model | `Qwen/Qwen3.5-0.8B` |
-| Development environment | Google Colab |
+| Development environments | Kaggle and Google Colab |
 | Model hosting / deployment target | Hugging Face |
 | Local hardware reference | 4 GB RAM + 1 GB GPU |
 | Documentation and experiment records | GitHub |
 | Intended assistant audiences | Personal and public |
 | Client-facing personality | Professional-friendly |
 
-The project explores a special assistant concept with two usage contexts—Personal Assistant and Public Assistant—built around one shared model foundation. Personal and public knowledge must remain separated.
+The assistant's name is **Amelio**. Amelio identifies itself as Amelio to both personal and public users. It uses one shared model foundation with two application-level contexts—Personal and Public. The identity and conversational personality remain consistent; memory, retrieval sources, permissions, and data access differ by context. The standard introduction is: “Hello! I'm Amelio, your AI assistant developed by Jamilsoft Technologies. How can I help you today?”
 
 ## Important scope boundary
 
@@ -29,7 +29,7 @@ This is an independent research project. It is **not** part of Jamilsoft Studio,
 - [Assistant behaviour specification](docs/03-assistant-behaviour.md)
 - [Dataset architecture](docs/04-dataset-architecture.md)
 - [Training plan](docs/05-training-plan.md)
-- [Google Colab workflow](docs/06-colab-workflow.md)
+- [Kaggle and Google Colab workflow](docs/06-colab-workflow.md)
 - [Evaluation plan](docs/07-evaluation-plan.md)
 - [Hardware and deployment constraints](docs/08-hardware-and-deployment.md)
 - [Experiment log](experiments/README.md)
@@ -41,7 +41,7 @@ This is an independent research project. It is **not** part of Jamilsoft Studio,
 3. Fine-tune with a parameter-efficient method such as LoRA; investigate QLoRA where the runtime supports it.
 4. Compare the fine-tuned model with the original model.
 5. Add retrieval for knowledge that should not be embedded in model weights.
-6. Test Personal and Public assistant configurations independently.
+6. Test Amelio's Personal and Public configurations independently while preserving one shared assistant identity.
 7. Record results, limitations, failures, and reproducible settings.
 
 ## Principles
