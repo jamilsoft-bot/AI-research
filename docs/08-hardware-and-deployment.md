@@ -1,0 +1,57 @@
+# 8. Hardware and Deployment Constraints
+
+## 8.1 Confirmed local hardware reference
+
+The local hardware reference for this research is:
+
+- System RAM: 4 GB.
+- GPU memory: 1 GB.
+
+These values describe the local machine context supplied for planning. They are not a benchmark and do not establish that full training or inference will fit locally.
+
+## 8.2 Environment responsibilities
+
+| Environment | Intended responsibility |
+|---|---|
+| Google Colab | Model loading, dataset experiments, fine-tuning, and evaluation |
+| Hugging Face | Model hosting and deployment target for approved artifacts |
+| GitHub | Documentation, notebooks, configuration examples, and experiment records |
+| Local machine | Lightweight inspection and experiments only when resource limits permit |
+
+## 8.3 Local hardware expectations
+
+A 0.8B model can still require substantial memory depending on precision, context length, runtime overhead, and inference implementation. The local GPU reference of 1 GB is especially constrained.
+
+Do not assume that a model will fit simply because its parameter count is below one billion. Measure actual memory use. Quantization can reduce memory requirements but introduces compatibility and quality trade-offs.
+
+## 8.4 Hugging Face publishing boundary
+
+Before publishing any model or dataset:
+
+- Confirm the source model license and derivative-work requirements.
+- Confirm dataset rights and permissions.
+- Remove private user data and secrets.
+- Decide whether the repository should be public or private.
+- Include a model card describing intended use and limitations.
+- Identify the exact base model and training method.
+- Include evaluation results only when actually measured.
+- Avoid implying that a research checkpoint is production-ready.
+
+## 8.5 Deployment concept
+
+The deployment research target is Hugging Face. The exact hosting mechanism—such as a model repository, inference endpoint, or application space—should be selected after testing model compatibility, resource needs, access requirements, and cost.
+
+Personal and Public assistant configurations must remain logically separate. A public deployment must never have access to private Personal Assistant retrieval sources.
+
+## 8.6 Security principles
+
+- Never place API tokens or credentials in notebooks committed to GitHub.
+- Use environment secrets or an appropriate secret manager.
+- Do not expose private datasets in public repositories.
+- Enforce authorization in the application before retrieval.
+- Do not rely on the language model itself to enforce access control.
+- Review logs for accidental storage of private prompts or responses.
+
+## 8.7 Research-only status
+
+No production deployment, service availability, performance level, or commercial readiness is claimed. These remain subjects for future experiments and verification.
