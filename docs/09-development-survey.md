@@ -93,6 +93,7 @@ Personal memory must be private, user-authorised and controllable. External tool
 | C4 | Should Amelio Business understand individual businesses? | **D — All of the above, with the depth and availability of business knowledge and organisational memory depending on the user's subscription.** |
 | C5 | Should Amelio Business execute business operations? | **D — Autonomous execution within authorised boundaries.** |
 | C6 | How should employees interact with Amelio? | **C — Role-based access for employees.** |
+| C7 | Should each business have an isolated knowledge base and memory? | **A — Yes, mandatory. Each business must have its own isolated knowledge base and organisational memory.** |
 
 Amelio Business's confirmed MVP function scope:
 1. Business management.
@@ -141,10 +142,11 @@ Amelio Business should support role-based access for employees. Access to busine
 
 The detailed role structure, permission matrix, administrator controls and account/workspace implementation remain to be specified. This decision confirms role-based access; it does not by itself settle every aspect of the multi-user interface or account architecture.
 
-**C7. Should each business have an isolated knowledge base and memory?**
-- A. Yes, mandatory.
-- B. Optional depending on subscription.
-- C. No.
+**C7. Should each business have an isolated knowledge base and memory? — CONFIRMED: A**
+
+Every business must have its own isolated knowledge base and organisational memory. Business-specific documents, records, learned context and persistent organisational information must remain separated from those of every other business. One organisation's knowledge must never be exposed to another organisation through retrieval, memory, tools, model context or administrative interfaces.
+
+This isolation is mandatory and must not depend on subscription tier. Subscription plans may change capacity or available features, but must not weaken the separation or security of business data.
 
 ### Part D — Shared intelligence
 
@@ -394,4 +396,4 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 
 ## 7. Next survey item
 
-Continue with **C7 — Should each business have an isolated knowledge base and memory?**
+Continue with **D1 — How should Amelio Personal and Amelio Business use AI models?**
