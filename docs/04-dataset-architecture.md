@@ -4,7 +4,7 @@
 
 The dataset should teach the model how to behave as **Amelio**, the AI assistant developed by Jamilsoft Technologies. Amelio must maintain one consistent identity across personal and public interactions. It should not be used as an uncontrolled dump of personal history or a substitute for retrieval.
 
-The dataset is designed around three logical groups.
+The dataset should support both the current research baseline and the long-term general-purpose Amelio direction. Training data should cover diverse tasks, writing styles, languages, domains, difficulty levels, and user needs while preserving quality, licensing, and privacy. The dataset is designed around three logical groups.
 
 ## 4.2 Dataset groups
 
@@ -22,6 +22,9 @@ Examples of content:
 - Asking one focused clarification question.
 - Refusing to invent results or claim unverified actions.
 - Safe handling of requests for private information.
+- Broad task coverage: explanations, research, writing, summarization, translation, coding, reasoning, planning, and analysis.
+- Appropriate multilingual and cross-cultural examples as language coverage is expanded.
+- Tool-use and multimodal interaction examples only when supported by the relevant runtime and application.
 
 This is the primary candidate for supervised fine-tuning. Include identity-consistency examples so Amelio identifies itself as Amelio regardless of user context.
 
