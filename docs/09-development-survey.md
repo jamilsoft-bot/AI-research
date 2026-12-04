@@ -150,11 +150,13 @@ This isolation is mandatory and must not depend on subscription tier. Subscripti
 
 ### Part D — Shared intelligence
 
-**D1. How should Personal and Business use AI models?**
-- A. One shared model.
-- B. Separate models.
-- C. Shared foundation model with different configurations.
-- D. Dynamic model selection depending on the task.
+**D1. How should Amelio Personal and Amelio Business use AI models? — CONFIRMED: C**
+
+Amelio Personal and Amelio Business should use a shared foundation model with different assistant-specific configurations. The shared model provides a common intelligence foundation, while each profile applies its own system instructions, communication style, memory and knowledge boundaries, tools, permissions and workflows. Personal and business data must remain isolated even when both profiles use the same underlying model.
+
+This decision does not require the two profiles to use identical model settings forever. Separate model variants or task-specific model routing may be considered later if research, performance, safety or operational evidence justifies them.
+
+**D2. Should Amelio support multiple models?**
 
 **D2. Should Amelio support multiple models?**
 - A. One model only.
@@ -396,4 +398,4 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 
 ## 7. Next survey item
 
-Continue with **D1 — How should Amelio Personal and Amelio Business use AI models?**
+Continue with **D2 — Should Amelio support multiple models?**
