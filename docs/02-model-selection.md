@@ -43,7 +43,7 @@ Do not silently treat these as interchangeable. Record the exact model repositor
 
 Before fine-tuning:
 
-1. Load the exact selected checkpoint in a clean Colab session.
+1. Load the exact selected checkpoint in a clean Kaggle or Google Colab session.
 2. Record the model ID and revision.
 3. Record tokenizer and generation settings.
 4. Run a fixed set of representative prompts.
@@ -59,6 +59,6 @@ Before fine-tuning:
 - Context length and tokenizer configuration.
 - Whether the chosen checkpoint is base or instruction-tuned.
 - Supported quantization and inference methods.
-- Compatibility with the selected Colab GPU.
+- Compatibility with the selected Kaggle or Colab GPU.
 
 The repository intentionally avoids hard-coding unverified benchmark scores or hardware claims.
