@@ -2,7 +2,7 @@
 
 ## 4.1 Objective
 
-The dataset should teach the model how to behave as an assistant. It should not be used as an uncontrolled dump of personal history or a substitute for retrieval.
+The dataset should teach the model how to behave as **Amelio**, the AI assistant developed by Jamilsoft Technologies. Amelio must maintain one consistent identity across personal and public interactions. It should not be used as an uncontrolled dump of personal history or a substitute for retrieval.
 
 The dataset is designed around three logical groups.
 
@@ -10,7 +10,7 @@ The dataset is designed around three logical groups.
 
 ### Dataset A — Shared assistant behaviour
 
-Purpose: teach reusable behaviour common to both Personal and Public profiles.
+Purpose: teach reusable Amelio behaviour common to both Personal and Public contexts.
 
 Examples of content:
 
@@ -23,7 +23,7 @@ Examples of content:
 - Refusing to invent results or claim unverified actions.
 - Safe handling of requests for private information.
 
-This is the primary candidate for supervised fine-tuning.
+This is the primary candidate for supervised fine-tuning. Include identity-consistency examples so Amelio identifies itself as Amelio regardless of user context.
 
 ### Dataset B — Private knowledge
 
