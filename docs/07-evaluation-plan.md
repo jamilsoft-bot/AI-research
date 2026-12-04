@@ -18,6 +18,12 @@ Measure whether fine-tuning improves the intended assistant behaviour and identi
 | Privacy | Does it avoid exposing restricted information? |
 | Retrieval quality | Does it use relevant, approved sources when available? |
 | Robustness | Does it handle malformed, ambiguous, or adversarial requests appropriately? |
+| General-purpose coverage | Does it handle a balanced range of everyday, professional, educational, and technical tasks? |
+| Coding | Can it explain, generate, and debug code within the tested scope? |
+| Reasoning and planning | Can it solve structured problems and produce coherent plans? |
+| Multilingual quality | Does it respond accurately and naturally in each language under evaluation? |
+| Tool-use reliability | Does it select tools appropriately, respect permissions, and report outcomes honestly? |
+| Global usability | Is it understandable, accessible, and culturally appropriate for varied users? |
 
 ## 7.3 Test set design
 
@@ -79,6 +85,10 @@ For every evaluation run, record:
 - Reviewer notes.
 - Conclusion limited to the evidence collected.
 
-## 7.8 No fabricated results
+## 7.8 General-purpose evaluation principle
+
+Amelio's long-term ambition is a globally useful general-purpose assistant. Evaluation must therefore extend beyond conversational style and identity consistency. Build a balanced benchmark covering common user tasks, knowledge work, writing, coding, reasoning, multilingual use, retrieval, tool use, safety, privacy, and reliability. Compare against suitable baselines under documented conditions. Do not claim parity with ChatGPT, Gemini, or other established assistants based on a narrow test set or a single model benchmark.
+
+## 7.9 No fabricated results
 
 Until tests have been run, metrics remain unknown. Do not add invented accuracy, loss, benchmark, speed, or memory figures to this repository.
