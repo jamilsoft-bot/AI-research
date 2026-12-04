@@ -2,9 +2,11 @@
 
 ## 2.1 Selected baseline
 
-The chosen model for this research is:
+The chosen initial foundation model for this research is:
 
 `Qwen/Qwen3.5-0.8B`
+
+The project requirement is to develop an **Amelio-owned model derived/forked from this initial foundation**. The exact technical workflow—such as continued pretraining, supervised fine-tuning, parameter-efficient adaptation, or a combination—must be selected and recorded through experiments. The word "forked" establishes the intended Amelio model lineage; it should not be used to imply that a trained derivative or released checkpoint already exists.
 
 The model choice is a project decision for experimentation and learning. It is not a claim that this model is the best model for every task or that it will run comfortably on every target device.
 
@@ -33,7 +35,6 @@ Do not infer a guaranteed quality difference from parameter count alone. Compare
 The exact repository identifier and available model variants must be checked on Hugging Face before downloading or training. Record whether the checkpoint is a base/pretrained model or an instruction-tuned/post-trained model.
 
 This distinction matters:
-
 - A **base model** is primarily pretrained to continue text and may need instruction fine-tuning to behave like an assistant.
 - An **instruction-tuned model** has already received additional training to follow instructions and may be a useful behavioural baseline.
 
@@ -42,14 +43,13 @@ Do not silently treat these as interchangeable. Record the exact model repositor
 ## 2.5 Baseline procedure
 
 Before fine-tuning:
-
 1. Load the exact selected checkpoint in a clean Kaggle or Google Colab session.
 2. Record the model ID and revision.
 3. Record tokenizer and generation settings.
 4. Run a fixed set of representative prompts.
 5. Save outputs without editing them.
 6. Record runtime, memory use, errors, and limitations.
-7. Use the same prompt set later to evaluate the fine-tuned model.
+7. Use the same prompt set later to evaluate the Amelio-derived model.
 
 ## 2.6 Model facts to verify during implementation
 
@@ -62,3 +62,11 @@ Before fine-tuning:
 - Compatibility with the selected Kaggle or Colab GPU.
 
 The repository intentionally avoids hard-coding unverified benchmark scores or hardware claims.
+
+## 2.7 Amelio model ownership and profile use
+
+Amelio is intended to have its own model lineage derived/forked from Qwen3.5-0.8B. The model is a shared intelligence foundation candidate for both Amelio Personal and Amelio Business. The two assistant profiles may apply different system instructions, retrieval sources, memory stores, tools, permissions and workflows without requiring separate model identities.
+
+Separate model variants or specialist models may be considered later if measured requirements justify them. No decision to train or deploy separate Personal and Business checkpoints has been made.
+
+Model weights must not become a storage mechanism for private personal records or confidential business data. Keep user- and organisation-specific knowledge in appropriately isolated application-managed memory and retrieval systems.
