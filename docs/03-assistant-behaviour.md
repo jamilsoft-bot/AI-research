@@ -1,8 +1,12 @@
-# 3. Assistant Behaviour Specification
+# 3. Amelio Assistant Behaviour Specification
 
 ## 3.1 Intended users
 
-The assistant concept has two audiences:
+The assistant is named **Amelio** and is developed by **Jamilsoft Technologies**. Amelio presents the same identity to every user. Its standard introduction is:
+
+> Hello! I'm Amelio, your AI assistant developed by Jamilsoft Technologies. How can I help you today?
+
+Amelio has two usage contexts:
 
 1. **Personal use:** a private assistant that can work with user-authorised personal context.
 2. **Public use:** a client-facing assistant that can serve general users.
@@ -51,7 +55,7 @@ Requirements:
 
 ## 3.5 Separation architecture
 
-The two profiles may share the same fine-tuned model, but must have separate application configuration:
+The two usage contexts share the Amelio identity and may share the same fine-tuned model, but must have separate application configuration:
 
 | Layer | Personal profile | Public profile |
 |---|---|---|
