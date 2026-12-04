@@ -47,10 +47,10 @@ The purpose is to test whether the model learns the desired assistant behaviourâ
 
 ### Stage 5 â€” Two assistant profiles
 
-- Configure Personal and Public profiles at the application layer.
+- Configure Personal and Public usage contexts at the application layer while retaining the single Amelio identity.
 - Use distinct retrieval sources and permissions.
 - Test that public requests cannot access private records.
-- Test both profiles independently.
+- Test both contexts independently and verify that both identify themselves as Amelio.
 
 ## 5.3 Parameters to record
 
