@@ -90,6 +90,7 @@ Personal memory must be private, user-authorised and controllable. External tool
 | C1 | Initial target market | **D — Startups.** This is the initial market focus, not a permanent exclusion of other business categories. |
 | C2 | Business functions | **All listed functions (A–L).** |
 | C3 | How should a business interact with Amelio? | **D — Through a complete business management interface.** |
+| C4 | Should Amelio Business understand individual businesses? | **D — All of the above, with the depth and availability of business knowledge and organisational memory depending on the user's subscription.** |
 
 Amelio Business's confirmed MVP function scope:
 1. Business management.
@@ -113,11 +114,13 @@ All questions below are open. Options are prompts for discussion, not approved r
 
 ### Part C — Business operations (continued)
 
-**C4. Should Amelio Business understand individual businesses?**
-- A. General business knowledge only.
-- B. Business-specific information supplied by users.
-- C. Persistent organisational knowledge and memory.
-- D. All of the above.
+**C4. Should Amelio Business understand individual businesses? — CONFIRMED: D**
+Amelio Business should support all of the following:
+- General business knowledge.
+- Business-specific information supplied by users.
+- Persistent organisational knowledge and memory.
+
+**Subscription condition:** The available depth, capacity, features or usage limits for business-specific knowledge and persistent organisational memory will depend on the user's subscription plan. Subscription tiers must not weaken essential privacy, security, or organisation-isolation protections.
 
 **C5. Should Amelio Business execute business operations?**
 - A. Recommendations only.
@@ -384,4 +387,4 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 
 ## 7. Next survey item
 
-Continue with **C4 — Should Amelio Business understand individual businesses?**
+Continue with **C5 — Should Amelio Business execute business operations?**
