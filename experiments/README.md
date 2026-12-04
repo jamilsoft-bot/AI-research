@@ -2,6 +2,10 @@
 
 Use this directory to record actual research runs. Keep one file per experiment or maintain a structured log with stable experiment IDs.
 
+## Project context
+
+Experiments support the long-term development of Amelio as a globally useful, general-purpose AI assistant. The initial Qwen3.5-0.8B work is a learning and research baseline, not the assumed final model architecture.
+
 ## Current status
 
 No training or benchmark result has been recorded in this repository yet. The following are planned experiment stages, not completed runs.
@@ -15,7 +19,10 @@ No training or benchmark result has been recorded in this repository yet. The fo
 | EXP-003 | Run first LoRA supervised fine-tuning experiment | Planned |
 | EXP-004 | Compare base and fine-tuned model | Planned |
 | EXP-005 | Test retrieval with approved public knowledge | Planned |
-| EXP-006 | Test Personal/Public profile separation | Planned |
+| EXP-006 | Test Personal/Public context separation under one Amelio identity | Planned |
+| EXP-007 | Evaluate general-purpose task coverage baseline | Planned |
+| EXP-008 | Evaluate multilingual behaviour on selected languages | Planned |
+| EXP-009 | Prototype permissioned tool-use workflow | Planned |
 
 ## Experiment record template
 
