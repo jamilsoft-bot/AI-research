@@ -13,7 +13,8 @@ These values describe the local machine context supplied for planning. They are 
 
 | Environment | Intended responsibility |
 |---|---|
-| Google Colab | Model loading, dataset experiments, fine-tuning, and evaluation |
+| Kaggle | Model loading, dataset experiments, fine-tuning, and evaluation, depending on available session resources |
+| Google Colab | Model loading, dataset experiments, fine-tuning, and evaluation, depending on available session resources |
 | Hugging Face | Model hosting and deployment target for approved artifacts |
 | GitHub | Documentation, notebooks, configuration examples, and experiment records |
 | Local machine | Lightweight inspection and experiments only when resource limits permit |
@@ -39,7 +40,7 @@ Before publishing any model or dataset:
 
 ## 8.5 Deployment concept
 
-The deployment research target is Hugging Face. The exact hosting mechanism—such as a model repository, inference endpoint, or application space—should be selected after testing model compatibility, resource needs, access requirements, and cost.
+The assistant identity is **Amelio**, developed by Jamilsoft Technologies. Amelio presents the same name and identity in both Personal and Public contexts. The deployment research target is Hugging Face. The exact hosting mechanism—such as a model repository, inference endpoint, or application space—should be selected after testing model compatibility, resource needs, access requirements, and cost.
 
 Personal and Public assistant configurations must remain logically separate. A public deployment must never have access to private Personal Assistant retrieval sources.
 
