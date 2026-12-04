@@ -158,11 +158,13 @@ This decision does not require the two profiles to use identical model settings 
 
 **D2. Should Amelio support multiple models?**
 
-**D2. Should Amelio support multiple models?**
-- A. One model only.
-- B. Multiple models from the same provider.
-- C. Multiple models from different providers.
-- D. Flexible multi-provider model architecture.
+**D2. Should Amelio support multiple models? — CONFIRMED: D**
+
+Amelio should use a flexible, multi-provider model architecture. It should be designed to integrate and coordinate multiple AI models from different providers, while retaining the ability to use Jamilsoft-developed models such as Amelio's own model.
+
+The architecture should avoid unnecessary dependence on a single model provider. Model selection, integration and routing policies should account for task suitability, capability, quality, latency, cost, availability, privacy, security and operational requirements. Provider integrations and model choices must remain subject to data-protection rules and the applicable Personal or Business permissions.
+
+This decision establishes architectural flexibility; it does not require every provider or model to be integrated into the MVP. Initial integrations and routing behaviour remain to be determined through research and implementation planning.
 
 **D3. What should happen when the primary model cannot handle a task?**
 - A. Admit its limitation.
@@ -398,4 +400,4 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 
 ## 7. Next survey item
 
-Continue with **D2 — Should Amelio support multiple models?**
+Continue with **D3 — What should happen when the primary model cannot handle a task?**
