@@ -432,3 +432,10 @@ The project owner approved the sequence **Bigram language model → Simple RNN �
 The first Bigram language-model baseline will use **character-level prediction**. This keeps the initial vocabulary and training pipeline simple and avoids introducing tokenizer complexity before the baseline is validated. Token/subword representations remain a later research option; this decision applies to the first Bigram stage only.
 
 See [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md) for the technical rationale and implementation notes.
+
+
+## 10. Version 0.1 training corpus — RECOMMENDED BASELINE 2026-12-29
+
+The recommended first training corpus is a small, curated English-language collection of public-domain texts whose reuse status is checked before use. Begin with roughly 1–5 MB of cleaned plain text, document every source and its rights assessment, exclude private or unclear-rights material, and reserve whole documents for validation/testing. The first experiment is English-only to keep the baseline manageable; this does not limit Amelio's eventual language coverage.
+
+See [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md) for corpus preparation and evaluation-split requirements.
