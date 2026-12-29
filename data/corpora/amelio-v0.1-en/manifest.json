@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "cleaned_review_candidates_committed;human_final_review_and_rights_clearance_pending",
+  "status": "human_content_review_approved;worldwide_rights_screening_preliminary;exact_edition_and_jurisdiction_clearance_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -24,11 +24,15 @@
       "raw_bytes": 757562,
       "github_blob_sha": "d211f96796fee5b7aa4c7d5901b90a6622b5f3f4",
       "sha256": null,
-      "review_status": "cleaned_candidate_created_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Separate George Saintsbury preface and Hugh Thomson illustration material detected; exclude from training text.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg1342.txt",
       "cleaned_github_blob_sha": "7b03a21daf4600140fa261e4c34fec3efebd55de",
-      "cleaned_sha256": null
+      "cleaned_sha256": "531e3171376bf2592ba92b25e92f91b3a9f6ee240224e00c4373e7993c8988f6",
+      "cleaned_bytes": 696770,
+      "cleaned_code_points": 688246,
+      "cleaned_line_count": 13476,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg98",
@@ -47,11 +51,15 @@
       "raw_bytes": 790914,
       "github_blob_sha": "769bcc937bcca133d87a87b4556fcb9581d99ab4",
       "sha256": null,
-      "review_status": "cleaned_candidate_created_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and any edition-specific material before cleaning.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg98.txt",
       "cleaned_github_blob_sha": "8a32eb1f38d8f0632fd1050dd4a8dec549fe27ce",
-      "cleaned_sha256": null
+      "cleaned_sha256": "c7256e829aaead6511bc08af0bc19d196bf939ef398723ee728a97dc60f2d0fd",
+      "cleaned_bytes": 769756,
+      "cleaned_code_points": 755860,
+      "cleaned_line_count": 15836,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg74",
@@ -70,11 +78,15 @@
       "raw_bytes": 425085,
       "github_blob_sha": "f0a8e866c03f441f98f302d60a75747542f62a05",
       "sha256": null,
-      "review_status": "cleaned_candidate_created_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Mark Twain preface and illustration list/placeholders detected; retain author-authored preface only if confirmed as part of source work; exclude illustration material.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg74.txt",
       "cleaned_github_blob_sha": "08036057ca908d8203ec2cb86e564b7a27494a6d",
-      "cleaned_sha256": null
+      "cleaned_sha256": "520319c9f8d7db224493cdc0d51682eee1f581634c1a5a0d344025f1b48376df",
+      "cleaned_bytes": 399660,
+      "cleaned_code_points": 387027,
+      "cleaned_line_count": 8458,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg55",
@@ -93,11 +105,15 @@
       "raw_bytes": 232099,
       "github_blob_sha": "b52db03b7e2ad647176f444d41e95794655e5fe6",
       "sha256": null,
-      "review_status": "cleaned_candidate_created_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Gutenberg wrapper and illustration placeholders detected; verify the introduction is author-authored before retaining.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg55.txt",
       "cleaned_github_blob_sha": "e8b1d82307ffb0608de8129b4bd419a61bd91d53",
-      "cleaned_sha256": null
+      "cleaned_sha256": "dfdb465ef36a1d23958b01243829ba6e3b3ba4adf26c9eca58801223e86861e7",
+      "cleaned_bytes": 211689,
+      "cleaned_code_points": 206805,
+      "cleaned_line_count": 4715,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg11",
@@ -116,11 +132,15 @@
       "raw_bytes": 170549,
       "github_blob_sha": "768effcf099109010e147c8db322d726f44967b0",
       "sha256": null,
-      "review_status": "cleaned_candidate_created_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Edition identifies itself as Millennium Fulcrum Edition 3.0; screen edition-specific editorial contributions and illustration placeholders.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg11.txt",
       "cleaned_github_blob_sha": "a4acfc50733d144758950012205eabb576350463",
-      "cleaned_sha256": null
+      "cleaned_sha256": "e0bda77be1f5bf8be80a8465a6b34044efbb4e82883815ba017f488e860043b8",
+      "cleaned_bytes": 150010,
+      "cleaned_code_points": 143523,
+      "cleaned_line_count": 3343,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg113",
@@ -139,11 +159,15 @@
       "raw_bytes": 465464,
       "github_blob_sha": "8de5a02ceb797752f50c342fea08440dc894ac76",
       "sha256": null,
-      "review_status": "cleaned_candidate_created_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and edition-specific material before cleaning.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg113.txt",
       "cleaned_github_blob_sha": "d4f7a1fe8d9eea63691abcaeba1985cdd8450bef",
-      "cleaned_sha256": null
+      "cleaned_sha256": "f7a24d0054cabfad0f270c77a0835886db18d2a729c6e4ad98a96528eb98b552",
+      "cleaned_bytes": 445088,
+      "cleaned_code_points": 427719,
+      "cleaned_line_count": 9431,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     }
   ],
   "split": {
@@ -159,7 +183,7 @@
     "test": [
       "pg113"
     ],
-    "status": "source_level_split_assignment_preserved;cleaned_candidates_pending_final_approval"
+    "status": "source_level_split_assignment_preserved;human_content_review_approved;rights_and_integrity_pending"
   },
   "retrieval": {
     "retrieval_date": "2026-12-29",
@@ -167,7 +191,7 @@
     "source_policy": "Raw Project Gutenberg plain-text files are committed unchanged in this directory. GitHub file sizes and blob identifiers are recorded as repository references; these are not SHA-256 hashes. Each file still requires byte-level SHA-256 verification, edition screening, and extraction of the literary work."
   },
   "cleaning": {
-    "status": "first_cleaning_pass_committed;human_final_review_pending",
+    "status": "cleaning_reproducible;human_content_review_approved;rights_and_integrity_pending",
     "rules": [
       "Preserve raw Project Gutenberg source files unchanged.",
       "Retain original-author literary material, including author-written prefaces and introductions.",
@@ -179,7 +203,7 @@
     ],
     "output_directory": "data/corpora/amelio-v0.1-en/cleaned/",
     "reproducible_script": "scripts/clean-corpus-v0.1.js",
-    "final_review_status": "pending"
+    "final_review_status": "approved_by_user_2026-12-29"
   },
   "measurements": {
     "cleaned_total_bytes": 2672973,
@@ -192,7 +216,7 @@
       "pg113": 445088
     },
     "vocabulary_size": null,
-    "status": "cleaned_candidate_byte_sizes_recorded;final_sha256_and_vocabulary_pending",
+    "status": "cleaned_hashes_sizes_and_human_review_recorded;nigeria_first_preliminary_rights_screen_recorded;vocabulary_and_integrity_checks_pending",
     "raw_total_bytes": 2841673,
     "raw_per_document_bytes": {
       "pg1342": 757562,
@@ -202,8 +226,49 @@
       "pg11": 170549,
       "pg113": 465464
     },
-    "cleaned_sha256_status": "pending_local_script_execution"
+    "cleaned_sha256_status": "recorded_from_user_local_node_run",
+    "cleaned_per_document_bytes": {
+      "pg1342": 696770,
+      "pg98": 769756,
+      "pg74": 399660,
+      "pg55": 211689,
+      "pg11": 150010,
+      "pg113": 445088
+    },
+    "cleaned_total_code_points": 2609180,
+    "cleaned_per_document_code_points": {
+      "pg1342": 688246,
+      "pg98": 755860,
+      "pg74": 387027,
+      "pg55": 206805,
+      "pg11": 143523,
+      "pg113": 427719
+    }
   },
-  "rights_note": "Nigeria Copyright Act 2022 section 19(1)(a) gives literary works a term of 70 years after the end of the year of the author's death. Author death dates make these underlying works preliminary candidates for public-domain use in Nigeria, but exact edition components and contributions must be screened separately. This is a project screening record, not legal advice.",
-  "training_ready": false
+  "rights_note": "Worldwide distribution is the intended scope. Copyright is territorial; Project Gutenberg is US-based and does not warrant worldwide copyright status. The original works appear old enough to be outside common life-plus-50, life-plus-70 and life-plus-100 terms, but this is not a worldwide legal determination. Exact editions, separately protected contributions, national transitional/restoration rules and intended training/model distribution uses require qualified jurisdiction-specific review. See docs/15-worldwide-corpus-rights-screening.md.",
+  "training_ready": false,
+  "rights_screening": {
+    "scope": "Nigeria-first; worldwide distribution not cleared",
+    "status": "preliminary_underlying_work_term_screen_passed; exact_edition_legal_opinion_not_obtained; worldwide_clearance_pending",
+    "reviewed_date": "2026-12-29",
+    "legal_basis": "Copyright Act 2022 section 19(1)(a): literary, musical and artistic works other than photographs generally remain protected until 70 years after the end of the year in which the author dies.",
+    "decision": "All six original authorial literary works are beyond the general Nigerian life-plus-70 term based on recorded author death years. Known third-party preface, illustration material, contents, edition label and unrelated front matter were excluded under the cleaning policy. This is project screening, not legal certification or guaranteed commercial clearance.",
+    "source_document": "docs/15-nigeria-first-corpus-rights-screening.md",
+    "source_urls": [
+      "https://www.copyright.gov.ng/CopyrightAct/CopyrightAct2023FinalPublication1.pdf",
+      "https://www.gutenberg.org/policy/terms_of_use",
+      "https://www.gutenberg.org/policy/license",
+      "https://www.gutenberg.org/policy/permission",
+      "https://www.gutenberg.org/help/copyright"
+    ],
+    "worldwide_status": "not_screened"
+  },
+  "rights_scope": {
+    "target": "worldwide",
+    "screening_status": "preliminary_only_not_worldwide_legal_clearance",
+    "human_content_review": "approved_by_user_2026-12-29",
+    "exact_edition_clearance": "pending",
+    "jurisdiction_by_jurisdiction_review": "pending",
+    "policy_document": "docs/15-worldwide-corpus-rights-screening.md"
+  }
 }
