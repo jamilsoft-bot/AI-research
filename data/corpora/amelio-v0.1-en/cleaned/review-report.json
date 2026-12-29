@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "corpus_id": "amelio-v0.1-en",
+  "status": "reviewed_cleaning_candidates_not_yet_training_ready",
+  "policy": "Keep original-author literary material, including author-written prefaces and introductions. Remove third-party editorial matter, contents pages, illustration placeholders/descriptions, edition labels and unrelated publisher material.",
+  "sources": [
+    {
+      "id": "pg1342",
+      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg1342.txt",
+      "blob_sha": "73fddb50b657d4eb828944ef7ded158a3a08d114"
+    },
+    {
+      "id": "pg98",
+      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg98.txt",
+      "blob_sha": "0e1ae2440461fd01e19e9e91205b7366eb870fa0"
+    },
+    {
+      "id": "pg74",
+      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg74.txt",
+      "blob_sha": "e0693f045927df4540a5ed7e728e09c6e67ac3be"
+    },
+    {
+      "id": "pg55",
+      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg55.txt",
+      "blob_sha": "fda8c3207fb3d48da7a3f003e24cd37d77a9297a"
+    },
+    {
+      "id": "pg11",
+      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg11.txt",
+      "blob_sha": "79f4f8c6df495e5fbdc9e744d5c187884859b5ae"
+    },
+    {
+      "id": "pg113",
+      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg113.txt",
+      "blob_sha": "964b92d46fbf487f6dddd349f4bdf004dc49d0b0"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pg1342",
+      "bytes": 696770,
+      "code_points": 688246,
+      "lines": 13476,
+      "first": [
+        "PRIDE AND PREJUDICE",
+        "",
+        "Jane Austen",
+        "",
+        "Chapter I"
+      ],
+      "last": [
+        "as well as Elizabeth, really loved them; and they were both ever",
+        "sensible of the warmest gratitude towards the persons who, by bringing",
+        "her into Derbyshire, had been the means of uniting them.",
+        ""
+      ]
+    },
+    {
+      "name": "pg98",
+      "bytes": 769756,
+      "code_points": 755860,
+      "lines": 15836,
+      "first": [
+        "A TALE OF TWO CITIES",
+        "",
+        "A STORY OF THE FRENCH REVOLUTION",
+        "",
+        "By Charles Dickens"
+      ],
+      "last": [
+        "",
+        "“It is a far, far better thing that I do, than I have ever done; it is a",
+        "far, far better rest that I go to than I have ever known.”",
+        ""
+      ]
+    },
+    {
+      "name": "pg74",
+      "bytes": 399660,
+      "code_points": 387027,
+      "lines": 8458,
+      "first": [
+        "THE ADVENTURES OF TOM SAWYER",
+        "",
+        "",
+        "By Mark Twain",
+        ""
+      ],
+      "last": [
+        "story of the younger ones again and see what sort of men and women they",
+        "turned out to be; therefore it will be wisest not to reveal any of that",
+        "part of their lives at present.",
+        ""
+      ]
+    },
+    {
+      "name": "pg55",
+      "bytes": 211689,
+      "code_points": 206805,
+      "lines": 4715,
+      "first": [
+        "The Wonderful Wizard of Oz",
+        "",
+        "by L. Frank Baum",
+        "",
+        ""
+      ],
+      "last": [
+        "",
+        "“From the Land of Oz,” said Dorothy gravely. “And here is Toto, too.",
+        "And oh, Aunt Em! I’m so glad to be at home again!”",
+        ""
+      ]
+    },
+    {
+      "name": "pg11",
+      "bytes": 150010,
+      "code_points": 143523,
+      "lines": 3343,
+      "first": [
+        "Alice’s Adventures in Wonderland",
+        "",
+        "by Lewis Carroll",
+        "",
+        "CHAPTER I."
+      ],
+      "last": [
+        "days.",
+        "",
+        "THE END",
+        ""
+      ]
+    },
+    {
+      "name": "pg113",
+      "bytes": 445088,
+      "code_points": 427719,
+      "lines": 9431,
+      "first": [
+        "THE SECRET GARDEN",
+        "",
+        "by Frances Hodgson Burnett",
+        "",
+        "CHAPTER I."
+      ],
+      "last": [
+        "boy in Yorkshire—Master Colin!",
+        "",
+        "THE END",
+        ""
+      ]
+    }
+  ],
+  "review_notes": [
+    "Pride and Prejudice: removed George Saintsbury preface and illustration blocks; retained Jane Austen's novel.",
+    "A Tale of Two Cities: removed contents; retained Dickens's novel from Book the First.",
+    "Tom Sawyer: removed contents and illustration list; retained Mark Twain's author-written preface and novel.",
+    "Wonderful Wizard of Oz: removed contents and image placeholder; retained Baum's dedication, author-written introduction and story.",
+    "Alice's Adventures in Wonderland: removed contents, edition label, image placeholder and two explicitly marked later-edition insertions; retained Carroll's text.",
+    "The Secret Garden: removed author bibliography and contents; retained Burnett's novel."
+  ],
+  "training_ready": false
+}
