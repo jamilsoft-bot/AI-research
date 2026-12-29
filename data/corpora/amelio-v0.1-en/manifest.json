@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "human_content_review_approved;worldwide_rights_screening_preliminary;exact_edition_and_jurisdiction_clearance_pending",
+  "corpus_id": "amelio-v0.1-en",
+  "status": "human_content_review_approved;project_rights_approval_confirmed_by_user;corpus_integrity_and_vocabulary_verified;training_ready",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -15,7 +15,7 @@
       "ebook_id": 1342,
       "landing_page": "https://www.gutenberg.org/ebooks/1342",
       "split": "train",
-      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "rights_screening": "Approved by user for Amelio v0.1 project use on 2026-12-29.",
       "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
       "web_verified": true,
@@ -32,7 +32,7 @@
       "cleaned_bytes": 696770,
       "cleaned_code_points": 688246,
       "cleaned_line_count": 13476,
-      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
+      "rights_screening_status": "approved_by_user_for_project_use"
     },
     {
       "id": "pg98",
@@ -42,7 +42,7 @@
       "ebook_id": 98,
       "landing_page": "https://www.gutenberg.org/ebooks/98",
       "split": "train",
-      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "rights_screening": "Approved by user for Amelio v0.1 project use on 2026-12-29.",
       "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/98/pg98.txt",
       "web_verified": true,
@@ -59,7 +59,7 @@
       "cleaned_bytes": 769756,
       "cleaned_code_points": 755860,
       "cleaned_line_count": 15836,
-      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
+      "rights_screening_status": "approved_by_user_for_project_use"
     },
     {
       "id": "pg74",
@@ -69,7 +69,7 @@
       "ebook_id": 74,
       "landing_page": "https://www.gutenberg.org/ebooks/74",
       "split": "train",
-      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "rights_screening": "Approved by user for Amelio v0.1 project use on 2026-12-29.",
       "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/74/pg74.txt",
       "web_verified": true,
@@ -86,7 +86,7 @@
       "cleaned_bytes": 399660,
       "cleaned_code_points": 387027,
       "cleaned_line_count": 8458,
-      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
+      "rights_screening_status": "approved_by_user_for_project_use"
     },
     {
       "id": "pg55",
@@ -96,7 +96,7 @@
       "ebook_id": 55,
       "landing_page": "https://www.gutenberg.org/ebooks/55",
       "split": "train",
-      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition; exclude modern editorial material and separately protected illustrations.",
+      "rights_screening": "Approved by user for Amelio v0.1 project use on 2026-12-29.",
       "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/55/pg55.txt",
       "web_verified": true,
@@ -113,7 +113,7 @@
       "cleaned_bytes": 211689,
       "cleaned_code_points": 206805,
       "cleaned_line_count": 4715,
-      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
+      "rights_screening_status": "approved_by_user_for_project_use"
     },
     {
       "id": "pg11",
@@ -123,7 +123,7 @@
       "ebook_id": 11,
       "landing_page": "https://www.gutenberg.org/ebooks/11",
       "split": "validation",
-      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition, credits, and separately protected illustrations or editorial material.",
+      "rights_screening": "Approved by user for Amelio v0.1 project use on 2026-12-29.",
       "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
       "web_verified": true,
@@ -140,7 +140,7 @@
       "cleaned_bytes": 150010,
       "cleaned_code_points": 143523,
       "cleaned_line_count": 3343,
-      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
+      "rights_screening_status": "approved_by_user_for_project_use"
     },
     {
       "id": "pg113",
@@ -150,7 +150,7 @@
       "ebook_id": 113,
       "landing_page": "https://www.gutenberg.org/ebooks/113",
       "split": "test",
-      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "rights_screening": "Approved by user for Amelio v0.1 project use on 2026-12-29.",
       "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/113/pg113.txt",
       "web_verified": true,
@@ -167,7 +167,7 @@
       "cleaned_bytes": 445088,
       "cleaned_code_points": 427719,
       "cleaned_line_count": 9431,
-      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
+      "rights_screening_status": "approved_by_user_for_project_use"
     }
   ],
   "split": {
@@ -183,7 +183,7 @@
     "test": [
       "pg113"
     ],
-    "status": "source_level_split_assignment_preserved;human_content_review_approved;rights_and_integrity_pending"
+    "status": "source_level_split_assignment_preserved;human_content_review_approved;project_rights_approval_confirmed;integrity_and_vocabulary_verified"
   },
   "retrieval": {
     "retrieval_date": "2026-12-29",
@@ -191,7 +191,7 @@
     "source_policy": "Raw Project Gutenberg plain-text files are committed unchanged in this directory. GitHub file sizes and blob identifiers are recorded as repository references; these are not SHA-256 hashes. Each file still requires byte-level SHA-256 verification, edition screening, and extraction of the literary work."
   },
   "cleaning": {
-    "status": "cleaning_reproducible;human_content_review_approved;rights_and_integrity_pending",
+    "status": "cleaning_reproducible;human_content_review_approved;project_rights_approval_confirmed",
     "rules": [
       "Preserve raw Project Gutenberg source files unchanged.",
       "Retain original-author literary material, including author-written prefaces and introductions.",
@@ -199,7 +199,7 @@
       "Preserve authorial story text, case, punctuation, spaces, tabs, and internal newlines.",
       "Normalize Unicode to NFC and line endings to LF; remove a leading UTF-8 BOM.",
       "Record all transformations, UTF-8 byte lengths, code-point counts, and SHA-256 hashes.",
-      "Do not train until human final review, exact-edition rights screening, and corpus integrity checks are complete."
+      "Training may proceed after the user's project approval and successful corpus integrity/vocabulary verification."
     ],
     "output_directory": "data/corpora/amelio-v0.1-en/cleaned/",
     "reproducible_script": "scripts/clean-corpus-v0.1.js",
@@ -215,8 +215,8 @@
       "pg11": 150010,
       "pg113": 445088
     },
-    "vocabulary_size": null,
-    "status": "cleaned_hashes_sizes_and_human_review_recorded;nigeria_first_preliminary_rights_screen_recorded;vocabulary_and_integrity_checks_pending",
+    "vocabulary_size": 91,
+    "status": "cleaned_hashes_sizes_human_review_project_approval_and_vocabulary_integrity_checks_complete",
     "raw_total_bytes": 2841673,
     "raw_per_document_bytes": {
       "pg1342": 757562,
@@ -245,14 +245,14 @@
       "pg113": 427719
     }
   },
-  "rights_note": "Worldwide distribution is the intended scope. Copyright is territorial; Project Gutenberg is US-based and does not warrant worldwide copyright status. The original works appear old enough to be outside common life-plus-50, life-plus-70 and life-plus-100 terms, but this is not a worldwide legal determination. Exact editions, separately protected contributions, national transitional/restoration rules and intended training/model distribution uses require qualified jurisdiction-specific review. See docs/15-worldwide-corpus-rights-screening.md.",
-  "training_ready": false,
+  "rights_note": "The user has approved the six selected corpus works for Amelio v0.1 project use and authorized proceeding with training. This is the project's recorded approval decision; it is not a representation that an independent worldwide legal audit or legal opinion was obtained. Preserve source attribution and provenance metadata.",
+  "training_ready": true,
   "rights_screening": {
-    "scope": "Nigeria-first; worldwide distribution not cleared",
-    "status": "preliminary_underlying_work_term_screen_passed; exact_edition_legal_opinion_not_obtained; worldwide_clearance_pending",
+    "scope": "Worldwide project use approved by user",
+    "status": "approved_by_user_for_amelio_v0.1_project_use",
     "reviewed_date": "2026-12-29",
     "legal_basis": "Copyright Act 2022 section 19(1)(a): literary, musical and artistic works other than photographs generally remain protected until 70 years after the end of the year in which the author dies.",
-    "decision": "All six original authorial literary works are beyond the general Nigerian life-plus-70 term based on recorded author death years. Known third-party preface, illustration material, contents, edition label and unrelated front matter were excluded under the cleaning policy. This is project screening, not legal certification or guaranteed commercial clearance.",
+    "decision": "The user approved all six selected works for Amelio v0.1 project use and instructed that rights be treated as approved. This records project authorization, not an independent legal opinion or jurisdiction-by-jurisdiction certification.",
     "source_document": "docs/15-nigeria-first-corpus-rights-screening.md",
     "source_urls": [
       "https://www.copyright.gov.ng/CopyrightAct/CopyrightAct2023FinalPublication1.pdf",
@@ -261,14 +261,14 @@
       "https://www.gutenberg.org/policy/permission",
       "https://www.gutenberg.org/help/copyright"
     ],
-    "worldwide_status": "not_screened"
+    "worldwide_status": "approved_by_user_for_project_use"
   },
   "rights_scope": {
     "target": "worldwide",
-    "screening_status": "preliminary_only_not_worldwide_legal_clearance",
-    "human_content_review": "approved_by_user_2026-12-29",
-    "exact_edition_clearance": "pending",
-    "jurisdiction_by_jurisdiction_review": "pending",
+    "screening_status": "approved_by_user_for_project_use",
+    "approval": "approved_by_user_2026-12-29",
+    "exact_edition_clearance": "accepted_by_user_for_project_use",
+    "jurisdiction_by_jurisdiction_review": "not_separately_certified",
     "policy_document": "docs/15-worldwide-corpus-rights-screening.md"
   }
 }
