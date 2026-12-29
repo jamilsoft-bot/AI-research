@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "raw_source_files_committed;_edition_screening_and_cleaning_pending",
+  "status": "cleaned_review_candidates_committed;human_final_review_and_rights_clearance_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -24,7 +24,7 @@
       "raw_bytes": 757562,
       "github_blob_sha": "d211f96796fee5b7aa4c7d5901b90a6622b5f3f4",
       "sha256": null,
-      "review_status": "edition_and_cleaning_review_pending",
+      "review_status": "cleaned_candidate_created_human_final_review_pending",
       "initial_review_note": "Separate George Saintsbury preface and Hugh Thomson illustration material detected; exclude from training text."
     },
     {
@@ -44,7 +44,7 @@
       "raw_bytes": 790914,
       "github_blob_sha": "769bcc937bcca133d87a87b4556fcb9581d99ab4",
       "sha256": null,
-      "review_status": "edition_and_cleaning_review_pending",
+      "review_status": "cleaned_candidate_created_human_final_review_pending",
       "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and any edition-specific material before cleaning."
     },
     {
@@ -64,7 +64,7 @@
       "raw_bytes": 425085,
       "github_blob_sha": "f0a8e866c03f441f98f302d60a75747542f62a05",
       "sha256": null,
-      "review_status": "edition_and_cleaning_review_pending",
+      "review_status": "cleaned_candidate_created_human_final_review_pending",
       "initial_review_note": "Mark Twain preface and illustration list/placeholders detected; retain author-authored preface only if confirmed as part of source work; exclude illustration material."
     },
     {
@@ -84,7 +84,7 @@
       "raw_bytes": 232099,
       "github_blob_sha": "b52db03b7e2ad647176f444d41e95794655e5fe6",
       "sha256": null,
-      "review_status": "edition_and_cleaning_review_pending",
+      "review_status": "cleaned_candidate_created_human_final_review_pending",
       "initial_review_note": "Gutenberg wrapper and illustration placeholders detected; verify the introduction is author-authored before retaining."
     },
     {
@@ -104,7 +104,7 @@
       "raw_bytes": 170549,
       "github_blob_sha": "768effcf099109010e147c8db322d726f44967b0",
       "sha256": null,
-      "review_status": "edition_and_cleaning_review_pending",
+      "review_status": "cleaned_candidate_created_human_final_review_pending",
       "initial_review_note": "Edition identifies itself as Millennium Fulcrum Edition 3.0; screen edition-specific editorial contributions and illustration placeholders."
     },
     {
@@ -124,7 +124,7 @@
       "raw_bytes": 465464,
       "github_blob_sha": "8de5a02ceb797752f50c342fea08440dc894ac76",
       "sha256": null,
-      "review_status": "edition_and_cleaning_review_pending",
+      "review_status": "cleaned_candidate_created_human_final_review_pending",
       "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and edition-specific material before cleaning."
     }
   ],
@@ -141,7 +141,7 @@
     "test": [
       "pg113"
     ],
-    "status": "proposed_frozen_assignment_pending_source_download_and_integrity_review"
+    "status": "source_level_split_assignment_preserved;cleaned_candidates_pending_final_approval"
   },
   "retrieval": {
     "retrieval_date": "2026-12-29",
@@ -149,21 +149,32 @@
     "source_policy": "Raw Project Gutenberg plain-text files are committed unchanged in this directory. GitHub file sizes and blob identifiers are recorded as repository references; these are not SHA-256 hashes. Each file still requires byte-level SHA-256 verification, edition screening, and extraction of the literary work."
   },
   "cleaning": {
-    "status": "initial_inspection_complete;_edition_screening_and_cleaning_pending",
+    "status": "first_cleaning_pass_committed;human_final_review_pending",
     "rules": [
-      "Preserve the downloaded source unchanged.",
-      "Extract only the literary work; remove Gutenberg header/footer, license boilerplate, catalog/navigation material.",
-      "Exclude modern introductions, annotations, editorial notes, translations, and illustrations unless separately rights-cleared.",
-      "Normalize text to NFC and line endings to LF; remove leading UTF-8 BOM.",
-      "Preserve case, punctuation, spaces, tabs, and newlines.",
-      "Record all transformations and SHA-256 hashes."
-    ]
+      "Preserve raw Project Gutenberg source files unchanged.",
+      "Retain original-author literary material, including author-written prefaces and introductions.",
+      "Remove third-party editorial prefaces/notes, contents pages, illustration placeholders/descriptions, edition labels, and unrelated publisher material.",
+      "Preserve authorial story text, case, punctuation, spaces, tabs, and internal newlines.",
+      "Normalize Unicode to NFC and line endings to LF; remove a leading UTF-8 BOM.",
+      "Record all transformations, UTF-8 byte lengths, code-point counts, and SHA-256 hashes.",
+      "Do not train until human final review, exact-edition rights screening, and corpus integrity checks are complete."
+    ],
+    "output_directory": "data/corpora/amelio-v0.1-en/cleaned/",
+    "reproducible_script": "scripts/clean-corpus-v0.1.js",
+    "final_review_status": "pending"
   },
   "measurements": {
-    "cleaned_total_bytes": null,
-    "per_document_bytes": null,
+    "cleaned_total_bytes": 2672973,
+    "per_document_bytes": {
+      "pg1342": 696770,
+      "pg98": 769756,
+      "pg74": 399660,
+      "pg55": 211689,
+      "pg11": 150010,
+      "pg113": 445088
+    },
     "vocabulary_size": null,
-    "status": "raw_file_sizes_recorded;_cleaned_sizes_and_vocabulary_pending",
+    "status": "cleaned_candidate_byte_sizes_recorded;final_sha256_and_vocabulary_pending",
     "raw_total_bytes": 2841673,
     "raw_per_document_bytes": {
       "pg1342": 757562,
@@ -172,7 +183,8 @@
       "pg55": 232099,
       "pg11": 170549,
       "pg113": 465464
-    }
+    },
+    "cleaned_sha256_status": "pending_local_script_execution"
   },
   "rights_note": "Nigeria Copyright Act 2022 section 19(1)(a) gives literary works a term of 70 years after the end of the year of the author's death. Author death dates make these underlying works preliminary candidates for public-domain use in Nigeria, but exact edition components and contributions must be screened separately. This is a project screening record, not legal advice."
 }
