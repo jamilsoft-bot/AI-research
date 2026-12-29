@@ -156,3 +156,12 @@ This decision supersedes earlier references in this README to Qwen as Amelio's i
 ### Confirmed initial model architecture progression (2026-12-29)
 
 The approved sequence is **Bigram → Simple RNN → LSTM → Amelio Transformer**. We will implement and evaluate each stage before advancing, one version at a time. The bigram model is the first from-scratch baseline. Exact version numbering and the version 0.1 tokenizer/text representation, dataset, and acceptance criteria remain open. See [docs/10-from-scratch-model-plan.md](docs/10-from-scratch-model-plan.md).
+
+
+## Multi-platform and multi-runtime direction (2026-12-29)
+
+Amelio is intended to support **online web, desktop, and mobile applications**. The model should remain separate from its inference runtime and application interface: the same documented model artifacts may be executed by different compatible inference engines.
+
+PHP is being considered for the first small online inference proof of concept because the initial Bigram model is simple and Smartweb supports PHP. It is not yet a final runtime commitment. Desktop and mobile may use local JavaScript inference where device and runtime testing supports it. Online inference can remain available as an alternative.
+
+A multi-model system may reduce hosting demand when it routes each task to a suitable small model and loads only the model needed for that task. It does not inherently reduce resource use: simultaneous models, ensembles, and frequent model switching can increase memory, CPU, storage, and latency. See [the from-scratch model plan](docs/10-from-scratch-model-plan.md) and [hardware and deployment constraints](docs/08-hardware-and-deployment.md).
