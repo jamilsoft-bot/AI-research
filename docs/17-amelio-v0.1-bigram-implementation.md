@@ -4,6 +4,12 @@
 
 This milestone implements only the approved character-level Bigram baseline in JavaScript with TensorFlow.js on Node.js. It does not introduce RNN, LSTM, Transformer, chat, retrieval, memory, or provider-gateway functionality.
 
+## Runtime and dependency choice
+
+The project uses the pure JavaScript package `@tensorflow/tfjs` (pinned to 4.22.0), not `@tensorflow/tfjs-node`. The pure JavaScript CPU backend avoids downloading or compiling a native TensorFlow addon and is the selected compatibility path for the current Windows + Node.js 24.11.1 environment.
+
+This choice prioritizes installation compatibility, not speed. CPU training performance and memory use must be measured on the actual development machine. A faster native or accelerated backend can be evaluated separately later, without changing the model specification or silently changing the runtime requirement.
+
 ## Model
 
 - Vocabulary is loaded from `data/corpora/amelio-v0.1-en/cleaned/vocabulary.json`.
@@ -19,6 +25,7 @@ This milestone implements only the approved character-level Bigram baseline in J
 | Parameter | Value |
 |---|---:|
 | Seed | 42 |
+| Backend | TensorFlow.js CPU |
 | Optimizer | Adam |
 | Learning rate | 0.01 |
 | Batch size | 256 transitions |
