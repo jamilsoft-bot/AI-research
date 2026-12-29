@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "amelio-v0.1-en-public-domain-candidates",
+  "generated_at": "2026-12-29T19:58:40.194Z",
+  "mode": "write_review_candidates",
+  "normalization_profile": "amelio-char-v1",
+  "warning": "These files have only had the outer Gutenberg wrapper removed. They may still contain prefaces, introductions, editorial notes, illustration lists, or other non-literary material. Do not train on them.",
+  "vocabulary_code_point_count_across_candidates": 95,
+  "sources": [
+    {
+      "id": "pg1342",
+      "title": "Pride and Prejudice",
+      "split": "train",
+      "raw_file": "data/corpora/amelio-v0.1-en/pg1342.txt",
+      "raw_bytes": 772479,
+      "raw_sha256": "db9ada266958b1876bb95abedc2e9531813daafcb2ff9c6cf1218d1bfe856883",
+      "gutenberg_body_start_line": 30,
+      "gutenberg_body_end_line": 14566,
+      "review_candidate_file": "data/corpora/amelio-v0.1-en/review-candidates/pg1342.txt",
+      "candidate_bytes": 737914,
+      "candidate_sha256": "ec5006ab5edb21cf0ee304712665ef03a8a96bc5ef2e8bb70877dca86973d79c",
+      "code_points": 728714,
+      "review_flags": [
+        "possible_preface_or_introduction",
+        "possible_illustration_material",
+        "possible_image_placeholder"
+      ],
+      "status": "review_required_not_training_ready"
+    },
+    {
+      "id": "pg98",
+      "title": "A Tale of Two Cities",
+      "split": "train",
+      "raw_file": "data/corpora/amelio-v0.1-en/pg98.txt",
+      "raw_bytes": 807197,
+      "raw_sha256": "d54c2b80d40a40b982cd88852c6180bb944d95acdb028af3d0e01a1750681784",
+      "gutenberg_body_start_line": 28,
+      "gutenberg_body_end_line": 15932,
+      "review_candidate_file": "data/corpora/amelio-v0.1-en/review-candidates/pg98.txt",
+      "candidate_bytes": 771503,
+      "candidate_sha256": "d614b101548dd9271afa7f63f0899640cf0b91ccf3daae0ac46e5bf09d62105c",
+      "code_points": 757605,
+      "review_flags": [
+        "possible_preface_or_introduction",
+        "possible_illustration_material",
+        "possible_editorial_credit_or_edition_note"
+      ],
+      "status": "review_required_not_training_ready"
+    },
+    {
+      "id": "pg74",
+      "title": "The Adventures of Tom Sawyer",
+      "split": "train",
+      "raw_file": "data/corpora/amelio-v0.1-en/pg74.txt",
+      "raw_bytes": 434357,
+      "raw_sha256": "74d77384b123a6360db9ab58463cff8b38df8525fbdc6000c81ee388e1f3cf10",
+      "gutenberg_body_start_line": 28,
+      "gutenberg_body_end_line": 8921,
+      "review_candidate_file": "data/corpora/amelio-v0.1-en/review-candidates/pg74.txt",
+      "candidate_bytes": 405626,
+      "candidate_sha256": "1dade7b8e9e86fae3dd0173c058501c07881229b824f23947641ec099482d3ef",
+      "code_points": 392733,
+      "review_flags": [
+        "possible_preface_or_introduction",
+        "possible_illustration_material",
+        "possible_editorial_credit_or_edition_note"
+      ],
+      "status": "review_required_not_training_ready"
+    },
+    {
+      "id": "pg55",
+      "title": "The Wonderful Wizard of Oz",
+      "split": "train",
+      "raw_file": "data/corpora/amelio-v0.1-en/pg55.txt",
+      "raw_bytes": 237232,
+      "raw_sha256": "969bffab7740d4d8a0bac332d78bd0152ad4a40a2efc52f06c74a9bb6120be75",
+      "gutenberg_body_start_line": 26,
+      "gutenberg_body_end_line": 4782,
+      "review_candidate_file": "data/corpora/amelio-v0.1-en/review-candidates/pg55.txt",
+      "candidate_bytes": 212704,
+      "candidate_sha256": "94a11d5818c4e3367290d16ab4e9cd909a67ea544afd271be92309e90b31fbbf",
+      "code_points": 207818,
+      "review_flags": [
+        "possible_preface_or_introduction",
+        "possible_illustration_material",
+        "possible_image_placeholder"
+      ],
+      "status": "review_required_not_training_ready"
+    },
+    {
+      "id": "pg11",
+      "title": "Alice's Adventures in Wonderland",
+      "split": "validation",
+      "raw_file": "data/corpora/amelio-v0.1-en/pg11.txt",
+      "raw_bytes": 174311,
+      "raw_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "gutenberg_body_start_line": 28,
+      "gutenberg_body_end_line": 3411,
+      "review_candidate_file": "data/corpora/amelio-v0.1-en/review-candidates/pg11.txt",
+      "candidate_bytes": 151095,
+      "candidate_sha256": "b44b499274ef98e0bc12c190ee08d9c63480b7c96946101a540a0cb24b3a944c",
+      "code_points": 144600,
+      "review_flags": [
+        "possible_illustration_material",
+        "possible_image_placeholder",
+        "possible_editorial_credit_or_edition_note"
+      ],
+      "status": "review_required_not_training_ready"
+    },
+    {
+      "id": "pg113",
+      "title": "The Secret Garden",
+      "split": "test",
+      "raw_file": "data/corpora/amelio-v0.1-en/pg113.txt",
+      "raw_bytes": 475315,
+      "raw_sha256": "40709a2894f0816a97dd8a67d3082cfc4dac31e45b45ee55a908d62e1dd18c23",
+      "gutenberg_body_start_line": 26,
+      "gutenberg_body_end_line": 9500,
+      "review_candidate_file": "data/corpora/amelio-v0.1-en/review-candidates/pg113.txt",
+      "candidate_bytes": 446098,
+      "candidate_sha256": "ce9f6ca3aa4d658e54b68f666eff354b27a9006f017faa7537ef66765d5f7a1f",
+      "code_points": 428651,
+      "review_flags": [
+        "possible_preface_or_introduction",
+        "possible_illustration_material"
+      ],
+      "status": "review_required_not_training_ready"
+    }
+  ],
+  "training_ready": false
+}
