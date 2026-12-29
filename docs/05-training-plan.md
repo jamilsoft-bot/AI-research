@@ -101,3 +101,12 @@ A 0.8B model is small. It may struggle with complex reasoning, long context, fac
 ## 5.7 Completion definition
 
 A training stage is complete only when its configuration, artifacts, logs, and evaluation evidence are recorded. A notebook finishing without an error is not enough to establish that the model improved.
+
+
+## 5.8 Model-origin and training-framework decision update — 2026-12-29
+
+The earlier Qwen supervised-fine-tuning plan is superseded. Amelio Model will be trained from scratch; Qwen3.5-0.8B is not the starting checkpoint. The primary implementation is JavaScript with TensorFlow.js in Node.js.
+
+Training and development will use a hybrid workflow: local development/testing and Google Colab for compute-heavy runs. Colab experiments must retain the Node.js/TensorFlow.js implementation and record the actual runtime setup. Training will not be required on shared hosting. The first architecture and dataset remain open decisions and must be agreed before version 0.1 implementation.
+
+See [the from-scratch model plan](10-from-scratch-model-plan.md) for version progression and experiment-record requirements.
