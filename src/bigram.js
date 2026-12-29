@@ -1,6 +1,7 @@
 'use strict';
 
-const tf = require('@tensorflow/tfjs-node');
+// Pure JavaScript TensorFlow.js avoids native TensorFlow addon binaries.
+const tf = require('@tensorflow/tfjs');
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -33,6 +34,9 @@ function batchLoss(model, inputs, targets) {
 }
 
 function evaluateTransitions(model, inputsArray, targetsArray, batchSize = 8192) {
+  if (inputsArray.length !== targetsArray.length || inputsArray.length === 0) {
+    throw new Error('Evaluation requires equally sized, non-empty input and target arrays.');
+  }
   let weightedLoss = 0;
   let count = 0;
   for (let start = 0; start < inputsArray.length; start += batchSize) {
