@@ -110,3 +110,15 @@ The earlier Qwen supervised-fine-tuning plan is superseded. Amelio Model will be
 Training and development will use a hybrid workflow: local development/testing and Google Colab for compute-heavy runs. Colab experiments must retain the Node.js/TensorFlow.js implementation and record the actual runtime setup. Training will not be required on shared hosting. The first architecture and dataset remain open decisions and must be agreed before version 0.1 implementation.
 
 See [the from-scratch model plan](10-from-scratch-model-plan.md) for version progression and experiment-record requirements.
+
+
+## 5.9 Confirmed architecture learning sequence — 2026-12-29
+
+The initial architecture progression is confirmed as:
+
+1. Bigram language model.
+2. Simple RNN.
+3. LSTM.
+4. Amelio Transformer.
+
+Each stage must have its own defined scope, implementation, training run, evaluation, resource measurements, and documented limitations before the next stage begins. The bigram model is the first baseline, not a pretrained foundation. The exact version numbering, tokenizer/text representation, corpus, and acceptance thresholds will be decided in the version 0.1 specification.
