@@ -165,3 +165,8 @@ A successful notebook execution is not proof of assistant quality or global prod
 The model-origin decision has changed. Amelio Model is now to be trained **from scratch**, using randomly initialized parameters rather than starting from Qwen3.5-0.8B or another pretrained checkpoint. The implementation target is JavaScript, TensorFlow.js, and Node.js. The architecture strategy is to begin with a small, understandable language model and progressively develop an Amelio Transformer.
 
 This update supersedes the Qwen-based foundation statements in sections 1.2 and 1.9. The broader Amelio assistant product vision and profile requirements remain in place. See [the from-scratch model plan](10-from-scratch-model-plan.md).
+
+
+## 1.13 Initial architecture progression — confirmed 2026-12-29
+
+The approved model-development progression is **Bigram → Simple RNN → LSTM → Amelio Transformer**. Each architecture is a staged learning and implementation milestone, with evaluation before progression. The initial bigram model establishes the smallest next-token prediction baseline and end-to-end training pipeline. Exact version mapping and the first text representation/tokenization method remain to be specified. See [the from-scratch model plan](10-from-scratch-model-plan.md).
