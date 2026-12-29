@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "sources_selected_download_and_final_rights_review_pending",
+  "status": "source_pages_and_plain_text_links_verified_download_and_local_integrity_review_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -16,7 +16,10 @@
       "landing_page": "https://www.gutenberg.org/ebooks/1342",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded"
+      "download_status": "not_downloaded",
+      "plain_text_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+      "web_verified": true,
+      "source_line_count": 14559
     },
     {
       "id": "pg98",
@@ -27,7 +30,10 @@
       "landing_page": "https://www.gutenberg.org/ebooks/98",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded"
+      "download_status": "not_downloaded",
+      "plain_text_url": "https://www.gutenberg.org/cache/epub/98/pg98.txt",
+      "web_verified": true,
+      "source_line_count": 15894
     },
     {
       "id": "pg74",
@@ -38,7 +44,10 @@
       "landing_page": "https://www.gutenberg.org/ebooks/74",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded"
+      "download_status": "not_downloaded",
+      "plain_text_url": "https://www.gutenberg.org/cache/epub/74/pg74.txt",
+      "web_verified": true,
+      "source_line_count": 9027
     },
     {
       "id": "pg55",
@@ -49,7 +58,10 @@
       "landing_page": "https://www.gutenberg.org/ebooks/55",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition; exclude modern editorial material and separately protected illustrations.",
-      "download_status": "not_downloaded"
+      "download_status": "not_downloaded",
+      "plain_text_url": "https://www.gutenberg.org/cache/epub/55/pg55.txt",
+      "web_verified": true,
+      "source_line_count": 4977
     },
     {
       "id": "pg11",
@@ -60,7 +72,10 @@
       "landing_page": "https://www.gutenberg.org/ebooks/11",
       "split": "validation",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition, credits, and separately protected illustrations or editorial material.",
-      "download_status": "not_downloaded"
+      "download_status": "not_downloaded",
+      "plain_text_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+      "web_verified": true,
+      "source_line_count": 3652
     },
     {
       "id": "pg113",
@@ -71,7 +86,10 @@
       "landing_page": "https://www.gutenberg.org/ebooks/113",
       "split": "test",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded"
+      "download_status": "not_downloaded",
+      "plain_text_url": "https://www.gutenberg.org/cache/epub/113/pg113.txt",
+      "web_verified": true,
+      "source_line_count": 9529
     }
   ],
   "split": {
@@ -90,9 +108,9 @@
     "status": "proposed_frozen_assignment_pending_source_download_and_integrity_review"
   },
   "retrieval": {
-    "retrieval_date": null,
-    "format": "Project Gutenberg plain-text UTF-8 where available",
-    "source_policy": "Use each ebook landing page to select the plain-text UTF-8 edition. Do not assume a US public-domain notice alone clears use in every country."
+    "retrieval_date": "2026-12-29",
+    "format": "Project Gutenberg plain-text UTF-8",
+    "source_policy": "Plain-text download links were verified from each ebook landing page. Each source file itself still needs to be downloaded, hashed, and inspected locally. Project Gutenberg's US public-domain notice is not treated as global clearance."
   },
   "cleaning": {
     "status": "not_started",
@@ -109,6 +127,7 @@
     "cleaned_total_bytes": null,
     "per_document_bytes": null,
     "vocabulary_size": null,
-    "status": "pending"
-  }
+    "status": "pending_source_download_and_cleaning"
+  },
+  "rights_note": "Nigeria Copyright Act 2022 section 19(1)(a) gives literary works a term of 70 years after the end of the year of the author's death. Author death dates make these underlying works preliminary candidates for public-domain use in Nigeria, but exact edition components and contributions must be screened separately. This is a project screening record, not legal advice."
 }
