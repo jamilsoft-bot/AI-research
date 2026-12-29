@@ -191,4 +191,4 @@ The corpus has been approved for this project, and its six cleaned documents, de
 - `tests/bigram-v0.1.test.js` — initial encoding and generation tests.
 - `docs/17-amelio-v0.1-bigram-implementation.md` — implementation contract and run instructions.
 
-Install dependencies with `npm install`, run `npm test`, then start training with `npm run train:bigram`. The implementation has been committed but has not yet been executed and validated in the user's local environment. No trained checkpoint or performance result is claimed.
+Install dependencies with `npm install`, run `npm test`, then start training with `npm run train:bigram`. The implementation uses the pure JavaScript `@tensorflow/tfjs` 4.22.0 package with the TensorFlow.js CPU backend. It deliberately avoids the native `@tensorflow/tfjs-node` addon to fit the current Windows + Node.js 24.11.1 environment. This improves installation compatibility but may reduce training speed; actual runtime and memory use still need measurement. The implementation has been committed but has not yet been executed and validated in the user's local environment. No trained checkpoint or performance result is claimed.
