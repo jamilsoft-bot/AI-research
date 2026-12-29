@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "corpus_id": "amelio-v0.1-en",
-  "status": "cleaned_candidates_committed_pending_human_final_review",
+  "status": "cleaned_hashes_recorded_from_successful_local_dry_run_and_write",
   "policy": "Keep original-author literary material, including author-written prefaces and introductions. Remove third-party editorial matter, contents pages, illustration placeholders/descriptions, edition labels and unrelated publisher material.",
   "sources": [
     {
@@ -55,7 +55,10 @@
         ""
       ],
       "github_blob_sha": "7b03a21daf4600140fa261e4c34fec3efebd55de",
-      "sha256": "pending_local_reproducible_script_verification"
+      "sha256": "531e3171376bf2592ba92b25e92f91b3a9f6ee240224e00c4373e7993c8988f6",
+      "line_count": 13476,
+      "sha256_source": "user-provided local Node.js cleaner output",
+      "status": "hash_recorded_human_final_review_pending"
     },
     {
       "name": "pg98",
@@ -76,7 +79,10 @@
         ""
       ],
       "github_blob_sha": "8a32eb1f38d8f0632fd1050dd4a8dec549fe27ce",
-      "sha256": "pending_local_reproducible_script_verification"
+      "sha256": "c7256e829aaead6511bc08af0bc19d196bf939ef398723ee728a97dc60f2d0fd",
+      "line_count": 15836,
+      "sha256_source": "user-provided local Node.js cleaner output",
+      "status": "hash_recorded_human_final_review_pending"
     },
     {
       "name": "pg74",
@@ -97,7 +103,10 @@
         ""
       ],
       "github_blob_sha": "08036057ca908d8203ec2cb86e564b7a27494a6d",
-      "sha256": "pending_local_reproducible_script_verification"
+      "sha256": "520319c9f8d7db224493cdc0d51682eee1f581634c1a5a0d344025f1b48376df",
+      "line_count": 8458,
+      "sha256_source": "user-provided local Node.js cleaner output",
+      "status": "hash_recorded_human_final_review_pending"
     },
     {
       "name": "pg55",
@@ -118,7 +127,10 @@
         ""
       ],
       "github_blob_sha": "e8b1d82307ffb0608de8129b4bd419a61bd91d53",
-      "sha256": "pending_local_reproducible_script_verification"
+      "sha256": "dfdb465ef36a1d23958b01243829ba6e3b3ba4adf26c9eca58801223e86861e7",
+      "line_count": 4715,
+      "sha256_source": "user-provided local Node.js cleaner output",
+      "status": "hash_recorded_human_final_review_pending"
     },
     {
       "name": "pg11",
@@ -139,7 +151,10 @@
         ""
       ],
       "github_blob_sha": "a4acfc50733d144758950012205eabb576350463",
-      "sha256": "pending_local_reproducible_script_verification"
+      "sha256": "e0bda77be1f5bf8be80a8465a6b34044efbb4e82883815ba017f488e860043b8",
+      "line_count": 3343,
+      "sha256_source": "user-provided local Node.js cleaner output",
+      "status": "hash_recorded_human_final_review_pending"
     },
     {
       "name": "pg113",
@@ -160,7 +175,10 @@
         ""
       ],
       "github_blob_sha": "d4f7a1fe8d9eea63691abcaeba1985cdd8450bef",
-      "sha256": "pending_local_reproducible_script_verification"
+      "sha256": "f7a24d0054cabfad0f270c77a0835886db18d2a729c6e4ad98a96528eb98b552",
+      "line_count": 9431,
+      "sha256_source": "user-provided local Node.js cleaner output",
+      "status": "hash_recorded_human_final_review_pending"
     }
   ],
   "review_notes": [
@@ -171,5 +189,7 @@
     "Alice's Adventures in Wonderland: removed contents, edition label, image placeholder and two explicitly marked later-edition insertions; retained Carroll's text.",
     "The Secret Garden: removed author bibliography and contents; retained Burnett's novel."
   ],
-  "training_ready": false
+  "training_ready": false,
+  "total_bytes": 2672973,
+  "total_code_points": 2609180
 }
