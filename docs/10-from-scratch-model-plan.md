@@ -563,3 +563,20 @@ The web source pages, title/author metadata, and plain-text links were verified 
 - The manifest keeps download, cleaning, and measurement status as pending.
 
 Next preparation action: retrieve the six plain-text UTF-8 files in a network-enabled development environment, preserve untouched originals, inspect edition-specific contents, extract the underlying works, normalize them under `amelio-char-v1`, calculate hashes and byte sizes, then update the manifest. Only after this integrity review should the corpus split be marked frozen for training.
+
+
+## 20. Amelio v0.1 Bigram implementation — 2026-12-29
+
+The user approved the six selected corpus works for Amelio v0.1 project use. The cleaned corpus integrity checks passed, and the deterministic character vocabulary contains 91 tokens including BOS, EOS, and UNK. The manifest records `training_ready: true`.
+
+The first implementation is committed in:
+- `src/corpus.js`
+- `src/bigram.js`
+- `scripts/train-bigram-v0.1.js`
+- `scripts/generate-bigram-v0.1.js`
+- `tests/bigram-v0.1.test.js`
+- `docs/17-amelio-v0.1-bigram-implementation.md`
+
+The implementation uses a trainable (V × V) transition-logit matrix, seeded random initialization, Adam at 0.01, batches of 256 transitions, up to 100 epochs, and validation-loss early stopping with patience 8. It exports the best validation checkpoint and reports held-out test metrics against an add-one-smoothed unigram baseline.
+
+**Current gate:** source implementation is committed; local dependency installation, unit tests, a full training run, artifact inspection, and runtime/memory measurements are still pending. Do not report model training as completed until those checks have actually run.
