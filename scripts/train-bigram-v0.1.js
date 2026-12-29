@@ -30,7 +30,7 @@ function unigramBaseline(trainingTargets, evaluationTargets, vocabularySize) {
 }
 
 async function main() {
-  await tf.setBackend('tensorflow');
+  await tf.setBackend('cpu');
   await tf.ready();
   const vocabulary = loadVocabulary();
   const train = transitionsFromDocuments(loadSplit('train', vocabulary));
