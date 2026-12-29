@@ -125,7 +125,6 @@ Do not publish private data, secrets, or unlicensed datasets/checkpoints.
 The following remain open until explicitly agreed:
 - Exact architecture and parameter budget for version 0.1.
 - Initial training corpus, licensing, and data preparation.
-- Character-level versus token-based first text representation.
 - Sequence length and context strategy.
 - Evaluation dataset and minimum acceptance thresholds.
 - Exact Node.js and TensorFlow.js versions.
@@ -149,3 +148,20 @@ The approved learning and implementation progression is:
 This is an architectural learning progression, not a commitment to keep every earlier architecture in the final product. Each stage must be implemented and evaluated before moving forward. Keep the scope of each version small and explicit. The bigram stage will require a defined initial text representation/tokenization approach; that detail remains an open design decision for the version 0.1 specification.
 
 The exact mapping of later architecture stages to release numbers will be set when each version is planned. Do not skip directly to the Transformer.
+
+
+## 12. Version 0.1 text representation — CONFIRMED 2026-12-29
+
+**Decision: Character-level input/output for the first Bigram baseline.**
+
+The first Bigram model will predict the next character rather than words or subword tokens.
+
+Rationale:
+- Keeps the vocabulary small and straightforward to inspect.
+- Avoids introducing a separate tokenizer or vocabulary-training pipeline before the first baseline works.
+- Makes the initial data pipeline and next-character prediction objective easier to implement and debug.
+- Provides a clean baseline against which later token-based approaches can be evaluated.
+
+Trade-off: character-level generation usually requires more prediction steps to produce a word or sentence and does not directly represent word/subword meaning. This is acceptable for the first educational and engineering baseline, not a permanent restriction on Amelio.
+
+For version 0.1, define a deterministic character vocabulary from the approved training corpus, include an explicit unknown-character policy, and record the vocabulary with the model artifacts. Revisit subword/token-based representation in a later version only after the Bigram baseline has been evaluated.
