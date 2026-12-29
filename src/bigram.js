@@ -26,9 +26,9 @@ function batchLoss(model, inputs, targets) {
   return tf.tidy(() => {
     const rows = tf.gather(model.logits, inputs);
     const logProbabilities = tf.logSoftmax(rows);
-    const batchRange = tf.range(0, targets.shape[0], 1, 'int32');
-    const coordinates = tf.stack([batchRange, targets], 1);
-    const selected = tf.gatherND(logProbabilities, coordinates);
+    // One-hot selection keeps the loss differentiable on the pure JS CPU backend.
+    const targetMask = tf.oneHot(targets, model.vocabularySize);
+    const selected = tf.sum(tf.mul(logProbabilities, targetMask), 1);
     return tf.neg(tf.mean(selected));
   });
 }
