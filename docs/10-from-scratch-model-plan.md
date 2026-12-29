@@ -496,6 +496,8 @@ These are candidates for the first corpus, not yet approved or downloaded traini
 | A Tale of Two Cities | Charles Dickens | 1812–1870 | https://www.gutenberg.org/ebooks/98 | Strong candidate; use the plain-text body and exclude modern editorial additions |
 | Alice's Adventures in Wonderland | Lewis Carroll | 1832–1898 | https://www.gutenberg.org/ebooks/11 | Strong candidate; inspect edition credits and avoid separately protected modern illustrations |
 | The Adventures of Tom Sawyer | Mark Twain | 1835–1910 | https://www.gutenberg.org/ebooks/74 | Strong candidate; use the plain-text body and exclude modern editorial additions |
+| The Wonderful Wizard of Oz | L. Frank Baum | 1856–1919 | https://www.gutenberg.org/ebooks/55 | Strong candidate; use the plain-text body and exclude modern editorial additions and separately protected illustrations |
+| The Secret Garden | Frances Hodgson Burnett | 1849–1924 | https://www.gutenberg.org/ebooks/113 | Strong candidate; use the plain-text body and exclude modern editorial additions |
 
 The authors' death dates are far earlier than the Nigerian life-plus-70-year term. This is a preliminary screening, not a formal legal opinion or a blanket clearance of every component of each digital edition.
 
@@ -511,9 +513,9 @@ The authors' death dates are far earlier than the Nigerian life-plus-70-year ter
 
 ### 18.4 Selection and split policy
 
-The four candidates above provide varied narrative language and are expected to be a practical starting corpus. Actual cleaned byte counts must be measured after extraction; the 1–5 MB range remains a target, not a reason to pad the corpus with unreviewed material.
+The six candidates above provide varied narrative language and are expected to be a practical starting corpus. Actual cleaned byte counts must be measured after extraction; the 1–5 MB range remains a target, not a reason to pad the corpus with unreviewed material.
 
-Split by complete source work. Do not place chapters or random character spans from the same work in both training and evaluation sets. With only four works, a proposed split is three complete works for training and one complete work for validation/test, rotating the held-out work in separate documented experiments if needed. The final split must be selected before training and frozen in the corpus manifest. A single held-out book can make results genre- or author-dependent, so report that limitation.
+Split by complete source work. Do not place chapters or random character spans from the same work in both training and evaluation sets. A proposed first split is four complete works for training, one for validation, and one for test. Select the split before training and freeze it in the corpus manifest. Because the validation and test sets each contain only one work, results may be author- or genre-dependent; report that limitation and consider rotating held-out works in later documented experiments.
 
 ### 18.5 Current status
 
