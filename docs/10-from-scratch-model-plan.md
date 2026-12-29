@@ -1,0 +1,137 @@
+# Amelio Model — From-Scratch Development Plan
+
+**Status:** Planning baseline  
+**Decision date:** 2026-12-29  
+**Owner:** Jamilsoft Technologies  
+**Primary implementation:** JavaScript with TensorFlow.js in Node.js  
+**Training approach:** Hybrid — local development and testing, Google Colab for compute-heavy experiments  
+**Deployment constraint:** Minimum-resource shared hosting; initial engineering benchmark is 512 MB RAM and 1 CPU core.
+
+## 1. Purpose and scope
+
+Amelio Model will be developed incrementally from randomly initialized model parameters. The initial model will not be a fine-tune, fork, or derivative checkpoint of Qwen or another pretrained language model.
+
+The objective is to learn, implement, train, evaluate, and progressively improve an Amelio-owned language model. This is the model-development workstream; the wider Amelio assistant product may later combine the model with retrieval, tools, memory, and application services.
+
+## 2. Confirmed decisions
+
+| Area | Decision |
+|---|---|
+| Model origin | Train Amelio's model from scratch; no pretrained checkpoint as the starting weights |
+| Implementation language | JavaScript |
+| ML framework | TensorFlow.js |
+| Primary runtime | Node.js |
+| Architecture strategy | Hybrid progression: begin with a small, understandable language model, then develop an Amelio Transformer |
+| Development workflow | Local development/testing plus Google Colab for compute-heavy training |
+| Deployment target | Shared hosting at the minimum practical resource level |
+| Initial resource benchmark | 512 MB RAM, 1 CPU core, CPU-only |
+| Training on shared hosting | Not required; training is performed in development environments |
+| Shared-hosting responsibility | Lightweight inference, subject to actual host capabilities |
+| Version policy | One version at a time; each version has defined objectives, tests, evaluation, and a release record |
+
+## 3. Training and development environments
+
+### Local machine
+- Maintain the source code and project structure.
+- Develop and debug TensorFlow.js Node.js components.
+- Run small tests and lightweight experiments within available resources.
+- Reproduce inference and validate exported model artifacts.
+
+### Google Colab
+- Use for compute-heavy training and experiments when its available runtime is suitable.
+- Set up Node.js and the required TensorFlow.js environment for the experiment rather than silently switching the model implementation to Python.
+- Record runtime type, CPU/GPU, memory, Node.js version, package versions, training configuration, and session limitations.
+- Keep notebooks/scripts and data preparation reproducible.
+
+Local and Colab are complementary. The choice of environment for an individual run depends on measured resource availability and compatibility.
+
+## 4. Hosting-first engineering constraints
+
+The initial deployment benchmark is 512 MB RAM and one CPU core, without a GPU. This is an engineering target for experiments, not a claim that every shared-hosting provider can run TensorFlow.js Node bindings.
+
+Before selecting the final inference packaging, verify:
+- Whether the host supports Node.js applications and persistent processes.
+- Whether native TensorFlow.js Node bindings can be installed and loaded on the host's operating system and runtime.
+- Available memory, CPU limits, process limits, execution timeouts, storage, and application restart behaviour.
+- Whether a pure JavaScript TensorFlow.js backend or another compatible inference packaging is needed.
+
+The model must be kept small enough to make this target worth testing. Measure peak resident memory, model artifact size, cold-start time, inference latency, and concurrent-request behaviour. Do not claim compatibility until tested on a representative host.
+
+Training is not a shared-hosting requirement. Model artifacts are produced in development/training environments and deployed for inference.
+
+## 5. Version-by-version model progression
+
+The following is a planning sequence. Detailed architecture and acceptance criteria for a version must be agreed before that version is implemented.
+
+| Version | Planned focus |
+|---|---|
+| 0.1 | Minimal trainable neural language-model foundation and reproducible training/inference loop |
+| 0.2 | Text representation and tokenization |
+| 0.3 | Embedding representations |
+| 0.4 | Sequence learning |
+| 0.5 | Context handling |
+| 0.6 | Attention mechanism |
+| 0.7 | Amelio's own small Transformer architecture |
+| 0.8 | Language-generation quality and training improvements |
+| 0.9 | Basic conversational behaviour and evaluation |
+| 1.0 | First stable, documented Amelio Model release |
+
+This roadmap does not promise that each capability will be achieved merely by reaching a version number. Each release requires evidence and may be revised based on experiments.
+
+## 6. Required release gates
+
+Every version follows the same controlled cycle:
+
+1. Agree on the version objective and scope.
+2. Write its technical design and acceptance criteria.
+3. Implement only the approved scope.
+4. Train using recorded data and configuration.
+5. Evaluate on held-out examples.
+6. Test correctness, reproducibility, and regression.
+7. Measure model size, memory, and inference latency.
+8. Test deployment compatibility against the shared-hosting benchmark where applicable.
+9. Document limitations and results.
+10. Freeze the version before planning the next one.
+
+A successful script run is not proof of language quality. Record failures and regressions as well as improvements.
+
+## 7. Experiment records
+
+Each experiment should record:
+- Amelio version and source commit.
+- Model architecture and parameter count.
+- Dataset source, license/permission, version, and split sizes.
+- Tokenizer/text representation version.
+- Node.js and TensorFlow.js versions.
+- Operating environment and available hardware.
+- Training configuration, seed, duration, and logs.
+- Evaluation prompts/data and measured results.
+- Model artifact size and hash.
+- Peak memory and inference latency where measured.
+- Known limitations and next decision.
+
+Do not publish private data, secrets, or unlicensed datasets/checkpoints.
+
+## 8. Scope boundaries
+
+- The model's learned parameters and architecture are Amelio-owned work developed from scratch.
+- Retrieval, user memory, tool execution, permissions, and business workflows are separate system capabilities; they are not assumed to emerge from model training.
+- The Personal and Business assistant profiles may later use the same model with separate application-level context, data, tools, and permissions.
+- No external AI API is required for Amelio Model's core training or inference.
+- Optional external model comparisons may be used for evaluation only if separately approved; they do not become Amelio's model foundation.
+
+## 9. Open decisions
+
+The following remain open until explicitly agreed:
+- Exact architecture and parameter budget for version 0.1.
+- Initial training corpus, licensing, and data preparation.
+- Character-level versus token-based first text representation.
+- Sequence length and context strategy.
+- Evaluation dataset and minimum acceptance thresholds.
+- Exact Node.js and TensorFlow.js versions.
+- Target shared-hosting provider and its actual limits.
+- Whether shared-hosting inference will use the native Node binding or a compatible alternative packaging.
+
+## 10. Supersession note
+
+This document records the latest model-development decision. It supersedes earlier repository statements that selected `Qwen/Qwen3.5-0.8B` as Amelio's initial model weights or proposed supervised fine-tuning of that checkpoint. The current direction is a model trained from scratch, implemented in JavaScript with TensorFlow.js in Node.js, progressing from a small architecture toward an Amelio Transformer.
