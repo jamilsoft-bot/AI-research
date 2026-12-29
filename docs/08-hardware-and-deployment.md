@@ -73,3 +73,12 @@ These are future product requirements to investigate and implement in stages. Th
 ## 8.8 Current implementation status
 
 The present work remains in the research, learning, and prototyping phase. No production deployment, global service availability, performance level, feature parity, or commercial readiness is claimed. Each capability must be implemented and validated before it is described as available.
+
+
+## 8.9 Shared-hosting-first model deployment decision — 2026-12-29
+
+The initial minimum-resource engineering benchmark is **512 MB RAM, one CPU core, and no GPU**. This is a target for measurement, not a guarantee that ordinary shared hosting can run Node.js or TensorFlow.js native bindings.
+
+The development workflow is hybrid: local development/testing plus Google Colab for compute-heavy training. Training does not run on shared hosting; shared hosting is targeted for lightweight inference using exported model artifacts.
+
+Before committing to a deployment backend, verify Node.js application support, persistent-process availability, native binding compatibility, memory/CPU limits, storage, and process timeouts on a representative host. Measure model size, peak memory, cold start, and inference latency. See [the from-scratch model plan](10-from-scratch-model-plan.md).
