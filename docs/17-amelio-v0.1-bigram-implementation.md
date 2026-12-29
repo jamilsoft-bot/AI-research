@@ -8,7 +8,7 @@ This milestone implements only the approved character-level Bigram baseline in J
 
 The project uses the pure JavaScript package `@tensorflow/tfjs` (pinned to 4.22.0), not `@tensorflow/tfjs-node`. The pure JavaScript CPU backend avoids downloading or compiling a native TensorFlow addon and is the selected compatibility path for the current Windows + Node.js 24.11.1 environment.
 
-This choice prioritizes installation compatibility, not speed. CPU training performance and memory use must be measured on the actual development machine. A faster native or accelerated backend can be evaluated separately later, without changing the model specification or silently changing the runtime requirement.
+This choice prioritizes installation compatibility, not speed. The first training environment is the developer's local Windows computer; Colab and Kaggle are optional secondary environments, not prerequisites. CPU training performance and memory use are measured locally. A faster native or accelerated backend can be evaluated separately later, without changing the model specification or silently changing the runtime requirement.
 
 ## Model
 
@@ -65,7 +65,7 @@ Optional generation environment variables: `TEMPERATURE`, `MAX_LENGTH`, `GREEDY=
 
 ## Outputs
 
-Training writes:
+Training reports corpus loading, transition counts, batches per epoch, within-epoch progress, elapsed time and estimated remaining time. Batch input buffers are filled directly into typed arrays to avoid temporary slice/map allocations. These changes preserve the approved optimizer, learning rate, batch size, epoch limit, early stopping and training objective.\n\nTraining writes:
 - `artifacts/amelio-v0.1-bigram/best-model.json`
 - `artifacts/amelio-v0.1-bigram/training-report.json`
 
