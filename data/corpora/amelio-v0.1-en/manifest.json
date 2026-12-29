@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "cleaned_candidate_hashes_verified_from_local_reproducible_run;human_final_review_and_rights_clearance_pending",
+  "status": "human_content_review_approved;exact_edition_rights_screening_and_integrity_checks_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -24,7 +24,7 @@
       "raw_bytes": 757562,
       "github_blob_sha": "d211f96796fee5b7aa4c7d5901b90a6622b5f3f4",
       "sha256": null,
-      "review_status": "reproducible_cleaning_hash_recorded_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Separate George Saintsbury preface and Hugh Thomson illustration material detected; exclude from training text.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg1342.txt",
       "cleaned_github_blob_sha": "7b03a21daf4600140fa261e4c34fec3efebd55de",
@@ -50,7 +50,7 @@
       "raw_bytes": 790914,
       "github_blob_sha": "769bcc937bcca133d87a87b4556fcb9581d99ab4",
       "sha256": null,
-      "review_status": "reproducible_cleaning_hash_recorded_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and any edition-specific material before cleaning.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg98.txt",
       "cleaned_github_blob_sha": "8a32eb1f38d8f0632fd1050dd4a8dec549fe27ce",
@@ -76,7 +76,7 @@
       "raw_bytes": 425085,
       "github_blob_sha": "f0a8e866c03f441f98f302d60a75747542f62a05",
       "sha256": null,
-      "review_status": "reproducible_cleaning_hash_recorded_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Mark Twain preface and illustration list/placeholders detected; retain author-authored preface only if confirmed as part of source work; exclude illustration material.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg74.txt",
       "cleaned_github_blob_sha": "08036057ca908d8203ec2cb86e564b7a27494a6d",
@@ -102,7 +102,7 @@
       "raw_bytes": 232099,
       "github_blob_sha": "b52db03b7e2ad647176f444d41e95794655e5fe6",
       "sha256": null,
-      "review_status": "reproducible_cleaning_hash_recorded_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Gutenberg wrapper and illustration placeholders detected; verify the introduction is author-authored before retaining.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg55.txt",
       "cleaned_github_blob_sha": "e8b1d82307ffb0608de8129b4bd419a61bd91d53",
@@ -128,7 +128,7 @@
       "raw_bytes": 170549,
       "github_blob_sha": "768effcf099109010e147c8db322d726f44967b0",
       "sha256": null,
-      "review_status": "reproducible_cleaning_hash_recorded_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Edition identifies itself as Millennium Fulcrum Edition 3.0; screen edition-specific editorial contributions and illustration placeholders.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg11.txt",
       "cleaned_github_blob_sha": "a4acfc50733d144758950012205eabb576350463",
@@ -154,7 +154,7 @@
       "raw_bytes": 465464,
       "github_blob_sha": "8de5a02ceb797752f50c342fea08440dc894ac76",
       "sha256": null,
-      "review_status": "reproducible_cleaning_hash_recorded_human_final_review_pending",
+      "review_status": "human_content_review_approved",
       "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and edition-specific material before cleaning.",
       "cleaned_file": "data/corpora/amelio-v0.1-en/cleaned/pg113.txt",
       "cleaned_github_blob_sha": "d4f7a1fe8d9eea63691abcaeba1985cdd8450bef",
@@ -177,7 +177,7 @@
     "test": [
       "pg113"
     ],
-    "status": "source_level_split_assignment_preserved;cleaned_candidates_pending_final_approval"
+    "status": "source_level_split_assignment_preserved;human_content_review_approved;rights_and_integrity_pending"
   },
   "retrieval": {
     "retrieval_date": "2026-12-29",
@@ -185,7 +185,7 @@
     "source_policy": "Raw Project Gutenberg plain-text files are committed unchanged in this directory. GitHub file sizes and blob identifiers are recorded as repository references; these are not SHA-256 hashes. Each file still requires byte-level SHA-256 verification, edition screening, and extraction of the literary work."
   },
   "cleaning": {
-    "status": "cleaning_script_dry_run_and_write_both_succeeded;human_final_review_pending",
+    "status": "cleaning_reproducible;human_content_review_approved;rights_and_integrity_pending",
     "rules": [
       "Preserve raw Project Gutenberg source files unchanged.",
       "Retain original-author literary material, including author-written prefaces and introductions.",
@@ -197,7 +197,7 @@
     ],
     "output_directory": "data/corpora/amelio-v0.1-en/cleaned/",
     "reproducible_script": "scripts/clean-corpus-v0.1.js",
-    "final_review_status": "pending"
+    "final_review_status": "approved_by_user_2026-12-29"
   },
   "measurements": {
     "cleaned_total_bytes": 2672973,
@@ -210,7 +210,7 @@
       "pg113": 445088
     },
     "vocabulary_size": null,
-    "status": "cleaned_hashes_and_sizes_recorded;final_human_review_rights_and_vocabulary_pending",
+    "status": "cleaned_hashes_sizes_and_human_review_recorded;rights_and_integrity_and_vocabulary_pending",
     "raw_total_bytes": 2841673,
     "raw_per_document_bytes": {
       "pg1342": 757562,
