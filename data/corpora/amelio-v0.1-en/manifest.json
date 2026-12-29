@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "human_content_review_approved;nigeria_first_preliminary_rights_screen_recorded;corpus_integrity_checks_pending",
+  "status": "human_content_review_approved;worldwide_rights_screening_preliminary;exact_edition_and_jurisdiction_clearance_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -245,7 +245,7 @@
       "pg113": 427719
     }
   },
-  "rights_note": "Nigeria Copyright Act 2022 section 19(1)(a) gives literary works a term of 70 years after the end of the year of the author's death. Author death dates make these underlying works preliminary candidates for public-domain use in Nigeria, but exact edition components and contributions must be screened separately. This is a project screening record, not legal advice.",
+  "rights_note": "Worldwide distribution is the intended scope. Copyright is territorial; Project Gutenberg is US-based and does not warrant worldwide copyright status. The original works appear old enough to be outside common life-plus-50, life-plus-70 and life-plus-100 terms, but this is not a worldwide legal determination. Exact editions, separately protected contributions, national transitional/restoration rules and intended training/model distribution uses require qualified jurisdiction-specific review. See docs/15-worldwide-corpus-rights-screening.md.",
   "training_ready": false,
   "rights_screening": {
     "scope": "Nigeria-first; worldwide distribution not cleared",
@@ -262,5 +262,13 @@
       "https://www.gutenberg.org/help/copyright"
     ],
     "worldwide_status": "not_screened"
+  },
+  "rights_scope": {
+    "target": "worldwide",
+    "screening_status": "preliminary_only_not_worldwide_legal_clearance",
+    "human_content_review": "approved_by_user_2026-12-29",
+    "exact_edition_clearance": "pending",
+    "jurisdiction_by_jurisdiction_review": "pending",
+    "policy_document": "docs/15-worldwide-corpus-rights-screening.md"
   }
 }
