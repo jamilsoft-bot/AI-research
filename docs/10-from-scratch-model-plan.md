@@ -525,3 +525,41 @@ Split by complete source work. Do not place chapters or random character spans f
 - Source downloads and cleaned text files: not yet committed.
 - Final document-level split and corpus manifest: pending.
 - No training has started.
+
+
+## 19. Version 0.1 corpus selection and split — APPROVED 2026-12-29
+
+The user approved the six-book candidate corpus. The source landing pages and plain-text UTF-8 download links were checked on 2026-12-29. The machine-readable record is `data/corpora/amelio-v0.1-en/manifest.json`.
+
+### 19.1 Selected source works and split
+
+| Split | Work | Project Gutenberg ebook |
+|---|---|---|
+| Train | Pride and Prejudice — Jane Austen | https://www.gutenberg.org/ebooks/1342 |
+| Train | A Tale of Two Cities — Charles Dickens | https://www.gutenberg.org/ebooks/98 |
+| Train | The Adventures of Tom Sawyer — Mark Twain | https://www.gutenberg.org/ebooks/74 |
+| Train | The Wonderful Wizard of Oz — L. Frank Baum | https://www.gutenberg.org/ebooks/55 |
+| Validation | Alice's Adventures in Wonderland — Lewis Carroll | https://www.gutenberg.org/ebooks/11 |
+| Test | The Secret Garden — Frances Hodgson Burnett | https://www.gutenberg.org/ebooks/113 |
+
+The split is by complete source work and is recorded in the manifest. Do not move passages or chapters across splits. If the final source review disqualifies a work, update the manifest and document the reason before training.
+
+### 19.2 Source verification and limitations
+
+Each landing page exposes a plain-text download option, and its corresponding UTF-8 plain-text URL is recorded in the manifest. Project Gutenberg's source files include notices that users outside the United States must check their own country's laws. The fact that a page labels a work public domain in the USA is not treated as sufficient worldwide clearance.
+
+Nigeria Copyright Act 2022 section 19(1)(a) sets the general term for literary works at 70 years after the end of the year in which the author dies. The original authors' death dates make these six underlying literary works preliminary public-domain candidates in Nigeria. However, the precise digital edition may contain other material with separate authorship or rights.
+
+In particular, the Project Gutenberg Pride and Prejudice text includes a preface by George Saintsbury and references illustrations by Hugh Thomson. The training extraction must omit the preface, illustration placeholders/captions, and all other non-Austen editorial matter. Apply the same principle to any other edition: train on the underlying literary text only, unless every additional contribution has been separately screened.
+
+This is a documented project-level rights screen, not a legal opinion. Preserve source notices and attribution metadata in the manifest.
+
+### 19.3 Download and cleaning status
+
+The web source pages, title/author metadata, and plain-text links were verified on 2026-12-29. The execution environment used for this planning session could not reach Project Gutenberg to retrieve the actual text files. Therefore:
+- No raw source text is claimed to have been downloaded.
+- No cleaned text or byte-size measurement is claimed.
+- No SHA-256 checksums have been generated.
+- The manifest keeps download, cleaning, and measurement status as pending.
+
+Next preparation action: retrieve the six plain-text UTF-8 files in a network-enabled development environment, preserve untouched originals, inspect edition-specific contents, extract the underlying works, normalize them under `amelio-char-v1`, calculate hashes and byte sizes, then update the manifest. Only after this integrity review should the corpus split be marked frozen for training.
