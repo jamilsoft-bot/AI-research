@@ -22,12 +22,12 @@ const WRITE = process.argv.includes('--write');
 function read(id) {
   const file = path.join(INPUT, id + '.txt');
   if (!fs.existsSync(file)) throw new Error('Missing review candidate: ' + file);
-  return fs.readFileSync(file, 'utf8').replace(/^\\uFEFF/, '').replace(/\\r\\n?/g, '\\n').normalize('NFC').split('\\n');
+  return fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').normalize('NFC').split('\n');
 }
 function trimOuter(lines) {
   while (lines.length && lines[0].trim() === '') lines.shift();
   while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
-  return lines.join('\\n') + '\\n';
+  return lines.join('\n') + '\n';
 }
 function requireIndex(lines, predicate, label) {
   const found = [];
@@ -41,7 +41,7 @@ function stripIllustrations(lines) {
   let removed = 0;
   for (const line of lines) {
     const value = line.trim();
-    if (!inside && /^\\[Illustration\\b/i.test(value)) {
+    if (!inside && /^\[Illustration\b/i.test(value)) {
       removed++;
       if (!value.endsWith(']')) inside = true;
       continue;
@@ -50,9 +50,9 @@ function stripIllustrations(lines) {
       if (value.endsWith(']')) inside = false;
       continue;
     }
-    if (/^Copyright 1894 by George Allen\\.?$/i.test(value)) continue;
-    if (/^CHISWICK PRESS:--CHARLES WHITTINGHAM AND CO\\./i.test(value)) continue;
-    if (/^TOOKS COURT, CHANCERY LANE, LONDON\\./i.test(value)) continue;
+    if (/^Copyright 1894 by George Allen\.?$/i.test(value)) continue;
+    if (/^CHISWICK PRESS:--CHARLES WHITTINGHAM AND CO\./i.test(value)) continue;
+    if (/^TOOKS COURT, CHANCERY LANE, LONDON\./i.test(value)) continue;
     output.push(line);
   }
   if (inside) throw new Error('Unclosed illustration block');
@@ -86,7 +86,7 @@ function cleanAlice() {
   let inside = false;
   let removed = 0;
   for (const line of lines.slice(start)) {
-    if (!inside && /^\\[later editions continued as follows/i.test(line.trim())) {
+    if (!inside && /^\[later editions continued as follows/i.test(line.trim())) {
       inside = true;
       removed++;
       continue;
@@ -117,7 +117,7 @@ function main() {
   const results = [];
   for (const [id, item] of Object.entries(cleaned)) {
     const buffer = Buffer.from(item.text, 'utf8');
-    if (!item.text.endsWith('\\n')) throw new Error(id + ': missing final LF');
+    if (!item.text.endsWith('\n')) throw new Error(id + ': missing final LF');
     if (item.text.includes('[Illustration') || item.text.includes('[later editions continued')) throw new Error(id + ': known editorial marker remains');
     results.push({
       id,
@@ -125,7 +125,7 @@ function main() {
       bytes: buffer.length,
       sha256: crypto.createHash('sha256').update(buffer).digest('hex'),
       code_points: Array.from(item.text).length,
-      line_count: item.text.split('\\n').length - 1,
+      line_count: item.text.split('\n').length - 1,
       ...(item.illustration_blocks_removed === undefined ? {} : { illustration_blocks_removed: item.illustration_blocks_removed }),
       ...(item.later_edition_insertions_removed === undefined ? {} : { later_edition_insertions_removed: item.later_edition_insertions_removed }),
       status: 'cleaned_candidate_pending_human_final_review'
@@ -145,7 +145,7 @@ function main() {
     training_ready: false,
     warning: 'These outputs are cleaned review candidates. Human final review and rights/edition clearance remain required before training.'
   };
-  if (WRITE) fs.writeFileSync(path.join(OUTPUT, 'review-report.json'), JSON.stringify(report, null, 2) + '\\n');
+  if (WRITE) fs.writeFileSync(path.join(OUTPUT, 'review-report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
   if (!WRITE) console.log('Dry run only. Add --write to write cleaned candidates.');
 }
