@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "corpus_id": "amelio-v0.1-en",
-  "status": "reviewed_cleaning_candidates_not_yet_training_ready",
+  "status": "cleaned_candidates_committed_pending_human_final_review",
   "policy": "Keep original-author literary material, including author-written prefaces and introductions. Remove third-party editorial matter, contents pages, illustration placeholders/descriptions, edition labels and unrelated publisher material.",
   "sources": [
     {
@@ -53,7 +53,9 @@
         "sensible of the warmest gratitude towards the persons who, by bringing",
         "her into Derbyshire, had been the means of uniting them.",
         ""
-      ]
+      ],
+      "github_blob_sha": "7b03a21daf4600140fa261e4c34fec3efebd55de",
+      "sha256": "pending_local_reproducible_script_verification"
     },
     {
       "name": "pg98",
@@ -72,7 +74,9 @@
         "“It is a far, far better thing that I do, than I have ever done; it is a",
         "far, far better rest that I go to than I have ever known.”",
         ""
-      ]
+      ],
+      "github_blob_sha": "8a32eb1f38d8f0632fd1050dd4a8dec549fe27ce",
+      "sha256": "pending_local_reproducible_script_verification"
     },
     {
       "name": "pg74",
@@ -91,7 +95,9 @@
         "turned out to be; therefore it will be wisest not to reveal any of that",
         "part of their lives at present.",
         ""
-      ]
+      ],
+      "github_blob_sha": "08036057ca908d8203ec2cb86e564b7a27494a6d",
+      "sha256": "pending_local_reproducible_script_verification"
     },
     {
       "name": "pg55",
@@ -110,7 +116,9 @@
         "“From the Land of Oz,” said Dorothy gravely. “And here is Toto, too.",
         "And oh, Aunt Em! I’m so glad to be at home again!”",
         ""
-      ]
+      ],
+      "github_blob_sha": "e8b1d82307ffb0608de8129b4bd419a61bd91d53",
+      "sha256": "pending_local_reproducible_script_verification"
     },
     {
       "name": "pg11",
@@ -129,7 +137,9 @@
         "",
         "THE END",
         ""
-      ]
+      ],
+      "github_blob_sha": "a4acfc50733d144758950012205eabb576350463",
+      "sha256": "pending_local_reproducible_script_verification"
     },
     {
       "name": "pg113",
@@ -148,7 +158,9 @@
         "",
         "THE END",
         ""
-      ]
+      ],
+      "github_blob_sha": "d4f7a1fe8d9eea63691abcaeba1985cdd8450bef",
+      "sha256": "pending_local_reproducible_script_verification"
     }
   ],
   "review_notes": [
