@@ -178,3 +178,17 @@ This is an application infrastructure component, separate from training Amelio M
 ## Coding readiness (2026-12-29)
 
 The project has enough agreed direction to begin **small, reversible foundation work and the version 0.1 specification**, but it is **not yet ready for full Bigram training implementation**. Before the first model code is written, version 0.1 still needs its exact corpus/source manifest, model and training specification, evaluation split and acceptance thresholds, generation rules, artifact schema, and runnable test plan. The provider gateway also needs its own first-release scope and deployment-compatible queue/scheduling design. See the open-decision and readiness sections in docs/10.
+
+
+## Amelio v0.1 Bigram implementation (2026-12-29)
+
+The corpus has been approved for this project, and its six cleaned documents, deterministic 91-token vocabulary, and integrity report have been verified. The first TensorFlow.js/Node.js character-Bigram implementation is now available:
+
+- `src/corpus.js` — independent document encoding and transition extraction.
+- `src/bigram.js` — seeded transition-logit matrix and sparse negative log-likelihood.
+- `scripts/train-bigram-v0.1.js` — Adam training, validation early stopping, best-checkpoint export, and held-out unigram comparison.
+- `scripts/generate-bigram-v0.1.js` — greedy or seeded-sampling generation.
+- `tests/bigram-v0.1.test.js` — initial encoding and generation tests.
+- `docs/17-amelio-v0.1-bigram-implementation.md` — implementation contract and run instructions.
+
+Install dependencies with `npm install`, run `npm test`, then start training with `npm run train:bigram`. The implementation has been committed but has not yet been executed and validated in the user's local environment. No trained checkpoint or performance result is claimed.
