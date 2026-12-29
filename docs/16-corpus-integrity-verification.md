@@ -17,7 +17,7 @@ node scripts/verify-corpus-v0.1.js
 The script checks:
 - all six expected source records and their split assignments;
 - human content-review approval;
-- worldwide rights-scope metadata is present and remains explicitly preliminary;
+- worldwide project-use approval is recorded in the manifest;
 - each cleaned file's SHA-256, byte count, Unicode code-point count, and line count;
 - UTF-8 validity, NFC normalization, LF-only line endings, no leading BOM, and final LF;
 - known illustration/later-edition markers are absent.
@@ -39,4 +39,4 @@ This writes:
 - `data/corpora/amelio-v0.1-en/cleaned/vocabulary.json`
 - `data/corpora/amelio-v0.1-en/cleaned/integrity-report.json`
 
-The script never sets `training_ready` to true. A passing integrity check and a computed vocabulary do not constitute worldwide rights clearance or authorization to train/distribute. The user must review the report and vocabulary metrics before the next milestone.
+The verifier requires the user's project approval to be recorded in the manifest. It reports `training_ready: true` only when that approval is present and all corpus integrity checks pass. The approval is a project authorization record, not an independent legal certification.
