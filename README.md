@@ -41,7 +41,7 @@ Amelio is intended to combine:
 
 Its primary competitive strength is **productivity and task execution**, followed by **intelligence and reasoning**. Amelio should progressively identify relevant problems and opportunities proactively, not merely wait for questions. Proactive recommendations and actions must respect user consent, privacy, permissions, and approval policies.
 
-Amelio will have its own model, initially derived/forked from `Qwen/Qwen3.5-0.8B`. The Qwen checkpoint is the starting foundation for model research and development, not a claim that the initial model already supports the full product vision or will necessarily be the final production model.
+Amelio will have its own language model trained from randomly initialized parameters. No pretrained checkpoint, including Qwen, will be used as the starting weights. External AI providers may be accessed through Amelio's provider gateway for optional online capabilities; they are not the foundation or source weights of Amelio Model.
 
 ## Long-term product direction
 
@@ -63,12 +63,14 @@ These are product goals and research directions, not claims that the current 0.8
 
 | Area | Current decision |
 |---|---|
-| Initial foundation model | `Qwen/Qwen3.5-0.8B` |
-| Amelio model direction | Develop an Amelio-owned model derived/forked from the initial foundation |
-| Development environments | Kaggle and Google Colab |
-| Model and artifact hosting target | Hugging Face |
+| Initial foundation model | None; train from scratch |
+| Amelio model direction | Amelio-owned model, randomly initialized |
+| Implementation | JavaScript, TensorFlow.js, Node.js |
+| Development environments | Local machine and Google Colab |
+| Model and artifact hosting | To be selected after artifact and deployment tests |
 | Documentation, source, and experiment records | GitHub |
-| Local hardware reference | 4 GB RAM + 1 GB GPU |
+| Local hardware reference | 4 GB RAM + 1 GB GPU (planning reference only) |
+| Shared-hosting benchmark | 512 MB RAM, 1 CPU core, CPU-only (target to measure) |
 | MVP assistant profiles | Personal and Business |
 | Initial Personal audience | Students and learners |
 | Initial Business market | Startups |
@@ -82,27 +84,25 @@ Amelio is a Jamilsoft Technologies initiative. The AI Research repository is its
 
 ## Development environments and responsibilities
 
-- **Kaggle:** model experiments, dataset preparation, fine-tuning, and evaluation where the available session resources are suitable.
-- **Google Colab:** model experiments, dataset preparation, fine-tuning, and evaluation where the available session resources are suitable.
-- **Hugging Face:** model repositories, approved artifacts, and possible inference/deployment services.
-- **GitHub:** source code, notebooks, specifications, documentation, and experiment history.
-- **Local machine:** lightweight development and testing within its hardware limits.
+- **Local machine:** source development, debugging, lightweight training experiments, and tests within available resources.
+- **Google Colab:** compute-heavy experiments and training, with Node.js and TensorFlow.js installed for the project workflow.
+- **GitHub:** source code, specifications, documentation, tests, and experiment history.
+- **Artifact hosting:** choose after validating portable model artifacts, access needs, and cost; no provider is fixed yet.
 
 Use either Kaggle or Colab according to the actual GPU, VRAM, RAM, storage, session duration, and dependency compatibility. Keep workflows portable where practical.
 
 ## Research and development sequence
 
-1. Inspect the selected foundation model and record its real capabilities and limitations.
-2. Establish a reproducible baseline.
-3. Define Amelio's shared identity, Personal and Business profiles, behaviour, safety, and MVP requirements.
-4. Build and validate high-quality training and evaluation datasets.
-5. Experiment with supervised fine-tuning and parameter-efficient methods where appropriate.
-6. Evaluate reasoning, instruction following, factuality, coding, multilingual behaviour, robustness, and safety.
-7. Develop retrieval, memory, tool-use, and agentic capabilities at the application/system level.
-8. Build and validate Personal and Business profiles, including strict privacy and authorization boundaries.
-9. Design the Business management interface and its operational modules incrementally.
-10. Investigate multimodal capabilities and scalable serving architecture as later research stages.
-11. Publish only approved artifacts and report only verified results.
+1. Define and validate the from-scratch Bigram baseline and its corpus.
+2. Implement a reproducible JavaScript/TensorFlow.js training and evaluation loop.
+3. Progress through Simple RNN, LSTM, and Amelio Transformer stages, one version at a time.
+4. Define portable model artifacts and compatible inference runtimes.
+5. Build the application orchestration and external-provider gateway as separate system layers.
+6. Develop retrieval, memory, tool-use, and agentic capabilities at the application/system level.
+7. Build and validate Personal and Business profiles with strict privacy and authorization boundaries.
+8. Design the Business management interface and operational modules incrementally.
+9. Investigate multimodal capabilities and scalable serving architecture as later research stages.
+10. Publish only approved artifacts and report only verified results.
 
 ## Principles
 
@@ -165,3 +165,16 @@ Amelio is intended to support **online web, desktop, and mobile applications**. 
 PHP is being considered for the first small online inference proof of concept because the initial Bigram model is simple and Smartweb supports PHP. It is not yet a final runtime commitment. Desktop and mobile may use local JavaScript inference where device and runtime testing supports it. Online inference can remain available as an alternative.
 
 A multi-model system may reduce hosting demand when it routes each task to a suitable small model and loads only the model needed for that task. It does not inherently reduce resource use: simultaneous models, ensembles, and frequent model switching can increase memory, CPU, storage, and latency. See [the from-scratch model plan](docs/10-from-scratch-model-plan.md) and [hardware and deployment constraints](docs/08-hardware-and-deployment.md).
+
+
+## Amelio Gateway and external provider access (2026-12-29)
+
+All Amelio applications are intended to communicate with Amelio's backend orchestration layer. They must not call external AI providers directly. A central Amelio Gateway will mediate provider requests, beginning with adapters for Gemini, Groq, OpenRouter, and Cloudflare where access and terms permit.
+
+The gateway design includes provider/model-specific quota tracking (requests and tokens per minute/day, concurrency, and cost where available), request scheduling and queues, bounded retries with exponential backoff and jitter, provider reset-time tracking, usage records, and policy-aware fallback. It must respect each provider's actual quota scope and terms; it must not evade limits through account/key rotation. Provider fallback must also respect user privacy, data-sharing settings, and provider terms.
+
+This is an application infrastructure component, separate from training Amelio Model. The first implementation can be request-driven and database-backed if the shared host prohibits persistent workers. Smartweb's shared-hosting restrictions must be respected; no persistent worker or custom service is assumed to be permitted. See [docs/10-from-scratch-model-plan.md](docs/10-from-scratch-model-plan.md) and [docs/08-hardware-and-deployment.md](docs/08-hardware-and-deployment.md).
+
+## Coding readiness (2026-12-29)
+
+The project has enough agreed direction to begin **small, reversible foundation work and the version 0.1 specification**, but it is **not yet ready for full Bigram training implementation**. Before the first model code is written, version 0.1 still needs its exact corpus/source manifest, model and training specification, evaluation split and acceptance thresholds, generation rules, artifact schema, and runnable test plan. The provider gateway also needs its own first-release scope and deployment-compatible queue/scheduling design. See the open-decision and readiness sections in docs/10.
