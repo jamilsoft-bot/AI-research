@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "human_content_review_approved;exact_edition_rights_screening_and_integrity_checks_pending",
+  "status": "human_content_review_approved;nigeria_first_preliminary_rights_screen_recorded;corpus_integrity_checks_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -31,7 +31,8 @@
       "cleaned_sha256": "531e3171376bf2592ba92b25e92f91b3a9f6ee240224e00c4373e7993c8988f6",
       "cleaned_bytes": 696770,
       "cleaned_code_points": 688246,
-      "cleaned_line_count": 13476
+      "cleaned_line_count": 13476,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg98",
@@ -57,7 +58,8 @@
       "cleaned_sha256": "c7256e829aaead6511bc08af0bc19d196bf939ef398723ee728a97dc60f2d0fd",
       "cleaned_bytes": 769756,
       "cleaned_code_points": 755860,
-      "cleaned_line_count": 15836
+      "cleaned_line_count": 15836,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg74",
@@ -83,7 +85,8 @@
       "cleaned_sha256": "520319c9f8d7db224493cdc0d51682eee1f581634c1a5a0d344025f1b48376df",
       "cleaned_bytes": 399660,
       "cleaned_code_points": 387027,
-      "cleaned_line_count": 8458
+      "cleaned_line_count": 8458,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg55",
@@ -109,7 +112,8 @@
       "cleaned_sha256": "dfdb465ef36a1d23958b01243829ba6e3b3ba4adf26c9eca58801223e86861e7",
       "cleaned_bytes": 211689,
       "cleaned_code_points": 206805,
-      "cleaned_line_count": 4715
+      "cleaned_line_count": 4715,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg11",
@@ -135,7 +139,8 @@
       "cleaned_sha256": "e0bda77be1f5bf8be80a8465a6b34044efbb4e82883815ba017f488e860043b8",
       "cleaned_bytes": 150010,
       "cleaned_code_points": 143523,
-      "cleaned_line_count": 3343
+      "cleaned_line_count": 3343,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     },
     {
       "id": "pg113",
@@ -161,7 +166,8 @@
       "cleaned_sha256": "f7a24d0054cabfad0f270c77a0835886db18d2a729c6e4ad98a96528eb98b552",
       "cleaned_bytes": 445088,
       "cleaned_code_points": 427719,
-      "cleaned_line_count": 9431
+      "cleaned_line_count": 9431,
+      "rights_screening_status": "underlying_original_work_nigeria_term_screen_passed;edition_components_reviewed_and_known_separate_material_excluded;legal_opinion_not_obtained"
     }
   ],
   "split": {
@@ -210,7 +216,7 @@
       "pg113": 445088
     },
     "vocabulary_size": null,
-    "status": "cleaned_hashes_sizes_and_human_review_recorded;rights_and_integrity_and_vocabulary_pending",
+    "status": "cleaned_hashes_sizes_and_human_review_recorded;nigeria_first_preliminary_rights_screen_recorded;vocabulary_and_integrity_checks_pending",
     "raw_total_bytes": 2841673,
     "raw_per_document_bytes": {
       "pg1342": 757562,
@@ -240,5 +246,21 @@
     }
   },
   "rights_note": "Nigeria Copyright Act 2022 section 19(1)(a) gives literary works a term of 70 years after the end of the year of the author's death. Author death dates make these underlying works preliminary candidates for public-domain use in Nigeria, but exact edition components and contributions must be screened separately. This is a project screening record, not legal advice.",
-  "training_ready": false
+  "training_ready": false,
+  "rights_screening": {
+    "scope": "Nigeria-first; worldwide distribution not cleared",
+    "status": "preliminary_underlying_work_term_screen_passed; exact_edition_legal_opinion_not_obtained; worldwide_clearance_pending",
+    "reviewed_date": "2026-12-29",
+    "legal_basis": "Copyright Act 2022 section 19(1)(a): literary, musical and artistic works other than photographs generally remain protected until 70 years after the end of the year in which the author dies.",
+    "decision": "All six original authorial literary works are beyond the general Nigerian life-plus-70 term based on recorded author death years. Known third-party preface, illustration material, contents, edition label and unrelated front matter were excluded under the cleaning policy. This is project screening, not legal certification or guaranteed commercial clearance.",
+    "source_document": "docs/15-nigeria-first-corpus-rights-screening.md",
+    "source_urls": [
+      "https://www.copyright.gov.ng/CopyrightAct/CopyrightAct2023FinalPublication1.pdf",
+      "https://www.gutenberg.org/policy/terms_of_use",
+      "https://www.gutenberg.org/policy/license",
+      "https://www.gutenberg.org/policy/permission",
+      "https://www.gutenberg.org/help/copyright"
+    ],
+    "worldwide_status": "not_screened"
+  }
 }
