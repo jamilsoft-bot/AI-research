@@ -135,3 +135,17 @@ The following remain open until explicitly agreed:
 ## 10. Supersession note
 
 This document records the latest model-development decision. It supersedes earlier repository statements that selected `Qwen/Qwen3.5-0.8B` as Amelio's initial model weights or proposed supervised fine-tuning of that checkpoint. The current direction is a model trained from scratch, implemented in JavaScript with TensorFlow.js in Node.js, progressing from a small architecture toward an Amelio Transformer.
+
+
+## 11. Initial architecture progression — CONFIRMED 2026-12-29
+
+The approved learning and implementation progression is:
+
+1. **Bigram language model:** establish the smallest useful next-token prediction baseline and a complete training/evaluation/inference pipeline.
+2. **Simple RNN:** introduce recurrent hidden-state sequence learning.
+3. **LSTM:** introduce gated memory for longer sequential dependencies.
+4. **Amelio Transformer:** progressively implement attention and Transformer components, then assemble and evaluate Amelio's own small Transformer.
+
+This is an architectural learning progression, not a commitment to keep every earlier architecture in the final product. Each stage must be implemented and evaluated before moving forward. Keep the scope of each version small and explicit. The bigram stage will require a defined initial text representation/tokenization approach; that detail remains an open design decision for the version 0.1 specification.
+
+The exact mapping of later architecture stages to release numbers will be set when each version is planned. Do not skip directly to the Transformer.
