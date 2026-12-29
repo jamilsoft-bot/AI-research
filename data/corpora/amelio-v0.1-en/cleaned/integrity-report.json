@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "corpus_id": "amelio-v0.1-en",
+  "generated_at": "2026-12-29T22:46:30.627Z",
+  "mode": "write",
+  "files": [
+    {
+      "id": "pg1342",
+      "split": "train",
+      "bytes": 696770,
+      "sha256": "531e3171376bf2592ba92b25e92f91b3a9f6ee240224e00c4373e7993c8988f6",
+      "code_points": 688246,
+      "line_count": 13476,
+      "status": "verified"
+    },
+    {
+      "id": "pg98",
+      "split": "train",
+      "bytes": 769756,
+      "sha256": "c7256e829aaead6511bc08af0bc19d196bf939ef398723ee728a97dc60f2d0fd",
+      "code_points": 755860,
+      "line_count": 15836,
+      "status": "verified"
+    },
+    {
+      "id": "pg74",
+      "split": "train",
+      "bytes": 399660,
+      "sha256": "520319c9f8d7db224493cdc0d51682eee1f581634c1a5a0d344025f1b48376df",
+      "code_points": 387027,
+      "line_count": 8458,
+      "status": "verified"
+    },
+    {
+      "id": "pg55",
+      "split": "train",
+      "bytes": 211689,
+      "sha256": "dfdb465ef36a1d23958b01243829ba6e3b3ba4adf26c9eca58801223e86861e7",
+      "code_points": 206805,
+      "line_count": 4715,
+      "status": "verified"
+    },
+    {
+      "id": "pg11",
+      "split": "validation",
+      "bytes": 150010,
+      "sha256": "e0bda77be1f5bf8be80a8465a6b34044efbb4e82883815ba017f488e860043b8",
+      "code_points": 143523,
+      "line_count": 3343,
+      "status": "verified"
+    },
+    {
+      "id": "pg113",
+      "split": "test",
+      "bytes": 445088,
+      "sha256": "f7a24d0054cabfad0f270c77a0835886db18d2a729c6e4ad98a96528eb98b552",
+      "code_points": 427719,
+      "line_count": 9431,
+      "status": "verified"
+    }
+  ],
+  "totals": {
+    "files_verified": 6,
+    "bytes": 2672973,
+    "code_points": 2609180,
+    "training_character_count": 2037938,
+    "vocabulary_size_including_reserved": 91
+  },
+  "unknown_rates": {
+    "validation": [
+      {
+        "document_id": "pg11",
+        "characters": 143523,
+        "unknown_characters": 1,
+        "unknown_rate": 0.00000696752436891648
+      }
+    ],
+    "test": [
+      {
+        "document_id": "pg113",
+        "characters": 427719,
+        "unknown_characters": 0,
+        "unknown_rate": 0
+      }
+    ]
+  },
+  "vocabulary_sha256": "c2ed88b827d3efedbd02a859a0f0efe258264fb1b559879b1d7bb01c0f91e783",
+  "training_ready": false,
+  "next_gate": "Review integrity report and vocabulary metrics. This script does not grant training approval."
+}
