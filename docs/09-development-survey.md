@@ -420,3 +420,8 @@ The project owner has changed the model-development direction. The following dec
 The exact version 0.1 architecture, parameter budget, initial corpus, text representation/tokenizer, evaluation thresholds, and hosting provider remain open. These must be discussed and confirmed before implementation.
 
 The authoritative technical plan is [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md). Earlier Qwen-based answers are retained as historical context but must not be used as the current model plan.
+
+
+## 8. Model architecture progression — CONFIRMED 2026-12-29
+
+The project owner approved the sequence **Bigram language model → Simple RNN → LSTM → Amelio Transformer**. This replaces the previously open initial-architecture choice. Each stage is to be built and evaluated in order, one version at a time. Exact release-number mapping and version 0.1 details remain open. The authoritative sequence is documented in [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md).
