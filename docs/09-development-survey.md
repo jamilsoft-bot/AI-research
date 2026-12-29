@@ -401,3 +401,22 @@ The diagram below expresses the confirmed direction at a conceptual level. It is
 ## 7. Next survey item
 
 Continue with **D3 — What should happen when the primary model cannot handle a task?**
+
+
+## 8. Model-development decision amendment — 2026-12-29
+
+The project owner has changed the model-development direction. The following decisions are now confirmed and supersede the earlier Qwen-derived model direction and the unanswered model-development options in Part H where they conflict:
+
+| Area | Latest confirmed decision |
+|---|---|
+| Model origin | Train Amelio Model from scratch; do not use a pretrained checkpoint as starting weights |
+| Implementation | JavaScript, TensorFlow.js, Node.js |
+| Architecture strategy | Start with a small language model, then progressively develop an Amelio Transformer |
+| Training workflow | Hybrid: local development/testing and Google Colab for compute-heavy training |
+| Deployment target | Minimum-resource shared hosting |
+| Initial resource benchmark | 512 MB RAM, 1 CPU core, CPU-only |
+| Hosting responsibility | Inference only; training remains in development/training environments |
+
+The exact version 0.1 architecture, parameter budget, initial corpus, text representation/tokenizer, evaluation thresholds, and hosting provider remain open. These must be discussed and confirmed before implementation.
+
+The authoritative technical plan is [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md). Earlier Qwen-based answers are retained as historical context but must not be used as the current model plan.
