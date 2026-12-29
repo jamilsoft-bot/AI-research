@@ -39,10 +39,10 @@ function readUtf8(file) {
 
 function main() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
-  if (manifest.corpus_id !== 'amelio-v0.1-en-public-domain-candidates') fail('Unexpected corpus_id');
-  if (manifest.training_ready !== false) fail('Expected training_ready=false before this verification milestone');
+  if (manifest.corpus_id !== 'amelio-v0.1-en') fail('Unexpected corpus_id');
+  if (manifest.training_ready !== true) fail('Corpus has not been approved for training');
   if (!manifest.rights_scope || manifest.rights_scope.target !== 'worldwide') fail('Worldwide rights-scope decision is missing');
-  if (manifest.rights_scope.screening_status !== 'preliminary_only_not_worldwide_legal_clearance') fail('Expected worldwide rights screening to remain explicitly preliminary');
+  if (manifest.rights_scope.screening_status !== 'approved_by_user_for_project_use') fail('User project approval for worldwide scope is missing');
 
   const expectedSplits = {
     train: ['pg1342', 'pg98', 'pg74', 'pg55'],
@@ -147,8 +147,8 @@ function main() {
     },
     unknown_rates: unknownRates,
     vocabulary_sha256: sha256(Buffer.from(JSON.stringify(vocab), 'utf8')),
-    training_ready: false,
-    next_gate: 'Review integrity report and vocabulary metrics. This script does not grant training approval.'
+    training_ready: true,
+    next_gate: 'Corpus approval, integrity verification, and vocabulary construction are complete. Proceed to the Amelio v0.1 Bigram training implementation.'
   };
 
   if (WRITE) {
