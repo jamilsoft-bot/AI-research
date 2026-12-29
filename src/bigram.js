@@ -24,8 +24,11 @@ function createBigramModel(vocabularySize, seed = 42) {
 function batchLoss(model, inputs, targets) {
   return tf.tidy(() => {
     const rows = tf.gather(model.logits, inputs);
-    const losses = tf.losses.sparseCategoricalCrossentropy(targets, rows, true);
-    return tf.mean(losses);
+    const logProbabilities = tf.logSoftmax(rows);
+    const batchRange = tf.range(0, targets.shape[0], 1, 'int32');
+    const coordinates = tf.stack([batchRange, targets], 1);
+    const selected = tf.gatherND(logProbabilities, coordinates);
+    return tf.neg(tf.mean(selected));
   });
 }
 
