@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "corpus_id": "amelio-v0.1-en",
-  "generated_at": "2026-12-29T22:46:30.627Z",
+  "generated_at": "2026-12-29T22:56:45.155Z",
   "mode": "write",
   "files": [
     {
@@ -85,6 +85,6 @@
     ]
   },
   "vocabulary_sha256": "c2ed88b827d3efedbd02a859a0f0efe258264fb1b559879b1d7bb01c0f91e783",
-  "training_ready": false,
-  "next_gate": "Review integrity report and vocabulary metrics. This script does not grant training approval."
+  "training_ready": true,
+  "next_gate": "Corpus approval, integrity verification, and vocabulary construction are complete. Proceed to the Amelio v0.1 Bigram training implementation."
 }
