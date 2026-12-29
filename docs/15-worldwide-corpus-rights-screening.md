@@ -7,7 +7,7 @@
 
 ## 1. Scope and governing principle
 
-Copyright is territorial. A work can be public domain in one country and protected in another. The Berne Convention establishes a general minimum term of life plus 50 years for many literary works, but national laws may provide longer terms and exceptions. The United States has special duration rules for older published works. Project Gutenberg is US-based and explicitly disclaims assurances about copyright status outside the United States.
+Copyright is territorial. A work can be public domain in one country and protected in another. The Berne Convention establishes a general minimum term of life plus 50 years for many literary works, but national laws may provide longer terms and exceptions. WIPO identifies Mexico as a life-plus-100 jurisdiction; its guide also notes exceptions and special provisions. The United States has special duration rules for older published works. All six authors died by 1924, so the original works appear to have expired even under a 100-year term by 2025, but this does not establish clearance of all edition components or every national rule. Project Gutenberg is US-based and explicitly disclaims assurances about copyright status outside the United States.
 
 Therefore, “worldwide” cannot be established merely by checking the author's death year or the Project Gutenberg catalogue. This document is a conservative project screening record, not legal advice.
 
@@ -38,6 +38,30 @@ That content approval does not itself establish rights ownership. Before worldwi
 
 Do not use the Project Gutenberg name, logo, or trademark to imply endorsement. Keep source attribution and provenance metadata in the project's records. The Project Gutenberg license and terms must be checked independently if any Project Gutenberg-branded material is redistributed.
 
+
+## 3.1 Project Gutenberg edition metadata checked
+
+The six catalogue pages were inspected on 2026-12-29. Each catalogue page labels the ebook “Public domain in the USA”; that is not a worldwide status determination.
+
+| Source | Catalogue credits / edition notes |
+|---|---|
+| pg1342 | Chuck Greif and the Online Distributed Proofreading Team; produced from Internet Archive images. |
+| pg98 | Judith Boss and David Widger. |
+| pg74 | David Widger. |
+| pg55 | No separate credits field was displayed in the catalogue metadata inspected. |
+| pg11 | Arthur DiBianca and David Widger; catalogue summary identifies the original work as illustrated by John Tenniel. |
+| pg113 | No separate credits field was displayed in the catalogue metadata inspected. |
+
+The credited proofreaders/transcribers are provenance information, not a finding that they own copyright in the underlying novels or that their contributions are necessarily copyrightable. Conversely, the absence of a credits field is not proof that no third-party contribution exists. The cleaned corpus excludes illustration blocks/placeholders and third-party editorial material according to the recorded cleaning decisions; this still needs exact-edition and jurisdiction-specific rights review.
+
+Catalogue pages:
+- https://www.gutenberg.org/ebooks/1342
+- https://www.gutenberg.org/ebooks/98
+- https://www.gutenberg.org/ebooks/74
+- https://www.gutenberg.org/ebooks/55
+- https://www.gutenberg.org/ebooks/11
+- https://www.gutenberg.org/ebooks/113
+
 ## 4. Release policy
 
 Until a qualified rights review is complete:
@@ -67,6 +91,7 @@ Until a qualified rights review is complete:
 - Berne Convention overview / minimum term information (UK government): https://www.gov.uk/government/publications/copyright-notice-duration-of-copyright-term/copyright-notice-duration-of-copyright-term
 - US Copyright Office, duration FAQ: https://www.copyright.gov/help/faq/faq-duration.html
 - US Copyright Office, 17 USC §302: https://www.copyright.gov/title17/92chap3.html
-- WIPO, copyright duration guide: https://www.wipo.int/documents/d/business/docs-en-guides-customization-creative_expression_sa.pdf
+- WIPO, copyright duration guide: https://www.wipo.int/edocs/pubdocs/en/wipo-pub-918-23-en-creative-expression.pdf
+- CISAC, duration of rights (notes Mexico's life-plus-100 term): https://www.cisac.org/services/education-program/authors-rights/duration-rights
 
 **Important:** This document is an engineering provenance and risk-screening record. It is not a legal opinion and does not substitute for advice from qualified counsel in the countries where the corpus or model will be used or distributed.
