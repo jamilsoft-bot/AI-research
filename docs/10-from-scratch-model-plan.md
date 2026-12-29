@@ -185,3 +185,44 @@ For the first Bigram experiment:
 The first experiment will be English-only to constrain scope. Nigerian English and additional languages can be assessed in later corpus versions after the baseline pipeline works. This does not establish English as Amelio's only supported language.
 
 The exact texts and their rights status must be reviewed and recorded in the corpus manifest before they are added to the repository or training run.
+
+
+## 14. Multi-platform model and inference architecture — PROPOSED 2026-12-29
+
+Amelio should be designed so that its trained model is not permanently coupled to one application language, runtime, or deployment platform.
+
+Separate the system into three layers:
+
+1. **Model layer:** architecture, vocabulary/tokenizer, configuration, learned parameters, and a documented portable artifact format.
+2. **Inference/runtime layer:** loads model artifacts and performs the forward pass and generation. Multiple implementations may target different environments, provided they pass the same correctness tests.
+3. **Application layer:** web, desktop, and mobile interfaces; accounts, permissions, conversation storage, synchronization, and other product services.
+
+### Intended application targets
+
+| Target | Candidate application approach | Inference location |
+|---|---|---|
+| Online web | PHP application on shared hosting initially | Server-side PHP implementation if feasible, or a separately hosted inference service |
+| Desktop | JavaScript desktop application (Electron is a candidate) | Local device runtime; online inference may also be available |
+| Mobile | JavaScript-based mobile application (Capacitor is a candidate) | Local device runtime where supported, with online inference as an option |
+
+These are architectural candidates, not final framework commitments. Browser, desktop, and mobile runtimes must be tested for model-format compatibility, memory use, speed, device support, and offline behaviour.
+
+### Cross-runtime compatibility
+
+- Keep model parameters and metadata in a documented, versioned format that can be read by more than one runtime.
+- Define a reference inference specification: input encoding, vocabulary/tokenizer version, special/unknown-character handling, tensor shapes, numerical precision, sampling/generation rules, and output decoding.
+- Create shared test vectors and expected outputs so PHP, JavaScript, and any future runtime can be checked against the same model.
+- Keep training code separate from inference implementations. Training in JavaScript does not require inference to run in JavaScript.
+- A runtime must not be considered compatible merely because it can read the model file; it must reproduce the intended calculations within documented numerical tolerances.
+
+### Offline and online operation
+
+Desktop and mobile applications may download approved model artifacts and run inference locally, subject to device capacity. Online services can provide inference when local execution is unavailable, unsuitable, or disabled. Conversation synchronization is a separate application feature and requires explicit decisions about privacy, authentication, conflict handling, and data retention.
+
+PHP is a candidate for early server-side inference because the initial Bigram model is mathematically simple and the existing shared-hosting environment supports PHP. This is not yet a final commitment: implement a small proof of concept and measure correctness, latency, memory, and request limits before selecting PHP as the production runtime. More complex RNN, LSTM, and Transformer inference must be evaluated independently rather than assumed to fit PHP.
+
+### Interchangeable inference engines
+
+The architecture should permit multiple inference engines for the same model artifact. The initial candidate is a PHP reference implementation for the Bigram baseline, with JavaScript runtimes considered for desktop/mobile and future server deployment. Other runtimes may be added only when justified by compatibility or performance measurements.
+
+A future runtime change should not require retraining if the model architecture, weights, vocabulary, and generation semantics remain unchanged and the new runtime correctly implements them.
