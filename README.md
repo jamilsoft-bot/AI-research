@@ -142,3 +142,12 @@ The repository contains project specifications and research plans. No training r
 ## Development survey
 
 The live MVP requirements survey, including confirmed decisions and unanswered questions, is maintained in [docs/09-development-survey.md](docs/09-development-survey.md).
+
+
+## Latest model-development decision (2026-12-29)
+
+The model-development direction has been updated. **Amelio Model will be trained from scratch**, beginning with a small neural language model and progressing toward an Amelio-designed Transformer. It will use JavaScript, TensorFlow.js, and Node.js. The project will use a hybrid workflow: local development and testing, with Google Colab for compute-heavy experiments while retaining the Node.js/TensorFlow.js implementation.
+
+The initial deployment engineering benchmark is minimum-resource shared hosting (512 MB RAM, one CPU core, CPU-only). Training will not run on shared hosting; the hosting target is lightweight inference. Actual Node.js process and TensorFlow.js backend compatibility must be verified against a representative host.
+
+This decision supersedes earlier references in this README to Qwen as Amelio's initial model checkpoint. See [the authoritative from-scratch development plan](docs/10-from-scratch-model-plan.md) for the version roadmap, constraints, release gates, and open decisions.
