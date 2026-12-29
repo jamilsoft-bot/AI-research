@@ -123,7 +123,6 @@ Do not publish private data, secrets, or unlicensed datasets/checkpoints.
 ## 9. Open decisions
 
 The following remain open until explicitly agreed:
-- Exact architecture and parameter budget for version 0.1.
 - Initial training corpus, licensing, and data preparation.
 - Sequence length and context strategy.
 - Evaluation dataset and minimum acceptance thresholds.
@@ -346,9 +345,9 @@ The gateway may later move to a VPS or managed service without changing the clie
 
 **Not all requirements are complete for full coding yet.** The high-level architecture and constraints are sufficiently settled to begin version 0.1 technical specification, repository scaffolding, and isolated compatibility experiments. The Bigram training implementation should begin only after the eight model-specific items above are resolved. Gateway coding is a separate workstream and should begin only after its seven operational/security items are specified. This keeps the first implementation small and avoids building around unverified hosting or provider assumptions.
 
-## 17. Version 0.1 — Character-Level Neural Bigram Specification (PROPOSAL)
+## 17. Version 0.1 — Character-Level Neural Bigram Specification (APPROVED)
 
-**Status:** Proposed technical baseline; pending user approval  
+**Status:** Approved by the user on 2026-12-29  
 **Scope:** One-character context, next-character prediction, reproducible training and inference. No chat interface, retrieval, memory, tools, external-provider calls, or multi-platform application work is included in this version.
 
 ### 17.1 Model definition
@@ -469,10 +468,58 @@ Do not build a web UI or provider Gateway as a dependency of this model pipeline
 
 ### 17.9 Decisions still required before implementation
 
-- Approve or revise the model definition, normalization, special-token policy, generation rules, and initial hyperparameters above.
 - Select the actual source works and verify their reuse rights for the intended distribution and training use.
 - Freeze the document-level train/validation/test manifest.
 - Pin Node.js and TensorFlow.js versions and confirm the chosen Colab setup.
 - Finalize the artifact schema and numerical tolerance for cross-runtime tests.
 
 Until these items are approved or resolved, this section remains a proposal and does not authorize implementation.
+
+
+## 18. Version 0.1 corpus — candidate source review (2026-12-29)
+
+The user approved the Version 0.1 model specification. The next preparation task is to select and verify the actual source documents before downloading, cleaning, splitting, or training.
+
+### 18.1 Rights-screening rule
+
+Nigeria's Copyright Act 2022 provides a term of 70 years after the end of the year in which the author dies for ordinary literary works. The Nigerian Copyright Commission's published guidance describes the same life-plus-70-year term. A candidate whose author died well before 1956 is therefore a strong preliminary candidate for expiry in Nigeria by the end of 2025, subject to checking authorship, joint authorship, edition-specific material, translations, illustrations, and any separately protected contributions.
+
+Project Gutenberg explicitly warns that its US public-domain status does not automatically establish status in every other country. Its individual ebook notices and terms must be checked, and the applicable Nigerian law must be considered separately. Do not treat a Project Gutenberg listing alone as worldwide clearance.
+
+### 18.2 Preliminary candidate list
+
+These are candidates for the first corpus, not yet approved or downloaded training inputs:
+
+| Candidate | Author | Author's lifespan | Source record | Preliminary assessment |
+|---|---|---:|---|---|
+| Pride and Prejudice | Jane Austen | 1775–1817 | https://www.gutenberg.org/ebooks/1342 | Strong candidate; use the plain-text body and exclude modern editorial additions |
+| A Tale of Two Cities | Charles Dickens | 1812–1870 | https://www.gutenberg.org/ebooks/98 | Strong candidate; use the plain-text body and exclude modern editorial additions |
+| Alice's Adventures in Wonderland | Lewis Carroll | 1832–1898 | https://www.gutenberg.org/ebooks/11 | Strong candidate; inspect edition credits and avoid separately protected modern illustrations |
+| The Adventures of Tom Sawyer | Mark Twain | 1835–1910 | https://www.gutenberg.org/ebooks/74 | Strong candidate; use the plain-text body and exclude modern editorial additions |
+
+The authors' death dates are far earlier than the Nigerian life-plus-70-year term. This is a preliminary screening, not a formal legal opinion or a blanket clearance of every component of each digital edition.
+
+### 18.3 Corpus extraction rules
+
+- Retrieve the plain-text edition where available.
+- Keep the original source file unchanged in the preparation workspace.
+- Extract only the literary work itself; remove Project Gutenberg headers, footers, license boilerplate, navigation, and unrelated catalog material from the training text.
+- Do not include modern introductions, editorial notes, annotations, translations, or illustrations unless their rights are separately checked.
+- Record the original source URL, ebook identifier, title, author, author death year, edition/credits, retrieval date, rights-screening notes, and extraction/cleaning operations in the manifest.
+- Keep attribution and rights metadata even though source boilerplate is excluded from the training text.
+- Do not claim Project Gutenberg endorsement or include its trademark in Amelio branding.
+
+### 18.4 Selection and split policy
+
+The four candidates above provide varied narrative language and are expected to be a practical starting corpus. Actual cleaned byte counts must be measured after extraction; the 1–5 MB range remains a target, not a reason to pad the corpus with unreviewed material.
+
+Split by complete source work. Do not place chapters or random character spans from the same work in both training and evaluation sets. With only four works, a proposed split is three complete works for training and one complete work for validation/test, rotating the held-out work in separate documented experiments if needed. The final split must be selected before training and frozen in the corpus manifest. A single held-out book can make results genre- or author-dependent, so report that limitation.
+
+### 18.5 Current status
+
+- Version 0.1 model design: approved.
+- Candidate corpus titles: identified for review.
+- Rights screening: preliminary only; final source/edition review remains.
+- Source downloads and cleaned text files: not yet committed.
+- Final document-level split and corpus manifest: pending.
+- No training has started.
