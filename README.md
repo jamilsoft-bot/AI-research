@@ -57,7 +57,7 @@ Amelio is intended to grow into a general-purpose assistant that can progressive
 - Image, audio, document, and other multimodal capabilities as the architecture permits.
 - APIs, applications, and integrations for individuals and organizations.
 
-These are product goals and research directions, not claims that the current 0.8B model already supports them. Capabilities must be developed, tested, and verified in stages.
+These are product goals and research directions, not claims that the current model supports them. Capabilities must be developed, tested, and verified in stages.
 
 ## Initial research baseline
 
@@ -76,7 +76,7 @@ These are product goals and research directions, not claims that the current 0.8
 | Initial Business market | Startups |
 | Current work | Research, learning, experiments, and prototypes |
 
-The initial 0.8B checkpoint is a starting point for learning and experimentation. The global product may require larger models, model routing, external tools, retrieval systems, multimodal components, and scalable infrastructure. Any such choices must be supported by experiments and engineering evidence.
+Amelio Model is currently planned from scratch, beginning with an approved character-level Bigram Version 0.1, followed by Simple RNN, LSTM, and Amelio's own Transformer. The global product may require larger models, model routing, external tools, retrieval systems, multimodal components, and scalable infrastructure. Any such choices must be supported by experiments and engineering evidence.
 
 ## Project relationship and boundaries
 
