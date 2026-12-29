@@ -82,3 +82,33 @@ The initial minimum-resource engineering benchmark is **512 MB RAM, one CPU core
 The development workflow is hybrid: local development/testing plus Google Colab for compute-heavy training. Training does not run on shared hosting; shared hosting is targeted for lightweight inference using exported model artifacts.
 
 Before committing to a deployment backend, verify Node.js application support, persistent-process availability, native binding compatibility, memory/CPU limits, storage, and process timeouts on a representative host. Measure model size, peak memory, cold start, and inference latency. See [the from-scratch model plan](10-from-scratch-model-plan.md).
+
+
+## 8.10 Multi-platform deployment and inference strategy — PROPOSED 2026-12-29
+
+Amelio's product direction should include online web, desktop, and mobile applications. Do not equate the model with a particular runtime or application. Keep model artifacts and the inference contract portable, then implement and validate compatible runtimes for each target.
+
+| Product target | Candidate deployment | Key constraint to validate |
+|---|---|---|
+| Online web | PHP application on Smartweb shared hosting | PHP execution limits, memory, CPU, request timeouts, and model size |
+| Desktop | Local JavaScript application | Supported OS targets, package size, local RAM/CPU, and model runtime |
+| Mobile | Local JavaScript-based application where feasible | Device RAM/CPU, battery, package/download size, and runtime compatibility |
+| Online inference at scale | Separate inference host/service when justified | Cost, concurrency, latency, uptime, and operational control |
+
+Local desktop/mobile inference can reduce demand on the central hosting account because the user's device performs the model calculations. It does not remove the need for online services for accounts, shared data, synchronization, or users who choose server inference.
+
+PHP is a candidate for the first small server-side inference proof of concept, not a confirmed permanent runtime. Validate the actual Smartweb account and provider restrictions before deployment. Published shared-hosting restrictions on custom applications and persistent processes remain relevant; PHP inference must stay within the host's permitted request model and resource limits.
+
+### Multi-model routing and hosting efficiency
+
+A multi-model design can help with resource constraints when it uses **small, specialized models and selective routing**:
+
+- Route each task to the smallest model that meets its quality requirement.
+- Load only the selected model when possible, rather than keeping every model resident in memory.
+- Use a small model for simple classification, routing, or narrow tasks, and reserve a larger model for requests that need it.
+- Consider local device inference for suitable tasks, reducing central server computation.
+- Measure the total cost of routing, model loading, memory, and latency.
+
+Multi-model is not automatically cheaper. Running several models simultaneously, using ensembles, or repeatedly switching large model files can increase RAM, CPU, storage, and response time. It also does not override shared-hosting terms or create permission to run prohibited background services. Model routing should be introduced only after measured workloads demonstrate a benefit.
+
+The initial 512 MB RAM / one CPU core target remains an engineering benchmark, not a verified Smartweb allocation. Record actual per-model artifact size, peak memory, cold-start time, latency, and concurrent-request behaviour on each target device/host.
