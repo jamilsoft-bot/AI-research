@@ -226,3 +226,122 @@ PHP is a candidate for early server-side inference because the initial Bigram mo
 The architecture should permit multiple inference engines for the same model artifact. The initial candidate is a PHP reference implementation for the Bigram baseline, with JavaScript runtimes considered for desktop/mobile and future server deployment. Other runtimes may be added only when justified by compatibility or performance measurements.
 
 A future runtime change should not require retraining if the model architecture, weights, vocabulary, and generation semantics remain unchanged and the new runtime correctly implements them.
+
+
+## 15. Amelio Gateway — external provider orchestration (PROPOSED DESIGN, 2026-12-29)
+
+The Amelio applications must use one Amelio-controlled backend interface for external AI providers. Web, desktop, and mobile clients must not contain provider API secrets or call provider APIs directly. The backend Orchestrator decides whether a request should use an internal Amelio model, an approved external provider, or a queued response.
+
+### 15.1 Logical request path
+
+```text
+Web / Desktop / Mobile
+          |
+   Amelio Backend API
+          |
+     Orchestrator
+       /       \
+Internal       Amelio Gateway
+Amelio Model       |
+              Quota Manager
+              Scheduler / Queue
+              Provider Adapters
+               /   |   |   \
+           Gemini Groq OpenRouter Cloudflare
+```
+
+The gateway is a logical service boundary initially; it does not require a separate server or microservice. It is distinct from Amelio Model training and inference.
+
+### 15.2 Initial provider adapter scope
+
+The planned provider integrations are Gemini, Groq, OpenRouter, and Cloudflare. Each adapter must own provider-specific request/response mapping, model identifiers, authentication, error classification, quota metadata, and reset information. Provider availability, model access, pricing, and quota rules must be verified at implementation time and must not be hard-coded as permanent assumptions.
+
+### 15.3 Quota and scheduling requirements
+
+Track quota independently for the actual provider quota bucket, normally including provider/project/account, model, and applicable API/service dimensions. Track these dimensions when exposed or documented by the provider:
+
+- Requests per minute (RPM) and requests per day (RPD).
+- Input/output or total tokens per minute/day (TPM/TPD).
+- Concurrent request limits.
+- Billing usage, spend, and configured cost ceilings.
+- Rate-limit response headers, retry-after values, and quota reset timestamps.
+
+Do not assume that a published limit such as five requests per minute is universal. Limits can differ by model, project, tier, billing status, and provider. The scheduler must use the actual configured quota and a safety margin. For a five-RPM bucket, evenly spaced dispatches would be no closer than about twelve seconds apart; token and daily limits can still prevent dispatch.
+
+### 15.4 Queue and request lifecycle
+
+The initial queue should support explicit states such as `queued`, `waiting_for_quota`, `processing`, `completed`, and `failed`. A request should carry a unique request ID, user/tenant ownership, selected provider/model policy, priority, token estimate, creation time, attempt count, and safe status/error metadata.
+
+For a request that cannot be sent immediately:
+1. Persist it in the queue.
+2. Return a clear pending response and request ID to the client rather than holding a web request open indefinitely.
+3. Dispatch it when the relevant quota bucket is available.
+4. Persist the result and make it retrievable by the authenticated owner.
+5. Notify or allow the client to poll for completion.
+
+Do not claim uninterrupted real-time service when all internal and external options are unavailable. Report that the request is delayed or unavailable.
+
+### 15.5 Retry, fallback, and efficiency
+
+- Use bounded exponential backoff with jitter for retryable rate-limit and transient server errors; honor provider retry-after/reset guidance.
+- Do not retry invalid requests, authentication failures, or other non-retryable errors without correcting the cause.
+- Use provider batch APIs for suitable non-urgent bulk work rather than consuming interactive request capacity.
+- Consider internal Amelio models as fallbacks only when their measured capability is appropriate; do not present a weaker fallback as equivalent to a stronger provider.
+- Route to another configured provider only when policy, capability, user settings, privacy, and provider terms permit it.
+- Cache or deduplicate only when request semantics and privacy allow it. Never share one user's private/personalized result with another user.
+- Track provider health, failures, latency, usage, estimated cost, and quota resets.
+
+Never evade provider limits through key/account rotation or other circumvention. Separate legitimate provider projects may only be used according to the provider's policies and actual project-level quota rules.
+
+### 15.6 Shared-hosting implementation constraint
+
+Smartweb shared hosting must not be assumed to permit persistent Node.js processes, custom daemons, or unattended workers. The initial gateway proof of concept should therefore use a permitted PHP/MySQL request-driven design if that is the viable deployment route: enqueue requests, process only bounded work within permitted requests or an explicitly permitted scheduler/cron, and let clients poll for status. Confirm the account's actual terms, cron availability, execution timeouts, and resource limits before implementation. Do not design a required always-on worker for the Starter shared-hosting environment.
+
+The gateway may later move to a VPS or managed service without changing the client-facing Amelio backend contract.
+
+### 15.7 Security and privacy requirements
+
+- Keep provider credentials server-side; never commit keys to GitHub or ship them in desktop/mobile clients.
+- Authenticate and authorize every queue read, result retrieval, and cancellation operation.
+- Isolate requests, logs, usage records, and results by user/tenant.
+- Minimize prompt/response logging and define retention and deletion behaviour.
+- Apply provider fallback only where user data-sharing settings and applicable provider terms allow it.
+- Record provider/model used for each request so usage and provenance remain auditable.
+
+## 16. Readiness assessment before coding
+
+### What is ready
+
+- From-scratch model direction and JavaScript/TensorFlow.js/Node.js implementation.
+- Local + Colab development workflow.
+- First architecture progression: Bigram → Simple RNN → LSTM → Amelio Transformer.
+- Character-level Bigram representation and deterministic vocabulary direction.
+- Initial curated, public-domain English corpus strategy and split-by-document rule.
+- Shared-hosting engineering benchmark and separation of training from deployment.
+- Multi-platform and multi-runtime architecture direction.
+- Central provider gateway direction, initial provider shortlist, quota dimensions, queue lifecycle, retries, privacy, and hosting constraints.
+
+### What must be specified before the first Bigram training implementation
+
+1. **Corpus manifest:** select the actual public-domain source documents; verify and record rights/reuse status, source URLs, retrieval date, and cleaning steps. The 1–5 MB range is a starting target, not a substitute for selecting the actual data.
+2. **Exact Bigram design:** define the transition-count/probability representation, smoothing or zero-count behaviour, loss calculation, and how the model is serialized.
+3. **Training and evaluation split:** name the document-level train, validation, and test files; freeze the held-out material.
+4. **Generation contract:** define start/end handling, unknown-character behaviour, maximum output length, sampling method, temperature/defaults, and deterministic test mode.
+5. **Acceptance criteria:** define baseline metrics and minimum pass thresholds, including loss/perplexity where meaningful, deterministic correctness tests, and basic generation sanity checks. Do not invent a quality claim.
+6. **Artifact and inference contract:** specify vocabulary/config/weights format, schema version, numeric representation, compatibility rules, and shared test vectors.
+7. **Implementation environment:** pin Node.js and TensorFlow.js versions, package scripts, reproducible seed strategy, and the exact Colab setup.
+8. **First implementation boundary:** define the minimal command-line workflow and tests (prepare corpus → train → evaluate → export → load → generate) without prematurely adding chat UI, agents, memory, or Transformer features.
+
+### What must be specified before the first Gateway implementation
+
+1. Confirm which of the planned providers are enabled for the initial release and the exact models/API endpoints to support.
+2. Define provider credential configuration and secure storage for the actual hosting environment.
+3. Define the backend API contract, authentication/tenant model, and queue/result ownership rules.
+4. Define the database queue schema, request priorities, retry limits, polling interval, and maximum work per web request.
+5. Define provider-specific quota bucket keys, header/reset parsing, token estimation, safety margins, and cost ceilings.
+6. Confirm which background scheduling mechanism is explicitly permitted by the hosting account; otherwise keep processing request-driven.
+7. Define privacy, retention, provider fallback consent, and user-facing pending/error states.
+
+### Verdict
+
+**Not all requirements are complete for full coding yet.** The high-level architecture and constraints are sufficiently settled to begin version 0.1 technical specification, repository scaffolding, and isolated compatibility experiments. The Bigram training implementation should begin only after the eight model-specific items above are resolved. Gateway coding is a separate workstream and should begin only after its seven operational/security items are specified. This keeps the first implementation small and avoids building around unverified hosting or provider assumptions.
