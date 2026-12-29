@@ -39,3 +39,22 @@ test('generation masks BOS and UNK from visible output', () => {
   const output = generate(artifact, vocabulary, { greedy: true, maxLength: 8 });
   assert.equal(output, '');
 });
+test('Bigram loss supports gradients on the TensorFlow.js CPU backend', () => {
+  const { tf, createBigramModel, batchLoss } = require('../src/bigram');
+  tf.setBackend('cpu');
+  const model = createBigramModel(4, 42);
+  const inputs = tf.tensor1d([0, 1, 2, 1], 'int32');
+  const targets = tf.tensor1d([1, 2, 3, 0], 'int32');
+  const before = Array.from(model.logits.dataSync());
+  const optimizer = tf.train.adam(0.01);
+  const loss = optimizer.minimize(() => batchLoss(model, inputs, targets), true);
+  assert.ok(loss);
+  assert.ok(Number.isFinite(loss.dataSync()[0]));
+  const after = Array.from(model.logits.dataSync());
+  assert.ok(after.some((value, index) => value !== before[index]));
+  loss.dispose();
+  inputs.dispose();
+  targets.dispose();
+  optimizer.dispose();
+  model.logits.dispose();
+});
