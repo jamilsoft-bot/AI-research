@@ -151,3 +151,8 @@ The model-development direction has been updated. **Amelio Model will be trained
 The initial deployment engineering benchmark is minimum-resource shared hosting (512 MB RAM, one CPU core, CPU-only). Training will not run on shared hosting; the hosting target is lightweight inference. Actual Node.js process and TensorFlow.js backend compatibility must be verified against a representative host.
 
 This decision supersedes earlier references in this README to Qwen as Amelio's initial model checkpoint. See [the authoritative from-scratch development plan](docs/10-from-scratch-model-plan.md) for the version roadmap, constraints, release gates, and open decisions.
+
+
+### Confirmed initial model architecture progression (2026-12-29)
+
+The approved sequence is **Bigram → Simple RNN → LSTM → Amelio Transformer**. We will implement and evaluate each stage before advancing, one version at a time. The bigram model is the first from-scratch baseline. Exact version numbering and the version 0.1 tokenizer/text representation, dataset, and acceptance criteria remain open. See [docs/10-from-scratch-model-plan.md](docs/10-from-scratch-model-plan.md).
