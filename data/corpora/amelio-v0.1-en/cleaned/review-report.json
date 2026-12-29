@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "corpus_id": "amelio-v0.1-en",
-  "status": "human_content_review_approved;rights_screening_and_integrity_checks_pending",
+  "status": "human_content_review_approved;nigeria_first_preliminary_rights_screen_recorded;corpus_integrity_checks_pending",
   "policy": "Keep original-author literary material, including author-written prefaces and introductions. Remove third-party editorial matter, contents pages, illustration placeholders/descriptions, edition labels and unrelated publisher material.",
   "sources": [
     {
@@ -197,5 +197,11 @@
     "reviewed_by": "user",
     "review_date": "2026-12-29",
     "scope": "All six cleaned text files approved as-is; no corrections requested."
+  },
+  "rights_screening": {
+    "scope": "Nigeria-first",
+    "status": "preliminary_underlying_work_term_screen_passed;exact_edition_legal_opinion_not_obtained;worldwide_clearance_pending",
+    "reviewed_date": "2026-12-29",
+    "report": "docs/15-nigeria-first-corpus-rights-screening.md"
   }
 }
