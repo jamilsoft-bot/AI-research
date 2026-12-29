@@ -19,14 +19,14 @@ function shuffledIndices(length, random) {
   return indices;
 }
 
-function unigramBaseline(targets, vocabularySize) {
+function unigramBaseline(trainingTargets, evaluationTargets, vocabularySize) {
   const counts = new Float64Array(vocabularySize);
-  for (const id of targets) counts[id]++;
-  const total = targets.length;
+  for (const id of trainingTargets) counts[id]++;
+  const denominator = trainingTargets.length + vocabularySize; // add-one smoothing
   let loss = 0;
-  for (const id of targets) loss -= Math.log(counts[id] / total);
-  const crossEntropy = loss / total;
-  return { cross_entropy: crossEntropy, perplexity: Math.exp(crossEntropy) };
+  for (const id of evaluationTargets) loss -= Math.log((counts[id] + 1) / denominator);
+  const crossEntropy = loss / evaluationTargets.length;
+  return { cross_entropy: crossEntropy, perplexity: Math.exp(crossEntropy), smoothing: 'add-one', evaluation_transitions: evaluationTargets.length };
 }
 
 async function main() {
@@ -41,7 +41,8 @@ async function main() {
   const model = createBigramModel(vocabulary.vocabulary_size, CONFIG.seed);
   const optimizer = tf.train.adam(CONFIG.learning_rate);
   const random = seededRandom(CONFIG.seed);
-  const baseline = unigramBaseline(train.targets, vocabulary.vocabulary_size);
+  const trainUnigramBaseline = unigramBaseline(train.targets, train.targets, vocabulary.vocabulary_size);
+  const testUnigramBaseline = unigramBaseline(train.targets, test.targets, vocabulary.vocabulary_size);
   let bestValidation = Infinity;
   let bestEpoch = 0;
   let epochsWithoutImprovement = 0;
@@ -96,7 +97,7 @@ async function main() {
     normalization_profile: 'amelio-char-v1',
     matrix: { name: 'transition_logits', shape: [vocabulary.vocabulary_size, vocabulary.vocabulary_size], dtype: 'float32', values: bestWeights },
     generation_defaults: { temperature: 1, max_length: 512, mask_tokens: ['BOS', 'UNK'], stop_token: 'EOS' },
-    training: { ...CONFIG, best_epoch: bestEpoch, epochs_completed: history.length, baseline_unigram: baseline, history, training_transitions: train.count, validation_transitions: validation.count, test_transitions: test.count },
+    training: { ...CONFIG, best_epoch: bestEpoch, epochs_completed: history.length, baseline_unigram: baseline, history, training_transitions: train.count, validation_transitions: validation.count, test_transitions: test.count, unigram_baseline_test: testUnigramBaseline },
     corpus_manifest_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/corpora/amelio-v0.1-en/manifest.json'))).digest('hex'),
     vocabulary_file_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(CLEANED_DIR, 'vocabulary.json'))).digest('hex'),
     source_commit: process.env.GITHUB_SHA || null
@@ -106,7 +107,7 @@ async function main() {
   model.logits.assign(checkpoint);
   checkpoint.dispose();
   const testMetrics = evaluateTransitions(model, test.inputs, test.targets);
-  const summary = { model_id: artifact.model_id, best_epoch: bestEpoch, epochs_completed: history.length, train_baseline_unigram: baseline, test: testMetrics, training_ready: true };
+  const summary = { model_id: artifact.model_id, best_epoch: bestEpoch, epochs_completed: history.length, train_unigram_baseline: trainUnigramBaseline, test_unigram_baseline: testUnigramBaseline, test: testMetrics, beats_unigram_baseline: testMetrics.cross_entropy < testUnigramBaseline.cross_entropy };
   fs.writeFileSync(path.join(OUTPUT_DIR, 'training-report.json'), JSON.stringify(summary, null, 2) + '\n');
   console.log(JSON.stringify(summary, null, 2));
   optimizer.dispose(); model.logits.dispose();
