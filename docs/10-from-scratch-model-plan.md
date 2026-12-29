@@ -345,3 +345,134 @@ The gateway may later move to a VPS or managed service without changing the clie
 ### Verdict
 
 **Not all requirements are complete for full coding yet.** The high-level architecture and constraints are sufficiently settled to begin version 0.1 technical specification, repository scaffolding, and isolated compatibility experiments. The Bigram training implementation should begin only after the eight model-specific items above are resolved. Gateway coding is a separate workstream and should begin only after its seven operational/security items are specified. This keeps the first implementation small and avoids building around unverified hosting or provider assumptions.
+
+## 17. Version 0.1 — Character-Level Neural Bigram Specification (PROPOSAL)
+
+**Status:** Proposed technical baseline; pending user approval  
+**Scope:** One-character context, next-character prediction, reproducible training and inference. No chat interface, retrieval, memory, tools, external-provider calls, or multi-platform application work is included in this version.
+
+### 17.1 Model definition
+
+Use a trainable character-to-character logits table:
+
+- Let the vocabulary size be V.
+- The model has a trainable parameter matrix W with shape V × V.
+- Given the previous character ID i, row Wᵢ supplies the logits for the next character.
+- Apply softmax to obtain P(next character = j | current character = i).
+- Train by minimizing next-character sparse categorical cross-entropy (negative log-likelihood).
+- Initialize parameters randomly with a small scale; do not load pretrained weights.
+- Implement the training loop in JavaScript using TensorFlow.js.
+
+This is a neural Bigram model: it learns one conditional distribution per preceding character. It has no multi-character context or persistent hidden state.
+
+### 17.2 Text normalization and vocabulary
+
+Proposed deterministic preprocessing:
+
+1. Decode source text as UTF-8.
+2. Normalize Unicode to NFC.
+3. Convert CRLF and CR line endings to LF.
+4. Remove a leading UTF-8 BOM if present.
+5. Preserve letter case, punctuation, ordinary spaces, tabs, and newlines; do not lowercase or remove punctuation.
+6. Treat each Unicode code point as one character, using code-point-safe iteration in JavaScript rather than indexing UTF-16 code units.
+7. Build the vocabulary from the training split only, with deterministic code-point ordering.
+8. Reserve fixed IDs for BOS, EOS, and UNK; record all IDs and the vocabulary in the artifact.
+9. Map validation/test characters absent from the training vocabulary to UNK. Do not add held-out characters to the vocabulary.
+
+Exact cleaning exceptions, if any, must be recorded in the corpus manifest and applied identically on every run.
+
+### 17.3 Document boundaries and examples
+
+Treat each source work as an independent sequence. For every training document, construct:
+
+[BOS, character_1, character_2, ..., character_n, EOS]
+
+Training examples are adjacent pairs:
+- Input: current character ID.
+- Target: next character ID.
+
+Do not create a transition from the end of one source document to the beginning of another. Validation and test documents are processed with the same boundaries but are never used for gradient updates.
+
+### 17.4 Proposed initial training configuration
+
+| Setting | Proposed starting value |
+|---|---|
+| Optimizer | Adam |
+| Initial learning rate | 0.01 |
+| Batch size | 256 transitions |
+| Maximum epochs | 100 |
+| Early stopping | Stop when validation loss fails to improve for 8 consecutive epochs |
+| Random seed | 42, with deterministic behaviour enabled where supported |
+| Training objective | Mean sparse categorical cross-entropy |
+| Primary evaluation | Held-out cross-entropy and perplexity |
+| Checkpoint selection | Lowest validation loss |
+
+These are starting hyperparameters, not guaranteed optimal values. Record the actual configuration and adjust only through documented experiments. If the chosen TensorFlow.js backend cannot guarantee deterministic operations, document the limitation and test reproducibility at the data/order and inference levels.
+
+### 17.5 Generation contract
+
+Proposed initial generation behaviour:
+
+- Start from BOS unless a caller explicitly supplies a valid starting character.
+- At each step, calculate the next-character distribution from the current character ID.
+- Default sampling temperature: 1.0.
+- Support deterministic greedy/argmax generation for tests.
+- Allow seeded sampling for repeatable demonstrations where the implementation supports it.
+- Stop when EOS is generated or the configured maximum output length is reached.
+- Never emit BOS or UNK as visible output characters; mask these IDs during generation.
+- Proposed default maximum: 512 generated characters.
+- Do not add top-k, top-p, repetition penalties, or conversation-level prompt handling in version 0.1.
+
+### 17.6 Evaluation and baseline comparison
+
+Evaluate on a fixed, held-out document test set. Report:
+- Training, validation, and test cross-entropy.
+- Perplexity derived from cross-entropy.
+- Vocabulary size and unknown-character rate on validation/test.
+- Training duration, epoch count, and best validation epoch.
+- Parameter count, artifact size, peak memory, and inference latency where measurable.
+
+Compare the learned Bigram against a simple unigram baseline on the same held-out characters. The minimum functional acceptance gate is that the trained model completes the pipeline without numerical errors, produces finite losses and valid probabilities, beats the unigram baseline on held-out cross-entropy, and passes deterministic inference/artifact round-trip tests. Do not claim useful general conversation ability from this baseline.
+
+No fixed numerical quality threshold should be invented before the corpus and baseline are measured. After the first reproducible run, record observed metrics and set a justified regression threshold for future runs.
+
+### 17.7 Proposed model artifact
+
+Use a versioned, portable artifact containing:
+- Artifact schema version and model identifier.
+- Architecture identifier (character_bigram).
+- Vocabulary and reserved-token IDs.
+- Text-normalization and vocabulary-generation version.
+- Matrix dimensions and numeric type.
+- Learned V × V logits/weights.
+- Generation defaults and training metadata.
+- Source commit, corpus manifest identifier/hash, and training configuration.
+
+The initial JSON representation is acceptable for this small model and cross-runtime proof of concept. Keep the schema independent of TensorFlow.js serialization so a PHP or other inference implementation can load it. Define shared test vectors containing input IDs, expected logits/probabilities within a documented tolerance, and expected deterministic next-character results.
+
+### 17.8 Minimal version 0.1 command-line workflow
+
+The first implementation should provide a reproducible command-line pipeline:
+
+1. Validate corpus manifest and source files.
+2. Normalize text and apply the fixed document-level train/validation/test split.
+3. Build vocabulary from training documents only.
+4. Build adjacent-character examples with explicit document boundaries.
+5. Train the Bigram model.
+6. Evaluate against validation/test sets and the unigram baseline.
+7. Export the versioned model artifact and metadata.
+8. Load the exported artifact independently of the training process.
+9. Run deterministic and seeded generation tests.
+10. Write a machine-readable experiment report.
+
+Do not build a web UI or provider Gateway as a dependency of this model pipeline.
+
+### 17.9 Decisions still required before implementation
+
+- Approve or revise the model definition, normalization, special-token policy, generation rules, and initial hyperparameters above.
+- Select the actual source works and verify their reuse rights for the intended distribution and training use.
+- Freeze the document-level train/validation/test manifest.
+- Pin Node.js and TensorFlow.js versions and confirm the chosen Colab setup.
+- Finalize the artifact schema and numerical tolerance for cross-runtime tests.
+
+Until these items are approved or resolved, this section remains a proposal and does not authorize implementation.
