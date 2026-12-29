@@ -1,0 +1,16 @@
+{
+  "name": "amelio-ai-research",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Amelio from-scratch language model research",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "verify:corpus": "node scripts/verify-corpus-v0.1.js",
+    "train:bigram": "node scripts/train-bigram-v0.1.js",
+    "generate:bigram": "node scripts/generate-bigram-v0.1.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs-node": "4.22.0"
+  }
+}
