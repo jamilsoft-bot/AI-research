@@ -112,3 +112,18 @@ A multi-model design can help with resource constraints when it uses **small, sp
 Multi-model is not automatically cheaper. Running several models simultaneously, using ensembles, or repeatedly switching large model files can increase RAM, CPU, storage, and response time. It also does not override shared-hosting terms or create permission to run prohibited background services. Model routing should be introduced only after measured workloads demonstrate a benefit.
 
 The initial 512 MB RAM / one CPU core target remains an engineering benchmark, not a verified Smartweb allocation. Record actual per-model artifact size, peak memory, cold-start time, latency, and concurrent-request behaviour on each target device/host.
+
+
+## 8.11 Amelio Gateway and external API quota management — PROPOSED 2026-12-29
+
+All Amelio clients should communicate with the Amelio backend, which routes approved external AI requests through one central Gateway. Planned provider adapters include Gemini, Groq, OpenRouter, and Cloudflare. Provider APIs, model availability, quotas, and pricing must be checked at implementation time.
+
+The Gateway should track provider/model quota buckets across RPM, RPD, TPM/TPD, concurrency, spend, retry-after values, and reset timestamps where applicable. It should schedule requests, maintain a database-backed queue, use bounded exponential backoff with jitter, record usage and provider health, and support privacy-aware fallback. Limits are provider/project/model specific; do not treat a sample five-RPM limit as universal. Do not evade provider limits through account or key rotation.
+
+### Shared-hosting implications
+
+The Smartweb Starter shared-hosting environment is not assumed to support persistent workers, daemons, or custom services. A first Gateway proof of concept should be compatible with a permitted PHP/MySQL request-driven architecture: return a pending request ID, process bounded work only through allowed web requests or a provider-approved/permitted cron mechanism, and let the client poll for completion. Confirm actual account permissions before relying on cron or any background execution.
+
+Provider API keys remain server-side. Queue entries, results, usage records, and logs must be authenticated and isolated by user/tenant. Provider fallback must respect data-sharing preferences and provider terms. If no provider or internal model is available, return an explicit delayed/unavailable status rather than fabricating a response.
+
+The detailed logical design and pre-coding checklist are maintained in [the from-scratch model plan](10-from-scratch-model-plan.md).
