@@ -425,3 +425,10 @@ The authoritative technical plan is [10-from-scratch-model-plan.md](10-from-scra
 ## 8. Model architecture progression — CONFIRMED 2026-12-29
 
 The project owner approved the sequence **Bigram language model → Simple RNN → LSTM → Amelio Transformer**. This replaces the previously open initial-architecture choice. Each stage is to be built and evaluated in order, one version at a time. Exact release-number mapping and version 0.1 details remain open. The authoritative sequence is documented in [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md).
+
+
+## 9. Version 0.1 text representation — CONFIRMED 2026-12-29
+
+The first Bigram language-model baseline will use **character-level prediction**. This keeps the initial vocabulary and training pipeline simple and avoids introducing tokenizer complexity before the baseline is validated. Token/subword representations remain a later research option; this decision applies to the first Bigram stage only.
+
+See [10-from-scratch-model-plan.md](10-from-scratch-model-plan.md) for the technical rationale and implementation notes.
