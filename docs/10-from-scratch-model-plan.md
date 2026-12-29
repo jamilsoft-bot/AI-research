@@ -165,3 +165,23 @@ Rationale:
 Trade-off: character-level generation usually requires more prediction steps to produce a word or sentence and does not directly represent word/subword meaning. This is acceptable for the first educational and engineering baseline, not a permanent restriction on Amelio.
 
 For version 0.1, define a deterministic character vocabulary from the approved training corpus, include an explicit unknown-character policy, and record the vocabulary with the model artifacts. Revisit subword/token-based representation in a later version only after the Bigram baseline has been evaluated.
+
+
+## 13. Version 0.1 training corpus — RECOMMENDED BASELINE 2026-12-29
+
+**Selected starting direction: a small, curated English-language corpus made from public-domain texts whose reuse status is checked before inclusion.**
+
+For the first Bigram experiment:
+- Start with approximately 1–5 MB of cleaned plain-text material; treat this as an initial experiment range, not a fixed requirement.
+- Prefer several short, varied documents over one very large document.
+- Keep source title, author, source location, rights/reuse assessment, retrieval date, and cleaning steps in a corpus manifest.
+- Exclude personal data, private conversations, scraped user content, and material with unclear reuse rights.
+- Normalize text consistently while preserving ordinary punctuation, spaces, and sentence boundaries where practical.
+- Split evaluation material by whole source document, not by randomly splitting adjacent characters from the same document, to reduce train/test leakage.
+- Keep a small fixed validation/test set and do not train on it.
+
+**Why this is the recommended first corpus:** it is small enough for reproducible experiments, avoids dependence on private data, and gives the character-level Bigram model enough varied text to demonstrate next-character learning. This is a learning baseline, not a claim that the corpus is sufficient for a capable general-purpose assistant.
+
+The first experiment will be English-only to constrain scope. Nigerian English and additional languages can be assessed in later corpus versions after the baseline pipeline works. This does not establish English as Amelio's only supported language.
+
+The exact texts and their rights status must be reviewed and recorded in the corpus manifest before they are added to the repository or training run.
