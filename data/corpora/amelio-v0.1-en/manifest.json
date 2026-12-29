@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en-public-domain-candidates",
-  "status": "source_pages_and_plain_text_links_verified_download_and_local_integrity_review_pending",
+  "status": "raw_source_files_committed;_edition_screening_and_cleaning_pending",
   "purpose": "Character-level Bigram baseline training and evaluation only",
   "language": "English",
   "normalization_profile": "amelio-char-v1",
@@ -16,10 +16,16 @@
       "landing_page": "https://www.gutenberg.org/ebooks/1342",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded",
+      "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
       "web_verified": true,
-      "source_line_count": 14559
+      "source_line_count": 14559,
+      "raw_file": "data/corpora/amelio-v0.1-en/pg1342.txt",
+      "raw_bytes": 757562,
+      "github_blob_sha": "d211f96796fee5b7aa4c7d5901b90a6622b5f3f4",
+      "sha256": null,
+      "review_status": "edition_and_cleaning_review_pending",
+      "initial_review_note": "Separate George Saintsbury preface and Hugh Thomson illustration material detected; exclude from training text."
     },
     {
       "id": "pg98",
@@ -30,10 +36,16 @@
       "landing_page": "https://www.gutenberg.org/ebooks/98",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded",
+      "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/98/pg98.txt",
       "web_verified": true,
-      "source_line_count": 15894
+      "source_line_count": 15894,
+      "raw_file": "data/corpora/amelio-v0.1-en/pg98.txt",
+      "raw_bytes": 790914,
+      "github_blob_sha": "769bcc937bcca133d87a87b4556fcb9581d99ab4",
+      "sha256": null,
+      "review_status": "edition_and_cleaning_review_pending",
+      "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and any edition-specific material before cleaning."
     },
     {
       "id": "pg74",
@@ -44,10 +56,16 @@
       "landing_page": "https://www.gutenberg.org/ebooks/74",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded",
+      "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/74/pg74.txt",
       "web_verified": true,
-      "source_line_count": 9027
+      "source_line_count": 9027,
+      "raw_file": "data/corpora/amelio-v0.1-en/pg74.txt",
+      "raw_bytes": 425085,
+      "github_blob_sha": "f0a8e866c03f441f98f302d60a75747542f62a05",
+      "sha256": null,
+      "review_status": "edition_and_cleaning_review_pending",
+      "initial_review_note": "Mark Twain preface and illustration list/placeholders detected; retain author-authored preface only if confirmed as part of source work; exclude illustration material."
     },
     {
       "id": "pg55",
@@ -58,10 +76,16 @@
       "landing_page": "https://www.gutenberg.org/ebooks/55",
       "split": "train",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition; exclude modern editorial material and separately protected illustrations.",
-      "download_status": "not_downloaded",
+      "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/55/pg55.txt",
       "web_verified": true,
-      "source_line_count": 4977
+      "source_line_count": 4977,
+      "raw_file": "data/corpora/amelio-v0.1-en/pg55.txt",
+      "raw_bytes": 232099,
+      "github_blob_sha": "b52db03b7e2ad647176f444d41e95794655e5fe6",
+      "sha256": null,
+      "review_status": "edition_and_cleaning_review_pending",
+      "initial_review_note": "Gutenberg wrapper and illustration placeholders detected; verify the introduction is author-authored before retaining."
     },
     {
       "id": "pg11",
@@ -72,10 +96,16 @@
       "landing_page": "https://www.gutenberg.org/ebooks/11",
       "split": "validation",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition, credits, and separately protected illustrations or editorial material.",
-      "download_status": "not_downloaded",
+      "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
       "web_verified": true,
-      "source_line_count": 3652
+      "source_line_count": 3652,
+      "raw_file": "data/corpora/amelio-v0.1-en/pg11.txt",
+      "raw_bytes": 170549,
+      "github_blob_sha": "768effcf099109010e147c8db322d726f44967b0",
+      "sha256": null,
+      "review_status": "edition_and_cleaning_review_pending",
+      "initial_review_note": "Edition identifies itself as Millennium Fulcrum Edition 3.0; screen edition-specific editorial contributions and illustration placeholders."
     },
     {
       "id": "pg113",
@@ -86,10 +116,16 @@
       "landing_page": "https://www.gutenberg.org/ebooks/113",
       "split": "test",
       "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
-      "download_status": "not_downloaded",
+      "download_status": "committed_raw_source_present",
       "plain_text_url": "https://www.gutenberg.org/cache/epub/113/pg113.txt",
       "web_verified": true,
-      "source_line_count": 9529
+      "source_line_count": 9529,
+      "raw_file": "data/corpora/amelio-v0.1-en/pg113.txt",
+      "raw_bytes": 465464,
+      "github_blob_sha": "8de5a02ceb797752f50c342fea08440dc894ac76",
+      "sha256": null,
+      "review_status": "edition_and_cleaning_review_pending",
+      "initial_review_note": "Gutenberg wrapper detected; inspect body boundaries and edition-specific material before cleaning."
     }
   ],
   "split": {
@@ -110,10 +146,10 @@
   "retrieval": {
     "retrieval_date": "2026-12-29",
     "format": "Project Gutenberg plain-text UTF-8",
-    "source_policy": "Plain-text download links were verified from each ebook landing page. Each source file itself still needs to be downloaded, hashed, and inspected locally. Project Gutenberg's US public-domain notice is not treated as global clearance."
+    "source_policy": "Raw Project Gutenberg plain-text files are committed unchanged in this directory. GitHub file sizes and blob identifiers are recorded as repository references; these are not SHA-256 hashes. Each file still requires byte-level SHA-256 verification, edition screening, and extraction of the literary work."
   },
   "cleaning": {
-    "status": "not_started",
+    "status": "initial_inspection_complete;_edition_screening_and_cleaning_pending",
     "rules": [
       "Preserve the downloaded source unchanged.",
       "Extract only the literary work; remove Gutenberg header/footer, license boilerplate, catalog/navigation material.",
@@ -127,7 +163,16 @@
     "cleaned_total_bytes": null,
     "per_document_bytes": null,
     "vocabulary_size": null,
-    "status": "pending_source_download_and_cleaning"
+    "status": "raw_file_sizes_recorded;_cleaned_sizes_and_vocabulary_pending",
+    "raw_total_bytes": 2841673,
+    "raw_per_document_bytes": {
+      "pg1342": 757562,
+      "pg98": 790914,
+      "pg74": 425085,
+      "pg55": 232099,
+      "pg11": 170549,
+      "pg113": 465464
+    }
   },
   "rights_note": "Nigeria Copyright Act 2022 section 19(1)(a) gives literary works a term of 70 years after the end of the year of the author's death. Author death dates make these underlying works preliminary candidates for public-domain use in Nigeria, but exact edition components and contributions must be screened separately. This is a project screening record, not legal advice."
 }
