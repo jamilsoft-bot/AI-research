@@ -97,7 +97,7 @@ async function main() {
     normalization_profile: 'amelio-char-v1',
     matrix: { name: 'transition_logits', shape: [vocabulary.vocabulary_size, vocabulary.vocabulary_size], dtype: 'float32', values: bestWeights },
     generation_defaults: { temperature: 1, max_length: 512, mask_tokens: ['BOS', 'UNK'], stop_token: 'EOS' },
-    training: { ...CONFIG, best_epoch: bestEpoch, epochs_completed: history.length, baseline_unigram: baseline, history, training_transitions: train.count, validation_transitions: validation.count, test_transitions: test.count, unigram_baseline_test: testUnigramBaseline },
+    training: { ...CONFIG, best_epoch: bestEpoch, epochs_completed: history.length, baseline_unigram_train: trainUnigramBaseline, history, training_transitions: train.count, validation_transitions: validation.count, test_transitions: test.count, unigram_baseline_test: testUnigramBaseline },
     corpus_manifest_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/corpora/amelio-v0.1-en/manifest.json'))).digest('hex'),
     vocabulary_file_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(CLEANED_DIR, 'vocabulary.json'))).digest('hex'),
     source_commit: process.env.GITHUB_SHA || null
