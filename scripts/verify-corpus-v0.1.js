@@ -41,7 +41,8 @@ function main() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
   if (manifest.corpus_id !== 'amelio-v0.1-en-public-domain-candidates') fail('Unexpected corpus_id');
   if (manifest.training_ready !== false) fail('Expected training_ready=false before this verification milestone');
-  if (!manifest.rights_screening || manifest.rights_screening.scope !== 'Nigeria-first') fail('Nigeria-first rights screening record is missing');
+  if (!manifest.rights_scope || manifest.rights_scope.target !== 'worldwide') fail('Worldwide rights-scope decision is missing');
+  if (manifest.rights_scope.screening_status !== 'preliminary_only_not_worldwide_legal_clearance') fail('Expected worldwide rights screening to remain explicitly preliminary');
 
   const expectedSplits = {
     train: ['pg1342', 'pg98', 'pg74', 'pg55'],
