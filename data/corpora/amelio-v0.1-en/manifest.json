@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "amelio-v0.1-en-public-domain-candidates",
+  "status": "sources_selected_download_and_final_rights_review_pending",
+  "purpose": "Character-level Bigram baseline training and evaluation only",
+  "language": "English",
+  "normalization_profile": "amelio-char-v1",
+  "split_policy": "Split by complete source work; never split characters from one work across train, validation, and test.",
+  "sources": [
+    {
+      "id": "pg1342",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "author_death_year": 1817,
+      "ebook_id": 1342,
+      "landing_page": "https://www.gutenberg.org/ebooks/1342",
+      "split": "train",
+      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "download_status": "not_downloaded"
+    },
+    {
+      "id": "pg98",
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "author_death_year": 1870,
+      "ebook_id": 98,
+      "landing_page": "https://www.gutenberg.org/ebooks/98",
+      "split": "train",
+      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "download_status": "not_downloaded"
+    },
+    {
+      "id": "pg74",
+      "title": "The Adventures of Tom Sawyer",
+      "author": "Mark Twain",
+      "author_death_year": 1910,
+      "ebook_id": 74,
+      "landing_page": "https://www.gutenberg.org/ebooks/74",
+      "split": "train",
+      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "download_status": "not_downloaded"
+    },
+    {
+      "id": "pg55",
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "author_death_year": 1919,
+      "ebook_id": 55,
+      "landing_page": "https://www.gutenberg.org/ebooks/55",
+      "split": "train",
+      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition; exclude modern editorial material and separately protected illustrations.",
+      "download_status": "not_downloaded"
+    },
+    {
+      "id": "pg11",
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "author_death_year": 1898,
+      "ebook_id": 11,
+      "landing_page": "https://www.gutenberg.org/ebooks/11",
+      "split": "validation",
+      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition, credits, and separately protected illustrations or editorial material.",
+      "download_status": "not_downloaded"
+    },
+    {
+      "id": "pg113",
+      "title": "The Secret Garden",
+      "author": "Frances Hodgson Burnett",
+      "author_death_year": 1924,
+      "ebook_id": 113,
+      "landing_page": "https://www.gutenberg.org/ebooks/113",
+      "split": "test",
+      "rights_screening": "Preliminary candidate under Nigeria Copyright Act 2022 life-plus-70 term; verify exact digital edition and exclude modern editorial material.",
+      "download_status": "not_downloaded"
+    }
+  ],
+  "split": {
+    "train": [
+      "pg1342",
+      "pg98",
+      "pg74",
+      "pg55"
+    ],
+    "validation": [
+      "pg11"
+    ],
+    "test": [
+      "pg113"
+    ],
+    "status": "proposed_frozen_assignment_pending_source_download_and_integrity_review"
+  },
+  "retrieval": {
+    "retrieval_date": null,
+    "format": "Project Gutenberg plain-text UTF-8 where available",
+    "source_policy": "Use each ebook landing page to select the plain-text UTF-8 edition. Do not assume a US public-domain notice alone clears use in every country."
+  },
+  "cleaning": {
+    "status": "not_started",
+    "rules": [
+      "Preserve the downloaded source unchanged.",
+      "Extract only the literary work; remove Gutenberg header/footer, license boilerplate, catalog/navigation material.",
+      "Exclude modern introductions, annotations, editorial notes, translations, and illustrations unless separately rights-cleared.",
+      "Normalize text to NFC and line endings to LF; remove leading UTF-8 BOM.",
+      "Preserve case, punctuation, spaces, tabs, and newlines.",
+      "Record all transformations and SHA-256 hashes."
+    ]
+  },
+  "measurements": {
+    "cleaned_total_bytes": null,
+    "per_document_bytes": null,
+    "vocabulary_size": null,
+    "status": "pending"
+  }
+}
