@@ -1,175 +1,67 @@
 {
-  "schema_version": 1,
+  "schema_version": "1.0",
   "corpus_id": "amelio-v0.1-en",
-  "status": "cleaned_candidates_committed_pending_human_final_review",
-  "policy": "Keep original-author literary material, including author-written prefaces and introductions. Remove third-party editorial matter, contents pages, illustration placeholders/descriptions, edition labels and unrelated publisher material.",
-  "sources": [
+  "generated_at": "2026-12-29T21:38:31.237Z",
+  "mode": "write",
+  "policy": "Retain original-author literary material, including author-written prefaces and introductions. Remove third-party editorial matter, contents pages, illustration placeholders/descriptions, edition labels, and unrelated publisher material.",
+  "results": [
     {
       "id": "pg1342",
-      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg1342.txt",
-      "blob_sha": "73fddb50b657d4eb828944ef7ded158a3a08d114"
+      "file": "data/corpora/amelio-v0.1-en/cleaned/pg1342.txt",
+      "bytes": 696770,
+      "sha256": "531e3171376bf2592ba92b25e92f91b3a9f6ee240224e00c4373e7993c8988f6",
+      "code_points": 688246,
+      "line_count": 13476,
+      "illustration_blocks_removed": 155,
+      "status": "cleaned_candidate_pending_human_final_review"
     },
     {
       "id": "pg98",
-      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg98.txt",
-      "blob_sha": "0e1ae2440461fd01e19e9e91205b7366eb870fa0"
+      "file": "data/corpora/amelio-v0.1-en/cleaned/pg98.txt",
+      "bytes": 769756,
+      "sha256": "c7256e829aaead6511bc08af0bc19d196bf939ef398723ee728a97dc60f2d0fd",
+      "code_points": 755860,
+      "line_count": 15836,
+      "status": "cleaned_candidate_pending_human_final_review"
     },
     {
       "id": "pg74",
-      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg74.txt",
-      "blob_sha": "e0693f045927df4540a5ed7e728e09c6e67ac3be"
+      "file": "data/corpora/amelio-v0.1-en/cleaned/pg74.txt",
+      "bytes": 399660,
+      "sha256": "520319c9f8d7db224493cdc0d51682eee1f581634c1a5a0d344025f1b48376df",
+      "code_points": 387027,
+      "line_count": 8458,
+      "status": "cleaned_candidate_pending_human_final_review"
     },
     {
       "id": "pg55",
-      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg55.txt",
-      "blob_sha": "fda8c3207fb3d48da7a3f003e24cd37d77a9297a"
+      "file": "data/corpora/amelio-v0.1-en/cleaned/pg55.txt",
+      "bytes": 211689,
+      "sha256": "dfdb465ef36a1d23958b01243829ba6e3b3ba4adf26c9eca58801223e86861e7",
+      "code_points": 206805,
+      "line_count": 4715,
+      "status": "cleaned_candidate_pending_human_final_review"
     },
     {
       "id": "pg11",
-      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg11.txt",
-      "blob_sha": "79f4f8c6df495e5fbdc9e744d5c187884859b5ae"
+      "file": "data/corpora/amelio-v0.1-en/cleaned/pg11.txt",
+      "bytes": 150010,
+      "sha256": "e0bda77be1f5bf8be80a8465a6b34044efbb4e82883815ba017f488e860043b8",
+      "code_points": 143523,
+      "line_count": 3343,
+      "later_edition_insertions_removed": 2,
+      "status": "cleaned_candidate_pending_human_final_review"
     },
     {
       "id": "pg113",
-      "path": "data/corpora/amelio-v0.1-en/review-candidates/pg113.txt",
-      "blob_sha": "964b92d46fbf487f6dddd349f4bdf004dc49d0b0"
-    }
-  ],
-  "outputs": [
-    {
-      "name": "pg1342",
-      "bytes": 696770,
-      "code_points": 688246,
-      "lines": 13476,
-      "first": [
-        "PRIDE AND PREJUDICE",
-        "",
-        "Jane Austen",
-        "",
-        "Chapter I"
-      ],
-      "last": [
-        "as well as Elizabeth, really loved them; and they were both ever",
-        "sensible of the warmest gratitude towards the persons who, by bringing",
-        "her into Derbyshire, had been the means of uniting them.",
-        ""
-      ],
-      "github_blob_sha": "7b03a21daf4600140fa261e4c34fec3efebd55de",
-      "sha256": "pending_local_reproducible_script_verification"
-    },
-    {
-      "name": "pg98",
-      "bytes": 769756,
-      "code_points": 755860,
-      "lines": 15836,
-      "first": [
-        "A TALE OF TWO CITIES",
-        "",
-        "A STORY OF THE FRENCH REVOLUTION",
-        "",
-        "By Charles Dickens"
-      ],
-      "last": [
-        "",
-        "“It is a far, far better thing that I do, than I have ever done; it is a",
-        "far, far better rest that I go to than I have ever known.”",
-        ""
-      ],
-      "github_blob_sha": "8a32eb1f38d8f0632fd1050dd4a8dec549fe27ce",
-      "sha256": "pending_local_reproducible_script_verification"
-    },
-    {
-      "name": "pg74",
-      "bytes": 399660,
-      "code_points": 387027,
-      "lines": 8458,
-      "first": [
-        "THE ADVENTURES OF TOM SAWYER",
-        "",
-        "",
-        "By Mark Twain",
-        ""
-      ],
-      "last": [
-        "story of the younger ones again and see what sort of men and women they",
-        "turned out to be; therefore it will be wisest not to reveal any of that",
-        "part of their lives at present.",
-        ""
-      ],
-      "github_blob_sha": "08036057ca908d8203ec2cb86e564b7a27494a6d",
-      "sha256": "pending_local_reproducible_script_verification"
-    },
-    {
-      "name": "pg55",
-      "bytes": 211689,
-      "code_points": 206805,
-      "lines": 4715,
-      "first": [
-        "The Wonderful Wizard of Oz",
-        "",
-        "by L. Frank Baum",
-        "",
-        ""
-      ],
-      "last": [
-        "",
-        "“From the Land of Oz,” said Dorothy gravely. “And here is Toto, too.",
-        "And oh, Aunt Em! I’m so glad to be at home again!”",
-        ""
-      ],
-      "github_blob_sha": "e8b1d82307ffb0608de8129b4bd419a61bd91d53",
-      "sha256": "pending_local_reproducible_script_verification"
-    },
-    {
-      "name": "pg11",
-      "bytes": 150010,
-      "code_points": 143523,
-      "lines": 3343,
-      "first": [
-        "Alice’s Adventures in Wonderland",
-        "",
-        "by Lewis Carroll",
-        "",
-        "CHAPTER I."
-      ],
-      "last": [
-        "days.",
-        "",
-        "THE END",
-        ""
-      ],
-      "github_blob_sha": "a4acfc50733d144758950012205eabb576350463",
-      "sha256": "pending_local_reproducible_script_verification"
-    },
-    {
-      "name": "pg113",
+      "file": "data/corpora/amelio-v0.1-en/cleaned/pg113.txt",
       "bytes": 445088,
+      "sha256": "f7a24d0054cabfad0f270c77a0835886db18d2a729c6e4ad98a96528eb98b552",
       "code_points": 427719,
-      "lines": 9431,
-      "first": [
-        "THE SECRET GARDEN",
-        "",
-        "by Frances Hodgson Burnett",
-        "",
-        "CHAPTER I."
-      ],
-      "last": [
-        "boy in Yorkshire—Master Colin!",
-        "",
-        "THE END",
-        ""
-      ],
-      "github_blob_sha": "d4f7a1fe8d9eea63691abcaeba1985cdd8450bef",
-      "sha256": "pending_local_reproducible_script_verification"
+      "line_count": 9431,
+      "status": "cleaned_candidate_pending_human_final_review"
     }
   ],
-  "review_notes": [
-    "Pride and Prejudice: removed George Saintsbury preface and illustration blocks; retained Jane Austen's novel.",
-    "A Tale of Two Cities: removed contents; retained Dickens's novel from Book the First.",
-    "Tom Sawyer: removed contents and illustration list; retained Mark Twain's author-written preface and novel.",
-    "Wonderful Wizard of Oz: removed contents and image placeholder; retained Baum's dedication, author-written introduction and story.",
-    "Alice's Adventures in Wonderland: removed contents, edition label, image placeholder and two explicitly marked later-edition insertions; retained Carroll's text.",
-    "The Secret Garden: removed author bibliography and contents; retained Burnett's novel."
-  ],
-  "training_ready": false
+  "training_ready": false,
+  "warning": "These outputs are cleaned review candidates. Human final review and rights/edition clearance remain required before training."
 }
