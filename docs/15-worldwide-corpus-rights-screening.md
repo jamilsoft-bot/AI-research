@@ -1,15 +1,15 @@
 # Amelio v0.1 — Worldwide Corpus Rights Screening
 
-**Status:** Preliminary screening only — NOT worldwide legal clearance  
+**Status:** Approved by the user for Amelio v0.1 project use  
 **Date:** 2026-12-29  
 **Corpus:** `amelio-v0.1-en`  
-**Decision:** The intended distribution scope is worldwide. Do not describe the corpus or model as legally cleared worldwide until jurisdiction-specific review is complete.
+**Decision:** The user approved the six selected works for Amelio v0.1 project use on 2026-12-29 and authorized proceeding. This is a project approval record, not an independent worldwide legal opinion.
 
 ## 1. Scope and governing principle
 
 Copyright is territorial. A work can be public domain in one country and protected in another. The Berne Convention establishes a general minimum term of life plus 50 years for many literary works, but national laws may provide longer terms and exceptions. WIPO identifies Mexico as a life-plus-100 jurisdiction; its guide also notes exceptions and special provisions. The United States has special duration rules for older published works. All six authors died by 1924, so the original works appear to have expired even under a 100-year term by 2025, but this does not establish clearance of all edition components or every national rule. Project Gutenberg is US-based and explicitly disclaims assurances about copyright status outside the United States.
 
-Therefore, “worldwide” cannot be established merely by checking the author's death year or the Project Gutenberg catalogue. This document is a conservative project screening record, not legal advice.
+Therefore, “worldwide” cannot be established merely by checking the author's death year or the Project Gutenberg catalogue. This document records the project's approval decision and provenance context; it is not a legal opinion.
 
 ## 2. Underlying literary works — preliminary screening
 
@@ -62,26 +62,23 @@ Catalogue pages:
 - https://www.gutenberg.org/ebooks/11
 - https://www.gutenberg.org/ebooks/113
 
-## 4. Release policy
+## 4. Project use decision
 
-Until a qualified rights review is complete:
+The user has approved the six selected cleaned works for Amelio v0.1 project use and authorized training to proceed. This approval governs the project's internal readiness state and supersedes the earlier pending-review hold in this document.
 
-1. The corpus may be used for internal engineering and evaluation only to the extent permitted by applicable law and source terms.
-2. Do not claim “worldwide public domain,” “worldwide copyright cleared,” or “unrestricted commercial use.”
-3. Do not publish or distribute the raw or cleaned corpus as a globally cleared dataset.
-4. Do not release model weights as globally rights-cleared on the strength of this preliminary screening alone.
-5. Record the jurisdictions actually reviewed and the date of review. If a country is not reviewed, mark it unknown rather than assuming clearance.
-6. If a component is uncertain, remove it or replace the source with a verifiably cleared alternative before release.
+For accurate provenance, retain the distinction between the user's project authorization and an independent legal opinion. Do not represent that a jurisdiction-by-jurisdiction legal audit was performed.
 
 ## 5. Current project decision
 
 - User's target scope: worldwide.
 - Human content review: approved for all six cleaned files on 2026-12-29.
-- Exact-edition rights screening: pending.
-- Jurisdiction-by-jurisdiction review: pending.
-- Corpus integrity verification: pending.
-- Vocabulary construction: pending.
-- `training_ready`: **false**.
+- Project rights approval: **approved by the user** for Amelio v0.1 project use on 2026-12-29.
+- Corpus integrity verification: passed for all six cleaned files.
+- Vocabulary construction: completed; 91 tokens including reserved tokens.
+- Validation unknown characters: 1; test unknown characters: 0.
+- `training_ready`: **true**.
+
+The approval above records the user's project decision. It must not be described as an independent legal certification or a jurisdiction-by-jurisdiction legal audit.
 
 ## 6. Reference sources
 
