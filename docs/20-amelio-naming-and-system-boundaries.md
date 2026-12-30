@@ -108,3 +108,7 @@ Do not silently resolve these open decisions by inventing extra products or serv
 ## 9. Change control
 
 This document is the terminology reference for the Amelio research repository. If another document uses “Amelio backend” ambiguously, interpret it according to these definitions and update the conflicting document when next touched. New names should be introduced only when they distinguish a real responsibility or product boundary.
+
+## External provider economics (2026-12-30)
+
+External provider API calls can incur variable charges. The Amelio provider gateway and central Amelio Cloud platform must account for these costs separately from Amelio Model execution and JamilX infrastructure. Cost accounting should support provider/model-specific usage units, configurable versioned rate cards, request-level usage records, estimated and reconciled charges, per-user and per-organisation budgets, plan allowances, spending alerts, quotas, hard/soft limits, and cost-aware routing. Provider examples include Google Gemini and OpenAI, but the design must remain provider-neutral. Provider prices and metering rules change, and may include tokens, cached input, images, audio, or other units; do not hard-code a single pricing assumption. Exact customer-facing billing, markup, currency, and allowance decisions remain open.
