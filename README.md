@@ -201,3 +201,8 @@ Amelio is a commercial Jamilsoft Technologies product. The confirmed distributio
 ## Platform architecture (2026-12-30)
 
 The repository is the source of truth for development on the local desktop. The first local web/inference environment is PHP served through the existing XAMPP installation; the first PHP inference implementation is a proof of concept for the Bigram artifact. Model training remains JavaScript with TensorFlow.js in Node.js. The architecture separates model artifacts, inference runtimes, application services, provider gateway, interfaces, and commercial controls. See [docs/19-amelio-platform-architecture.md](docs/19-amelio-platform-architecture.md).
+
+
+## Confirmed JamilX-powered Amelio architecture and naming (2026-12-30)
+
+JamilX is the primary backend and platform for Amelio, and JamilX Core itself will use Amelio. The Amelio Model remains independent of JamilX. Inference is implemented separately as a JamilX script or App, not inside JamilX Core. The central Amelio Cloud SaaS platform is a JamilX application at `Apps/Amelio`. Desktop and other installable clients authenticate through this central JamilX-powered cloud platform; supported clients may additionally provide local inference. Amelio Agents and Amelio Plugins are platform capabilities with controlled permissions and interfaces. See [docs/19-amelio-platform-architecture.md](docs/19-amelio-platform-architecture.md) and [docs/20-amelio-naming-and-system-boundaries.md](docs/20-amelio-naming-and-system-boundaries.md). This confirmed architecture supersedes any earlier wording in this README that described JamilX as merely a possible future integration.
