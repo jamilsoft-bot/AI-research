@@ -204,3 +204,10 @@ The following decisions are authoritative and supersede any ambiguous descriptio
 - Amelio Agents and Amelio Plugins are application/platform capabilities, not neural model components.
 
 The central cloud platform is the identity and authentication authority. The exact token protocol, device registration, revocation, and offline grace rules remain open. See [docs/20-amelio-naming-and-system-boundaries.md](20-amelio-naming-and-system-boundaries.md) for canonical terminology and boundaries.
+
+
+## Provider economics and cost controls (2026-12-30)
+
+External model/API calls (for example Google Gemini, OpenAI, and other approved providers) can create variable costs for Amelio/Jamilsoft. These costs must be considered independently from Amelio Model training and inference costs and from JamilX hosting costs. The provider gateway should expose usage and cost metadata to Amelio Cloud so routing, quotas, subscriptions, and billing can account for provider charges.
+
+At minimum, design for configurable, versioned provider rate cards; per-request usage records; estimated and reconciled costs; per-user and per-organisation budgets; plan allowances and quotas; spending alerts and hard/soft limits; provider/model allowlists; and cost-aware routing. Pricing and usage units differ by provider and can change, so the implementation must not assume all providers charge only per text token or publish identical billing data. Retries and unsuccessful requests must be recorded because they may still incur charges. Exact customer billing treatment and pricing remain open.
