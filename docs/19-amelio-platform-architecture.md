@@ -190,3 +190,17 @@ The first PHP inference milestone does not include:
 - Hosted infrastructure and supported customer-managed operating systems.
 - Packaging, update, backup, and license-validation mechanism.
 - Whether any customer-managed edition includes local inference or requires optional cloud services.
+
+
+## 15. Confirmed JamilX relationship and canonical naming (2026-12-30)
+
+The following decisions are authoritative and supersede any ambiguous descriptions in earlier sections:
+
+- JamilX is the primary backend and platform for Amelio. JamilX Core itself will use Amelio.
+- Amelio Model remains independent of JamilX.
+- Inference is a separate JamilX script or App, not part of JamilX Core.
+- Amelio Cloud is the central SaaS JamilX App at `Apps/Amelio`.
+- Desktop and other installable clients authenticate through the central JamilX-powered Amelio Cloud platform. They may additionally provide local inference where supported.
+- Amelio Agents and Amelio Plugins are application/platform capabilities, not neural model components.
+
+The central cloud platform is the identity and authentication authority. The exact token protocol, device registration, revocation, and offline grace rules remain open. See [docs/20-amelio-naming-and-system-boundaries.md](20-amelio-naming-and-system-boundaries.md) for canonical terminology and boundaries.
