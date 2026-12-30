@@ -125,3 +125,8 @@ The following remain open and must not be silently assumed:
 ## 10. Ownership
 
 Amelio is a Jamilsoft Technologies product. Commercial operation, licensing, distribution, and customer support are governed by Jamilsoft Technologies. This does not imply that every third-party dependency, dataset, or external model is owned by Jamilsoft; their licenses and terms must be respected.
+
+
+## Confirmed platform and identity clarification (2026-12-30)
+
+JamilX is the primary backend/platform for Amelio, and JamilX Core itself will use Amelio. Amelio Cloud is the central SaaS application implemented at `Apps/Amelio` on JamilX. Desktop and other installable clients authenticate through the central JamilX-powered Amelio Cloud platform, even when they provide local inference. Local inference does not establish a separate identity authority. The central authentication protocol, device registration, token lifecycle, and offline grace behaviour remain open technical decisions. This clarification supersedes any earlier wording that could be read as allowing an installable deployment to establish an independent identity authority. See [docs/20-amelio-naming-and-system-boundaries.md](20-amelio-naming-and-system-boundaries.md).
