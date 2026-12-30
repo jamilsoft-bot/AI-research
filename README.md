@@ -192,3 +192,12 @@ The corpus has been approved for this project, and its six cleaned documents, de
 - `docs/17-amelio-v0.1-bigram-implementation.md` — implementation contract and run instructions.
 
 Install dependencies with `npm install`, run `npm test`, then start training with `npm run train:bigram`. The implementation uses the pure JavaScript `@tensorflow/tfjs` 4.22.0 package with the TensorFlow.js CPU backend. It deliberately avoids the native `@tensorflow/tfjs-node` addon to fit the current Windows + Node.js 24.11.1 environment. This improves installation compatibility but may reduce training speed; actual runtime and memory use still need measurement. The implementation has been committed but has not yet been executed and validated in the user's local environment. No trained checkpoint or performance result is claimed.
+
+
+## Commercial direction (2026-12-30)
+
+Amelio is a commercial Jamilsoft Technologies product. The confirmed distribution strategy is **both** a centrally operated online service (Amelio Cloud) and separately licensed customer-managed deployments. Amelio Personal and Amelio Business remain offerings under one Amelio identity. Subscription tiers, prices, API billing, deployment entitlements, and launch scope are not yet finalised. See [docs/18-amelio-commercial-strategy.md](docs/18-amelio-commercial-strategy.md).
+
+## Platform architecture (2026-12-30)
+
+The repository is the source of truth for development on the local desktop. The first local web/inference environment is PHP served through the existing XAMPP installation; the first PHP inference implementation is a proof of concept for the Bigram artifact. Model training remains JavaScript with TensorFlow.js in Node.js. The architecture separates model artifacts, inference runtimes, application services, provider gateway, interfaces, and commercial controls. See [docs/19-amelio-platform-architecture.md](docs/19-amelio-platform-architecture.md).
