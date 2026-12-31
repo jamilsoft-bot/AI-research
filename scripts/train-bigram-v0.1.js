@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { performance } = require('node:perf_hooks');
-const { tf, createBigramModel, batchLoss, evaluateTransitions, seededRandom } = require('../src/bigram');
+const { tf, initializeBackend } = require('../src/tf-runtime');
+const { createBigramModel, batchLoss, evaluateTransitions, seededRandom } = require('../src/bigram');
 const { ROOT, CLEANED_DIR, loadVocabulary, loadSplit, transitionsFromDocuments } = require('../src/corpus');
 
 const CONFIG = { seed: 42, learning_rate: 0.01, batch_size: 256, max_epochs: 100, patience: 8, max_generation_length: 512 };
@@ -40,9 +41,13 @@ function formatDuration(milliseconds) {
 
 async function main() {
   const runStarted = performance.now();
-  console.log('[Amelio] Initializing TensorFlow.js CPU backend...');
-  await tf.setBackend('cpu');
-  await tf.ready();
+  console.log('[Amelio] Selecting TensorFlow.js training backend...');
+  const backendInfo = await initializeBackend();
+  console.log('[Amelio] Runtime: ' + backendInfo.runtime_package + '; backend: ' + backendInfo.backend +
+    '; accelerator: ' + backendInfo.accelerator + '.');
+  if (backendInfo.fallback_reason) {
+    console.warn('[Amelio] GPU unavailable; using CPU fallback: ' + backendInfo.fallback_reason);
+  }
 
   console.log('[Amelio] Loading vocabulary and corpus splits...');
   const vocabulary = loadVocabulary();
@@ -143,7 +148,7 @@ async function main() {
     normalization_profile: 'amelio-char-v1',
     matrix: { name: 'transition_logits', shape: [vocabulary.vocabulary_size, vocabulary.vocabulary_size], dtype: 'float32', values: bestWeights },
     generation_defaults: { temperature: 1, max_length: 512, mask_tokens: ['BOS', 'UNK'], stop_token: 'EOS' },
-    training: { ...CONFIG, best_epoch: bestEpoch, epochs_completed: history.length, baseline_unigram_train: trainUnigramBaseline, history, training_transitions: train.count, validation_transitions: validation.count, test_transitions: test.count, unigram_baseline_test: testUnigramBaseline },
+    training: { ...CONFIG, backend: backendInfo, best_epoch: bestEpoch, epochs_completed: history.length, baseline_unigram_train: trainUnigramBaseline, history, training_transitions: train.count, validation_transitions: validation.count, test_transitions: test.count, unigram_baseline_test: testUnigramBaseline },
     corpus_manifest_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/corpora/amelio-v0.1-en/manifest.json'))).digest('hex'),
     vocabulary_file_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(CLEANED_DIR, 'vocabulary.json'))).digest('hex'),
     source_commit: process.env.GITHUB_SHA || null
@@ -154,7 +159,7 @@ async function main() {
   checkpoint.dispose();
   console.log('[Amelio] Evaluating held-out test split...');
   const testMetrics = evaluateTransitions(model, test.inputs, test.targets);
-  const summary = { model_id: artifact.model_id, best_epoch: bestEpoch, epochs_completed: history.length, train_unigram_baseline: trainUnigramBaseline, test_unigram_baseline: testUnigramBaseline, test: testMetrics, beats_unigram_baseline: testMetrics.cross_entropy < testUnigramBaseline.cross_entropy };
+  const summary = { model_id: artifact.model_id, backend: backendInfo, best_epoch: bestEpoch, epochs_completed: history.length, train_unigram_baseline: trainUnigramBaseline, test_unigram_baseline: testUnigramBaseline, test: testMetrics, beats_unigram_baseline: testMetrics.cross_entropy < testUnigramBaseline.cross_entropy };
   fs.writeFileSync(path.join(OUTPUT_DIR, 'training-report.json'), JSON.stringify(summary, null, 2) + '\n');
   console.log(JSON.stringify(summary, null, 2));
   console.log('[Amelio] Training finished in ' + formatDuration(performance.now() - runStarted) + '.');
