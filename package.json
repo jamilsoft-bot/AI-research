@@ -11,6 +11,9 @@
     "verify:bigram-artifact": "node scripts/verify-bigram-artifact-v0.1.js",
     "train:bigram": "node scripts/train-bigram-v0.1.js",
     "generate:bigram": "node scripts/generate-bigram-v0.1.js",
+    "train:rnn": "node scripts/train-rnn-v0.2.js",
+    "generate:rnn": "node scripts/generate-rnn-v0.2.js",
+    "verify:rnn-artifact": "node scripts/verify-rnn-artifact-v0.2.js",
     "test": "node --test",
     "install:gpu": "npm install --no-save --package-lock=false @tensorflow/tfjs-node-gpu@4.22.0",
     "check:backend": "node scripts/check-tf-backend.js"
