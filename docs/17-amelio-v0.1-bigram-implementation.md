@@ -104,7 +104,8 @@ TensorFlow.js's Node GPU package is Linux-only and requires compatible NVIDIA CU
 ### Google Colab GPU workflow
 
 1. In Colab, select **Runtime → Change runtime type → T4 GPU** (or another available GPU).
-2. Run the following notebook cells:
+2. Install the CUDA 11 runtime libraries expected by this TensorFlow.js native binding. The Colab driver can be newer; the required CUDA user-space libraries still need to be present.
+3. Run the following notebook cells:
 
 ```python
 !git clone https://github.com/jamilsoft-bot/AI-research.git
@@ -113,12 +114,13 @@ TensorFlow.js's Node GPU package is Linux-only and requires compatible NVIDIA CU
 !nvidia-smi
 !npm install
 !npm run install:gpu
-!npm run check:backend
-!npm test
-!npm run train:bigram
+!python -m pip install -q nvidia-cuda-runtime-cu11 nvidia-cublas-cu11 nvidia-cufft-cu11 nvidia-cusolver-cu11 nvidia-cusparse-cu11 nvidia-cudnn-cu11
+!export LD_LIBRARY_PATH="$(python -c 'import site,glob,os; print(\":\".join(glob.glob(os.path.join(site.getsitepackages()[0], \"nvidia\", \"*\", \"lib\"))))'):${LD_LIBRARY_PATH:-}" && npm run check:backend
+!export LD_LIBRARY_PATH="$(python -c 'import site,glob,os; print(\":\".join(glob.glob(os.path.join(site.getsitepackages()[0], \"nvidia\", \"*\", \"lib\"))))'):${LD_LIBRARY_PATH:-}" && npm test
+!export LD_LIBRARY_PATH="$(python -c 'import site,glob,os; print(\":\".join(glob.glob(os.path.join(site.getsitepackages()[0], \"nvidia\", \"*\", \"lib\"))))'):${LD_LIBRARY_PATH:-}" && npm run train:bigram
 ```
 
-The backend check must report `accelerator: nvidia-cuda` and `backend: tensorflow` before the run is treated as GPU training. If it reports CPU, inspect the GPU package installation and Colab CUDA/cuDNN compatibility. Use `AMELIO_TF_BACKEND=gpu` when you want a GPU-required run to fail instead of silently falling back.
+The backend check must report `accelerator: nvidia-cuda-runtime-available` and `backend: tensorflow`; TensorFlow startup logs should also show that it created a `GPU:0` device. During training, use `nvidia-smi` in another cell to confirm GPU memory/use increases. If CUDA libraries are missing, auto mode reports the missing libraries and falls back to portable CPU. Use `AMELIO_TF_BACKEND=gpu` when you want a GPU-required run to fail instead of silently falling back. NVIDIA documents the CUDA 11 pip runtime/library packages used above.
 
 Colab sessions are temporary. Copy the generated `artifacts/amelio-v0.1-bigram/best-model.json` and `training-report.json` to persistent Google Drive storage before the runtime is reclaimed.
 
