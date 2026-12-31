@@ -25,7 +25,7 @@ This choice prioritizes installation compatibility, not speed. The first trainin
 | Parameter | Value |
 |---|---:|
 | Seed | 42 |
-| Backend | TensorFlow.js CPU |
+| Backend | Auto: CUDA GPU when available; otherwise TensorFlow.js CPU |
 | Optimizer | Adam |
 | Learning rate | 0.01 |
 | Batch size | 256 transitions |
@@ -82,3 +82,42 @@ A successful process exit and finite losses are necessary but not sufficient. Re
 - runtime, peak memory, artifact size, and generation latency.
 
 Do not claim that the model is conversational or generally intelligent. This version learns local next-character transitions only.
+
+
+## Optional GPU runtime and Google Colab
+
+The portable default remains `@tensorflow/tfjs@4.22.0` on CPU, preserving compatibility with the developer's Windows + Node.js 24.11.1 environment.
+
+On Linux with a compatible NVIDIA CUDA/cuDNN installation, the project can optionally load `@tensorflow/tfjs-node-gpu@4.22.0`. Training automatically selects this native TensorFlow backend when it is installed and initializes successfully; otherwise it falls back to the pure JavaScript CPU backend. The GPU package is installed separately so Windows users do not need native CUDA bindings.
+
+Backend selection:
+- `AMELIO_TF_BACKEND=auto` (default): prefer GPU, fall back to CPU.
+- `AMELIO_TF_BACKEND=cpu`: force the portable CPU backend.
+- `AMELIO_TF_BACKEND=gpu`: require GPU; fail if the GPU backend cannot load or initialize.
+
+TensorFlow.js's Node GPU package is Linux-only and requires compatible NVIDIA CUDA/cuDNN libraries. Do not assume every Colab image has a compatible CUDA stack; verify the selected backend before training.
+
+### Google Colab GPU workflow
+
+1. In Colab, select **Runtime → Change runtime type → T4 GPU** (or another available GPU).
+2. Run the following notebook cells:
+
+```python
+!git clone https://github.com/jamilsoft-bot/AI-research.git
+%cd AI-research
+!node --version
+!nvidia-smi
+!npm install
+!npm run install:gpu
+!npm run check:backend
+!npm test
+!npm run train:bigram
+```
+
+The backend check must report `accelerator: nvidia-cuda` and `backend: tensorflow` before the run is treated as GPU training. If it reports CPU, inspect the GPU package installation and Colab CUDA/cuDNN compatibility. Use `AMELIO_TF_BACKEND=gpu` when you want a GPU-required run to fail instead of silently falling back.
+
+Colab sessions are temporary. Copy the generated `artifacts/amelio-v0.1-bigram/best-model.json` and `training-report.json` to persistent Google Drive storage before the runtime is reclaimed.
+
+### Windows workflow
+
+Continue using `npm install`, `npm test`, and `npm run train:bigram`. In auto mode, Windows uses CPU when the Linux-only GPU package is absent.
