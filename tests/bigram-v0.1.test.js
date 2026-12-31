@@ -40,8 +40,11 @@ test('generation masks BOS and UNK from visible output', () => {
   assert.equal(output, '');
 });
 test('Bigram loss supports gradients on the TensorFlow.js CPU backend', async () => {
-  const { tf, createBigramModel, batchLoss } = require('../src/bigram');
-  await tf.setBackend('cpu');
+  process.env.AMELIO_TF_BACKEND = 'cpu';
+  const { tf, initializeBackend } = require('../src/tf-runtime');
+  const { createBigramModel, batchLoss } = require('../src/bigram');
+  const backend = await initializeBackend();
+  assert.equal(backend.accelerator, 'cpu');
   const model = createBigramModel(4, 42);
   const inputs = tf.tensor1d([0, 1, 2, 1], 'int32');
   const targets = tf.tensor1d([1, 2, 3, 0], 'int32');
