@@ -1,5 +1,8 @@
 'use strict';
 
+// Unit tests deliberately use the portable CPU backend, regardless of the host runtime.
+process.env.AMELIO_TF_BACKEND = 'cpu';
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadVocabulary, encodeDocument } = require('../src/corpus');
@@ -40,7 +43,6 @@ test('generation masks BOS and UNK from visible output', () => {
   assert.equal(output, '');
 });
 test('Bigram loss supports gradients on the TensorFlow.js CPU backend', async () => {
-  process.env.AMELIO_TF_BACKEND = 'cpu';
   const { tf, initializeBackend } = require('../src/tf-runtime');
   const { createBigramModel, batchLoss } = require('../src/bigram');
   const backend = await initializeBackend();
