@@ -114,7 +114,7 @@ TensorFlow.js's Node GPU package is Linux-only and requires compatible NVIDIA CU
 !nvidia-smi
 !npm install
 !npm run install:gpu
-!python -m pip install -q nvidia-cuda-runtime-cu11 nvidia-cublas-cu11 nvidia-cufft-cu11 nvidia-cusolver-cu11 nvidia-cusparse-cu11 nvidia-cudnn-cu11
+!python -m pip install -q nvidia-cuda-runtime-cu11 nvidia-cublas-cu11 nvidia-cufft-cu11 nvidia-cusolver-cu11 nvidia-cusparse-cu11 nvidia-cudnn-cu11==8.9.6.50
 !export LD_LIBRARY_PATH="$(python -c 'import site,glob,os; print(\":\".join(glob.glob(os.path.join(site.getsitepackages()[0], \"nvidia\", \"*\", \"lib\"))))'):${LD_LIBRARY_PATH:-}" && npm run check:backend
 !export LD_LIBRARY_PATH="$(python -c 'import site,glob,os; print(\":\".join(glob.glob(os.path.join(site.getsitepackages()[0], \"nvidia\", \"*\", \"lib\"))))'):${LD_LIBRARY_PATH:-}" && npm test
 !export LD_LIBRARY_PATH="$(python -c 'import site,glob,os; print(\":\".join(glob.glob(os.path.join(site.getsitepackages()[0], \"nvidia\", \"*\", \"lib\"))))'):${LD_LIBRARY_PATH:-}" && npm run train:bigram
