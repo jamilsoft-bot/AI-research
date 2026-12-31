@@ -3,10 +3,19 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, CLEANED_DIR, loadVocabulary } = require('../src/corpus');
-const { seededRandom } = require('../src/simple-rnn');
+const { ROOT, loadVocabulary } = require('../src/corpus');
 
 const ARTIFACT_PATH = path.join(ROOT, 'artifacts/amelio-v0.2-simple-rnn/best-model.json');
+
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return function random() {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return (state >>> 0) / 4294967296;
+  };
+}
 
 function validateArtifact(artifact, vocabulary) {
   if (!artifact || artifact.model_id !== 'amelio-v0.2-simple-rnn' ||
@@ -17,7 +26,9 @@ function validateArtifact(artifact, vocabulary) {
       artifact.vocabulary.size !== vocabulary.vocabulary_size) {
     throw new Error('Artifact vocabulary does not match the approved corpus vocabulary.');
   }
-  if (!artifact.weights) throw new Error('Artifact weights are missing.');
+  if (!artifact.weights || !artifact.dimensions) {
+    throw new Error('Artifact weights or dimensions are missing.');
+  }
 }
 
 function chooseToken(logits, vocabulary, options, random) {
@@ -113,9 +124,8 @@ function generate(artifact, vocabulary, options = {}) {
     const embeddingOffset = currentToken * embeddingDim;
     for (let h = 0; h < hiddenDim; h++) {
       let sum = hiddenBias[h];
-      const inputOffset = h;
       for (let d = 0; d < embeddingDim; d++) {
-        sum += embedding[embeddingOffset + d] * inputKernel[d * hiddenDim + inputOffset];
+        sum += embedding[embeddingOffset + d] * inputKernel[d * hiddenDim + h];
       }
       for (let previous = 0; previous < hiddenDim; previous++) {
         sum += hidden[previous] * recurrentKernel[previous * hiddenDim + h];
@@ -151,7 +161,7 @@ function readArtifact() {
 }
 
 function parseArgs(argv) {
-  const options = { temperature: 1, maxLength: 200, seed: 42, greedy: false };
+  const options = { temperature: 1, maxLength: 512, seed: 42, greedy: false };
   for (let i = 0; i < argv.length; i++) {
     const item = argv[i];
     if (item === '--greedy') options.greedy = true;
