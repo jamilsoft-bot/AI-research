@@ -61,7 +61,7 @@ async function main() {
     validation.count.toLocaleString() + ' validation, ' + test.count.toLocaleString() + ' test.');
   console.log('[Amelio] Vocabulary: ' + vocabulary.vocabulary_size + ' tokens; batches per epoch: ' +
     batchesPerEpoch.toLocaleString() + '; batch size: ' + CONFIG.batch_size + '.');
-  console.log('[Amelio] Starting local training. Progress and estimated time will be reported during each epoch.');
+  console.log('[Amelio] Starting training. Progress and estimated time will be reported during each epoch.');
 
   const model = createBigramModel(vocabulary.vocabulary_size, CONFIG.seed);
   const optimizer = tf.train.adam(CONFIG.learning_rate);
