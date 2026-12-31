@@ -1,7 +1,7 @@
 'use strict';
 
-// Pure JavaScript TensorFlow.js avoids native TensorFlow addon binaries.
-const tf = require('@tensorflow/tfjs');
+// Runtime selection is shared by training and tests; CPU remains the portable fallback.
+const { tf } = require('./tf-runtime');
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -26,7 +26,7 @@ function batchLoss(model, inputs, targets) {
   return tf.tidy(() => {
     const rows = tf.gather(model.logits, inputs);
     const logProbabilities = tf.logSoftmax(rows);
-    // One-hot selection keeps the loss differentiable on the pure JS CPU backend.
+    // One-hot selection keeps the loss differentiable across supported TensorFlow.js backends.
     const targetMask = tf.oneHot(targets, model.vocabularySize);
     const selected = tf.sum(tf.mul(logProbabilities, targetMask), 1);
     return tf.neg(tf.mean(selected));
