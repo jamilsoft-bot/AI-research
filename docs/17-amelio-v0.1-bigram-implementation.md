@@ -127,3 +127,13 @@ Colab sessions are temporary. Copy the generated `artifacts/amelio-v0.1-bigram/b
 ### Windows workflow
 
 Continue using `npm install`, `npm test`, and `npm run train:bigram`. In auto mode, Windows uses CPU when the Linux-only GPU package is absent.
+
+### Verify the exported v0.1 checkpoint
+
+After training has completed and both output files exist, run:
+
+```bash
+npm run verify:bigram-artifact
+```
+
+The verifier checks the artifact schema, model and architecture IDs, vocabulary and reserved-token identity, corpus/vocabulary hashes, transition matrix dimensions and finite values, approved training configuration, best-validation-epoch selection, report consistency, held-out test performance against the unigram baseline, and deterministic seeded/greedy generation. It exits non-zero if a check fails.
