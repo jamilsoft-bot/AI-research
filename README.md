@@ -191,7 +191,7 @@ The corpus has been approved for this project, and its six cleaned documents, de
 - `tests/bigram-v0.1.test.js` — initial encoding and generation tests.
 - `docs/17-amelio-v0.1-bigram-implementation.md` — implementation contract and run instructions.
 
-Install dependencies with `npm install`, run `npm test`, then start training with `npm run train:bigram`. The implementation uses the pure JavaScript `@tensorflow/tfjs` 4.22.0 package with the TensorFlow.js CPU backend. It deliberately avoids the native `@tensorflow/tfjs-node` addon to fit the current Windows + Node.js 24.11.1 environment. This improves installation compatibility but may reduce training speed; actual runtime and memory use still need measurement. The implementation has been committed but has not yet been executed and validated in the user's local environment. No trained checkpoint or performance result is claimed.
+Install dependencies with `npm install`, run `npm test`, then start training with `npm run train:bigram`. The portable default uses pure JavaScript `@tensorflow/tfjs` 4.22.0 on CPU for Windows + Node.js 24.11.1 compatibility. An optional Linux/CUDA path installs `@tensorflow/tfjs-node-gpu@4.22.0` separately for Colab GPU training. Backend selection is automatic by default (GPU when available, otherwise CPU), and can be forced with `AMELIO_TF_BACKEND=cpu` or `AMELIO_TF_BACKEND=gpu`. Run `npm run check:backend` to verify the actual runtime before training. See the Colab GPU workflow in [docs/17-amelio-v0.1-bigram-implementation.md](docs/17-amelio-v0.1-bigram-implementation.md). The implementation has not yet been verified on a Colab CUDA runtime; no trained checkpoint or performance result is claimed.
 
 
 ## Commercial direction (2026-12-30)
