@@ -46,6 +46,9 @@ async function initializeBackend() {
     } catch (error) {
       if (requestedBackend === 'gpu') throw error;
       gpuLoadError = error;
+      // Loading the portable package ensures its CPU backend is registered even if
+      // the native GPU package loaded but CUDA initialization later failed.
+      tf = require('@tensorflow/tfjs');
       accelerator = 'cpu';
       runtimePackage = '@tensorflow/tfjs';
     }
