@@ -6,9 +6,11 @@ This milestone implements only the approved character-level Bigram baseline in J
 
 ## Runtime and dependency choice
 
-The project uses the pure JavaScript package `@tensorflow/tfjs` (pinned to 4.22.0), not `@tensorflow/tfjs-node`. The pure JavaScript CPU backend avoids downloading or compiling a native TensorFlow addon and is the selected compatibility path for the current Windows + Node.js 24.11.1 environment.
+The portable default uses pure JavaScript `@tensorflow/tfjs` (pinned to 4.22.0) on CPU, preserving compatibility with the developer's Windows + Node.js 24.11.1 environment.
 
-This choice prioritizes installation compatibility, not speed. The first training environment is the developer's local Windows computer; Colab and Kaggle are optional secondary environments, not prerequisites. CPU training performance and memory use are measured locally. A faster native or accelerated backend can be evaluated separately later, without changing the model specification or silently changing the runtime requirement.
+For Linux machines with a compatible NVIDIA CUDA/cuDNN installation, the project can optionally load `@tensorflow/tfjs-node-gpu@4.22.0`. Training automatically selects this native TensorFlow backend when installed and initialized successfully; otherwise it falls back to the pure JavaScript CPU backend. The GPU package is installed separately so Windows users do not need native CUDA bindings.
+
+Set `AMELIO_TF_BACKEND=cpu` to force CPU, `AMELIO_TF_BACKEND=auto` (default) to prefer GPU and fall back to CPU, or `AMELIO_TF_BACKEND=gpu` to require GPU and fail rather than silently fall back. TensorFlow.js's Node GPU package is Linux-only and requires compatible NVIDIA CUDA/cuDNN libraries; verify the actual Colab runtime before training.
 
 ## Model
 
@@ -65,7 +67,9 @@ Optional generation environment variables: `TEMPERATURE`, `MAX_LENGTH`, `GREEDY=
 
 ## Outputs
 
-Training reports corpus loading, transition counts, batches per epoch, within-epoch progress, elapsed time and estimated remaining time. Batch input buffers are filled directly into typed arrays to avoid temporary slice/map allocations. These changes preserve the approved optimizer, learning rate, batch size, epoch limit, early stopping and training objective.\n\nTraining writes:
+Training reports corpus loading, transition counts, batches per epoch, within-epoch progress, elapsed time and estimated remaining time. Batch input buffers are filled directly into typed arrays to avoid temporary slice/map allocations. These changes preserve the approved optimizer, learning rate, batch size, epoch limit, early stopping and training objective.
+
+Training writes:
 - `artifacts/amelio-v0.1-bigram/best-model.json`
 - `artifacts/amelio-v0.1-bigram/training-report.json`
 
